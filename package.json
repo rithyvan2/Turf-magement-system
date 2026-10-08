@@ -1,0 +1,17 @@
+{
+  "name": "turf-management-system",
+  "version": "1.0.0",
+  "description": "Turf Management System",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "npm --prefix server run dev",
+    "client": "cd client && npm start",
+    "server": "npm --prefix server run dev"
+  },
+  "dependencies": {
+    "axios": "^1.18.1",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3"
+  }
+}

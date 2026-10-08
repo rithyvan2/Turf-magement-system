@@ -1,0 +1,183 @@
+.turf-card {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e1e6ef;
+  box-shadow: 0 10px 28px rgba(30, 48, 78, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.turf-card:hover {
+  transform: translateY(-6px);
+  border-color: #b8cdf7;
+  box-shadow: 0 17px 34px rgba(30, 48, 78, 0.13);
+}
+
+/* =================================
+   IMAGE CONTAINER & BADGES
+================================= */
+.turf-card .image-box {
+  position: relative;
+  width: 100%;
+  height: 218px;
+  overflow: hidden;
+}
+
+.turf-card .image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.turf-card .rating {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(23, 32, 51, 0.9);
+  color: #ffe19a;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+  z-index: 5;
+  backdrop-filter: blur(4px);
+}
+
+.turf-card .availability-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  width: auto;
+  height: auto;
+}
+
+.turf-card .availability-badge.available {
+  background: #147a4b;
+}
+
+.turf-card .availability-badge.unavailable {
+  background: #b73535;
+}
+
+/* =================================
+   CARD BODY DETAILS
+================================= */
+.turf-card .card-body {
+  flex: 1;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.turf-card .card-body h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #172033;
+}
+
+.turf-card .location {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #657187;
+}
+
+.turf-card .sport {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #edf3ff;
+  color: #315fae;
+  border: 1px solid #d4e2ff;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.turf-card .price {
+  margin-top: auto;
+  margin-bottom: 18px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #147a4b;
+}
+
+/* =================================
+   BOOKING BUTTON & STATES
+================================= */
+.turf-card .book-btn {
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 12px;
+  background: #3d7cfa;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 14px 26px rgba(37, 99, 235, 0.28);
+}
+
+.turf-card .book-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 30px rgba(37, 99, 235, 0.34);
+}
+
+.turf-card .book-btn.disabled,
+.turf-card .book-btn:disabled {
+  background: #d8dee9;
+  color: #647087;
+  cursor: not-allowed;
+  opacity: 1;
+  box-shadow: none;
+}
+
+.turf-card .book-btn.disabled:hover,
+.turf-card .book-btn:disabled:hover {
+  transform: none;
+  background: #d8dee9;
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+@media (max-width: 600px) {
+  .turf-card {
+    max-width: 100%;
+  }
+
+  .turf-card .image-box {
+    height: 200px;
+  }
+
+  .turf-card .card-body {
+    padding: 18px;
+  }
+
+  .turf-card .card-body h2 {
+    font-size: 18px;
+  }
+}
+
+.turf-card .card-body h2,
+.turf-card .location {
+  overflow-wrap: anywhere;
+}

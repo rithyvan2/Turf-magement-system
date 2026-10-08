@@ -1,0 +1,1395 @@
+/* =========================================================
+   TURFKART ADMIN DASHBOARD
+   BLUE + BLACK PREMIUM THEME
+========================================================= */
+
+:root {
+  --dash-bg: #050912;
+  --dash-panel: #0a1220;
+  --dash-panel-2: #0d1727;
+  --dash-border: rgba(96, 165, 250, 0.14);
+
+  --dash-blue: #3b82f6;
+  --dash-blue-light: #60a5fa;
+  --dash-blue-soft: rgba(59, 130, 246, 0.12);
+
+  --dash-cyan: #22d3ee;
+  --dash-green: #34d399;
+  --dash-yellow: #fbbf24;
+  --dash-red: #fb7185;
+
+  --dash-text: #f8fafc;
+  --dash-muted: #94a3b8;
+  --dash-muted-2: #64748b;
+
+  --dash-radius: 20px;
+}
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.dashboard-page {
+  min-height: calc(100vh - 70px);
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(37, 99, 235, 0.16),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(14, 165, 233, 0.08),
+      transparent 25%
+    ),
+    var(--dash-bg);
+
+  color: var(--dash-text);
+  padding: 35px 0 70px;
+}
+
+/* =========================================================
+   MAIN FRAME
+========================================================= */
+
+.admin-page-frame {
+  width: min(1450px, calc(100% - 50px));
+  margin: 0 auto;
+}
+
+/* Admin navigation stays visible beside the dashboard content. */
+.admin-dashboard-layout {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 26px;
+  width: min(1450px, calc(100% - 50px));
+  margin: 0 auto;
+  align-items: start;
+}
+
+.dashboard-sidebar {
+  position: sticky;
+  top: 92px;
+  display: flex;
+  min-height: calc(100vh - 127px);
+  flex-direction: column;
+  padding: 22px 14px;
+  border: 1px solid var(--dash-border);
+  border-radius: 22px;
+  background: linear-gradient(180deg, #0b1525, #07101d);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.24);
+}
+
+.sidebar-header,
+.sidebar-link,
+.sidebar-action-primary,
+.sidebar-action-secondary,
+.admin-online {
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-header {
+  gap: 11px;
+  padding: 0 8px 18px;
+}
+
+.sidebar-logo {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 13px 13px 13px 4px;
+  background: linear-gradient(145deg, #2563eb, #164e8c);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.sidebar-header strong,
+.sidebar-header span {
+  display: block;
+}
+
+.sidebar-header strong {
+  color: #f8fafc;
+  font-size: 15px;
+}
+
+.sidebar-header span {
+  margin-top: 3px;
+  color: var(--dash-muted);
+  font-size: 11px;
+}
+
+.sidebar-divider {
+  height: 1px;
+  margin: 0 8px 22px;
+  background: var(--dash-border);
+}
+
+.sidebar-label {
+  margin: 0 10px 9px;
+  color: var(--dash-muted-2);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.sidebar-nav,
+.sidebar-actions {
+  display: grid;
+  gap: 6px;
+}
+
+.sidebar-nav {
+  margin-bottom: 29px;
+}
+
+.sidebar-link {
+  gap: 12px;
+  padding: 12px 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--dash-muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.sidebar-link svg {
+  flex: 0 0 auto;
+  color: var(--dash-blue-light);
+  font-size: 17px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  border-color: rgba(96, 165, 250, 0.2);
+  background: rgba(59, 130, 246, 0.12);
+  color: #fff;
+}
+
+.sidebar-actions {
+  margin: 0 2px;
+}
+
+.sidebar-action-primary,
+.sidebar-action-secondary {
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.sidebar-action-primary {
+  background: var(--dash-blue);
+  color: #fff;
+}
+
+.sidebar-action-primary:hover {
+  background: #2563eb;
+}
+
+.sidebar-action-secondary {
+  border: 1px solid var(--dash-border);
+  color: var(--dash-blue-light);
+}
+
+.sidebar-action-secondary:hover {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 22px 8px 2px;
+}
+
+.admin-online {
+  gap: 9px;
+  padding-top: 17px;
+  border-top: 1px solid var(--dash-border);
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dash-green);
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.1);
+}
+
+.admin-online strong,
+.admin-online small {
+  display: block;
+}
+
+.admin-online strong {
+  color: #d8e5f8;
+  font-size: 11px;
+}
+
+.admin-online small {
+  margin-top: 3px;
+  color: var(--dash-muted-2);
+  font-size: 10px;
+}
+
+.admin-dashboard-main {
+  min-width: 0;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.dashboard-hero {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 35px;
+
+  margin-bottom: 28px;
+
+  border: 1px solid var(--dash-border);
+
+  border-radius: 26px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(15, 23, 42, 0.96),
+      rgba(7, 16, 30, 0.98)
+    );
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.35);
+
+  overflow: hidden;
+}
+
+/* glowing background */
+
+.dashboard-hero::before {
+  content: "";
+
+  position: absolute;
+
+  width: 300px;
+  height: 300px;
+
+  right: -100px;
+  top: -150px;
+
+  background: rgba(59, 130, 246, 0.18);
+
+  filter: blur(70px);
+
+  border-radius: 50%;
+}
+
+.dashboard-hero > div {
+  position: relative;
+  z-index: 1;
+}
+
+.admin-kicker {
+  display: inline-block;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  color: var(--dash-blue-light);
+
+  margin-bottom: 10px;
+}
+
+.dashboard-hero h1 {
+  margin: 0;
+
+  font-size: clamp(30px, 4vw, 48px);
+
+  line-height: 1.05;
+
+  letter-spacing: -1.5px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ffffff,
+      #93c5fd
+    );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dashboard-hero p {
+  margin: 12px 0 0;
+
+  color: var(--dash-muted);
+
+  font-size: 15px;
+}
+
+.dashboard-date {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 13px 17px;
+
+  border-radius: 12px;
+
+  border: 1px solid rgba(96, 165, 250, 0.16);
+
+  background: rgba(59, 130, 246, 0.08);
+
+  color: var(--dash-blue-light);
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.dashboard-error {
+  margin-bottom: 25px;
+
+  padding: 20px;
+
+  border-radius: 16px;
+
+  border: 1px solid rgba(251, 113, 133, 0.25);
+
+  background: rgba(127, 29, 29, 0.15);
+}
+
+.dashboard-error strong {
+  color: var(--dash-red);
+}
+
+.dashboard-error p {
+  color: var(--dash-muted);
+
+  margin: 6px 0 15px;
+}
+
+.dashboard-error button {
+  border: 0;
+
+  padding: 9px 16px;
+
+  border-radius: 8px;
+
+  background: var(--dash-red);
+
+  color: white;
+
+  cursor: pointer;
+
+  font-weight: 700;
+}
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.dashboard-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 18px;
+
+  margin-bottom: 32px;
+}
+
+.dashboard-stat {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  min-height: 105px;
+
+  padding: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.96),
+      rgba(8, 15, 27, 0.98)
+    );
+
+  border: 1px solid var(--dash-border);
+
+  border-radius: var(--dash-radius);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.dashboard-stat:hover {
+  transform: translateY(-4px);
+
+  border-color:
+    rgba(59, 130, 246, 0.35);
+
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-stat-icon {
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 14px;
+
+  font-size: 21px;
+}
+
+.dashboard-stat-icon.blue {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.13);
+}
+
+.dashboard-stat-icon.teal {
+  color: #2dd4bf;
+  background: rgba(20, 184, 166, 0.12);
+}
+
+.dashboard-stat-icon.amber {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.dashboard-stat-icon.coral {
+  color: #fb7185;
+  background: rgba(244, 63, 94, 0.12);
+}
+
+.dashboard-stat p {
+  margin: 0 0 5px;
+
+  color: var(--dash-muted);
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+.dashboard-stat strong {
+  font-size: 25px;
+
+  color: white;
+}
+
+.stat-trend {
+  position: absolute;
+
+  right: 15px;
+  top: 14px;
+
+  font-size: 9px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+
+  color: var(--dash-green);
+
+  font-weight: 800;
+}
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.dashboard-section {
+  margin-top: 35px;
+
+  padding: 26px;
+
+  border-radius: 24px;
+
+  border: 1px solid var(--dash-border);
+
+  background:
+    rgba(8, 15, 27, 0.88);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+.section-heading {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  margin: 0;
+
+  font-size: 22px;
+
+  letter-spacing: -0.5px;
+}
+
+.section-note {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--dash-muted);
+
+  font-size: 12px;
+}
+
+.section-link {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--dash-blue-light);
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+.section-link:hover {
+  color: white;
+}
+
+/* =========================================================
+   BOOKING STATUS
+========================================================= */
+
+.dashboard-status-grid {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   TODAY PERFORMANCE
+========================================================= */
+
+.today-performance {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 16px;
+}
+
+.today-card {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 20px;
+
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0c1728,
+      #08111f
+    );
+
+  border: 1px solid var(--dash-border);
+}
+
+.today-icon {
+  width: 45px;
+  height: 45px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 12px;
+
+  color: var(--dash-blue-light);
+
+  background:
+    rgba(59, 130, 246, 0.12);
+}
+
+.today-card span {
+  display: block;
+
+  color: var(--dash-muted);
+
+  font-size: 12px;
+
+  margin-bottom: 5px;
+}
+
+.today-card strong {
+  font-size: 22px;
+}
+
+/* =========================================================
+   POPULAR TURFS
+========================================================= */
+
+.popular-turfs {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.popular-turf-card {
+  display: grid;
+
+  grid-template-columns:
+    55px 1fr auto;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 17px;
+
+  border-radius: 15px;
+
+  background: #091321;
+
+  border: 1px solid rgba(96, 165, 250, 0.08);
+
+  transition: 0.2s ease;
+}
+
+.popular-turf-card:hover {
+  background: #0d1a2d;
+
+  border-color:
+    rgba(59, 130, 246, 0.22);
+}
+
+.popular-rank {
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 11px;
+
+  background:
+    rgba(59, 130, 246, 0.12);
+
+  color: var(--dash-blue-light);
+
+  font-size: 12px;
+
+  font-weight: 800;
+}
+
+.popular-turf-info h3 {
+  margin: 0 0 3px;
+
+  font-size: 15px;
+}
+
+.popular-turf-info p {
+  margin: 0 0 5px;
+
+  color: var(--dash-blue-light);
+
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+.popular-turf-info span {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  color: var(--dash-muted);
+
+  font-size: 11px;
+}
+
+.popular-bookings {
+  text-align: right;
+}
+
+.popular-bookings strong {
+  display: block;
+
+  font-size: 22px;
+
+  color: white;
+}
+
+.popular-bookings span {
+  color: var(--dash-muted);
+
+  font-size: 10px;
+}
+
+/* =========================================================
+   RECENT BOOKINGS
+========================================================= */
+
+.recent-bookings {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.recent-booking {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 17px;
+
+  border-radius: 15px;
+
+  background: #091321;
+
+  border: 1px solid rgba(96, 165, 250, 0.08);
+}
+
+.recent-booking-main {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  min-width: 180px;
+}
+
+.booking-avatar {
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #06b6d4
+    );
+
+  color: white;
+
+  font-weight: 800;
+}
+
+.recent-booking h3 {
+  margin: 0 0 3px;
+
+  font-size: 14px;
+}
+
+.recent-booking p {
+  margin: 0;
+
+  color: var(--dash-muted);
+
+  font-size: 11px;
+}
+
+.recent-booking-details {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  color: var(--dash-muted);
+
+  font-size: 11px;
+}
+
+.recent-booking-details span {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+}
+
+.recent-booking-details strong {
+  color: white;
+
+  font-size: 13px;
+}
+
+/* =========================================================
+   STATUS BADGES
+========================================================= */
+
+.booking-status {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 6px 9px;
+
+  border-radius: 7px;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  text-transform: uppercase;
+}
+
+.booking-status.confirmed {
+  color: var(--dash-green);
+
+  background:
+    rgba(52, 211, 153, 0.1);
+}
+
+.booking-status.cancelled {
+  color: var(--dash-red);
+
+  background:
+    rgba(251, 113, 133, 0.1);
+}
+
+.booking-status.completed {
+  color: #166534;
+  background: #ecfdf3;
+}
+
+.booking-status.pending {
+  color: var(--dash-yellow);
+
+  background:
+    rgba(251, 191, 36, 0.1);
+}
+
+/* =========================================================
+   MONTHLY ANALYTICS
+========================================================= */
+
+.monthly-analytics {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 9px;
+}
+
+.monthly-row {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr 1fr;
+
+  align-items: center;
+
+  padding: 17px;
+
+  border-radius: 14px;
+
+  background: #091321;
+
+  border: 1px solid rgba(96, 165, 250, 0.07);
+}
+
+.monthly-month strong {
+  display: block;
+
+  font-size: 14px;
+}
+
+.monthly-month span {
+  color: var(--dash-muted);
+
+  font-size: 10px;
+}
+
+.monthly-bookings span,
+.monthly-revenue span {
+  display: block;
+
+  color: var(--dash-muted);
+
+  font-size: 10px;
+
+  margin-bottom: 4px;
+}
+
+.monthly-bookings strong,
+.monthly-revenue strong {
+  font-size: 14px;
+}
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.dashboard-empty {
+  min-height: 130px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-direction: column;
+
+  gap: 8px;
+
+  color: var(--dash-muted);
+
+  border: 1px dashed rgba(96, 165, 250, 0.15);
+
+  border-radius: 15px;
+}
+
+.dashboard-empty svg {
+  font-size: 25px;
+
+  color: var(--dash-blue-light);
+}
+
+.dashboard-empty p {
+  margin: 0;
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   QUICK ACCESS
+========================================================= */
+
+/*
+   This section is intentionally arranged from LEFT.
+*/
+
+.dashboard-actions {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 15px;
+}
+
+.dashboard-action {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  min-height: 120px;
+
+  padding: 20px;
+
+  text-decoration: none;
+
+  color: inherit;
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0d1b30,
+      #08111f
+    );
+
+  border: 1px solid rgba(96, 165, 250, 0.1);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.dashboard-action:hover {
+  transform: translateY(-5px);
+
+  border-color:
+    rgba(59, 130, 246, 0.4);
+
+  background:
+    linear-gradient(
+      135deg,
+      #102341,
+      #091321
+    );
+}
+
+.action-icon {
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 13px;
+
+  background:
+    rgba(59, 130, 246, 0.12);
+
+  color: var(--dash-blue-light);
+
+  font-size: 20px;
+}
+
+.action-copy {
+  min-width: 0;
+}
+
+.action-copy > span {
+  color: var(--dash-blue-light);
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+}
+
+.action-copy h3 {
+  margin: 4px 0;
+
+  font-size: 15px;
+}
+
+.action-copy p {
+  margin: 0;
+
+  color: var(--dash-muted);
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+.action-arrow {
+  position: absolute;
+
+  right: 17px;
+  top: 17px;
+
+  color: var(--dash-muted-2);
+
+  transition: 0.2s ease;
+}
+
+.dashboard-action:hover .action-arrow {
+  color: var(--dash-blue-light);
+
+  transform: translate(2px, -2px);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .admin-dashboard-layout {
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 18px;
+    width: min(100% - 30px, 1000px);
+  }
+
+  .dashboard-stats {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .dashboard-actions {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .today-performance {
+    grid-template-columns:
+      1fr;
+  }
+
+  .recent-booking-details {
+    flex-wrap: wrap;
+
+    justify-content: flex-end;
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 760px) {
+
+  .dashboard-page {
+    padding-top: 20px;
+  }
+
+  .admin-dashboard-layout {
+    display: block;
+    width: calc(100% - 25px);
+  }
+
+  .dashboard-sidebar {
+    position: static;
+    min-height: 0;
+    margin-bottom: 20px;
+    padding: 16px 12px;
+  }
+
+  .sidebar-header {
+    padding-bottom: 14px;
+  }
+
+  .sidebar-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 18px;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+
+  .sidebar-label,
+  .sidebar-actions,
+  .sidebar-bottom,
+  .sidebar-divider {
+    display: none;
+  }
+
+  .admin-page-frame {
+    width: min(
+      100% - 25px,
+      650px
+    );
+  }
+
+  .dashboard-hero {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 20px;
+
+    padding: 25px;
+  }
+
+  .dashboard-date {
+    width: 100%;
+
+    justify-content: center;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-section {
+    padding: 20px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .dashboard-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .recent-booking {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .recent-booking-details {
+    width: 100%;
+
+    justify-content: flex-start;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .admin-dashboard-layout {
+    width: calc(100% - 18px);
+  }
+
+  .sidebar-link {
+    font-size: 11px;
+  }
+
+  .admin-page-frame {
+    width: calc(100% - 18px);
+  }
+
+  .dashboard-hero {
+    padding: 20px;
+
+    border-radius: 20px;
+  }
+
+  .dashboard-hero h1 {
+    font-size: 30px;
+  }
+
+  .dashboard-section {
+    padding: 17px;
+
+    border-radius: 18px;
+  }
+
+  .dashboard-stat {
+    min-height: 90px;
+
+    padding: 16px;
+  }
+
+  .dashboard-stat strong {
+    font-size: 21px;
+  }
+
+  .popular-turf-card {
+    grid-template-columns:
+      45px 1fr;
+  }
+
+  .popular-bookings {
+    grid-column: 2;
+
+    text-align: left;
+  }
+
+  .monthly-row {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+  }
+
+  .recent-booking-details {
+    gap: 10px;
+  }
+
+  .dashboard-action {
+    min-height: 105px;
+  }
+}
+
+/* =========================================================
+   SMOOTH SCROLL
+========================================================= */
+
+.dashboard-page * {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   SELECTION
+========================================================= */
+
+.dashboard-page ::selection {
+  background: rgba(59, 130, 246, 0.35);
+
+  color: white;
+}
+
+.recent-booking-main,
+.popular-turf-info,
+.monthly-month {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

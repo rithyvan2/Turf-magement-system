@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <!-- Cricket Ball -->
+  <circle cx="96" cy="96" r="84" fill="#c41e3a"/>
+  <!-- White stitching seam -->
+  <path d="M 60 96 Q 96 72 132 96" stroke="white" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- Bat -->
+  <rect x="84" y="24" width="24" height="60" fill="#8B4513" rx="12"/>
+  <!-- Bat handle -->
+  <rect x="90" y="84" width="12" height="45" fill="#654321" rx="6"/>
+</svg>

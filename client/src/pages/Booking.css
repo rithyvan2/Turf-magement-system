@@ -1,0 +1,913 @@
+/* =================================
+   TURF UNAVAILABLE PAGE
+================================= */
+
+.unavailable-page-card {
+  width: 100%;
+  max-width: 520px;
+
+  background: #ffffff;
+
+  border-radius: 24px;
+
+  padding: 50px 35px;
+
+  text-align: center;
+
+  box-sizing: border-box;
+
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+
+  border: 1px solid #e2e8f0;
+
+  margin-top: 60px;
+}
+
+
+/* ICON */
+
+.unavailable-icon {
+  width: 80px;
+  height: 80px;
+
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fee2e2;
+
+  border-radius: 50%;
+
+  font-size: 38px;
+}
+
+
+/* TITLE */
+
+.unavailable-page-card h1 {
+  margin: 0 0 12px;
+
+  color: #dc2626;
+
+  font-size: 28px;
+
+  font-weight: 700;
+}
+
+
+/* MESSAGE */
+
+.unavailable-page-card p {
+  margin: 0 auto;
+
+  max-width: 420px;
+
+  color: #475569;
+
+  font-size: 16px;
+
+  line-height: 1.6;
+}
+
+
+.unavailable-page-card strong {
+  color: #0f172a;
+}
+
+
+/* SUB TEXT */
+
+.unavailable-subtext {
+  margin-top: 8px !important;
+
+  color: #64748b !important;
+
+  font-size: 14px !important;
+}
+
+
+/* BACK BUTTON */
+
+.back-to-turfs-btn {
+  margin-top: 28px;
+
+  padding: 13px 24px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+
+.back-to-turfs-btn:hover {
+  background: #1d4ed8;
+
+  transform: translateY(-1px);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .booking-page {
+    padding: 20px 15px;
+  }
+
+  .unavailable-page-card {
+    padding: 40px 22px;
+
+    margin-top: 30px;
+
+    border-radius: 20px;
+  }
+
+  .unavailable-page-card h1 {
+    font-size: 24px;
+  }
+
+}
+
+/* =====================================================
+   PAGE CONTAINER
+===================================================== */
+
+.booking-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+.booking-wrapper {
+  width: 100%;
+  max-width: 680px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f1f5f9;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) and (min-width: 601px) {
+  .booking-page { padding: 28px 18px; }
+  .booking-wrapper { max-width: 760px; }
+  .booking-content { padding: 26px 22px; gap: 25px; }
+}
+
+
+/* =====================================================
+   HERO HEADER
+===================================================== */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dark overlay */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.9),
+    rgba(15, 23, 42, 0.1)
+  );
+
+  padding: 24px;
+  color: #ffffff;
+}
+
+.hero-overlay h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.hero-overlay p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+
+/* =====================================================
+   AVAILABILITY BADGE
+===================================================== */
+
+.availability-status {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+
+  padding: 8px 16px;
+
+  border-radius: 999px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  backdrop-filter: blur(6px);
+}
+
+.availability-status.available {
+  background: rgba(22, 163, 74, 0.95);
+  color: #ffffff;
+}
+
+.availability-status.unavailable {
+  background: rgba(220, 38, 38, 0.95);
+  color: #ffffff;
+}
+
+
+/* =====================================================
+   UNAVAILABLE OVERLAY
+===================================================== */
+
+.unavailable-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(15, 23, 42, 0.55);
+
+  z-index: 5;
+}
+
+.unavailable-message {
+  background: #ffffff;
+  padding: 20px 28px;
+
+  border-radius: 16px;
+
+  text-align: center;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.unavailable-message h2 {
+  margin: 0 0 6px;
+
+  color: #dc2626;
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.unavailable-message p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   CONTENT WRAPPER
+===================================================== */
+
+.booking-content {
+  padding: 32px 28px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 32px;
+}
+
+
+/* =====================================================
+   TURF QUICK STATS
+===================================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 16px;
+
+  background: #f8fafc;
+
+  padding: 18px;
+
+  border-radius: 16px;
+
+  border: 1px solid #f1f5f9;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+
+  gap: 5px;
+}
+
+.stat-label {
+  font-size: 12px;
+
+  color: #64748b;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 15px;
+
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+
+/* =====================================================
+   AVAILABILITY STAT
+===================================================== */
+
+.stat-value.available-text {
+  color: #16a34a;
+}
+
+.stat-value.unavailable-text {
+  color: #dc2626;
+}
+
+
+/* =====================================================
+   OWNER CARD
+===================================================== */
+
+.owner-info-card {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 16px 20px;
+
+  background: #f8fafc;
+
+  border-radius: 16px;
+
+  border: 1px solid #f1f5f9;
+}
+
+.owner-details {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.owner-title {
+  font-size: 12px;
+
+  color: #64748b;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+}
+
+.owner-name {
+  font-size: 15px;
+
+  font-weight: 600;
+
+  color: #0f172a;
+}
+
+.map-link-btn {
+  padding: 8px 14px;
+
+  background: #ffffff;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 10px;
+
+  color: #2563eb;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+
+  white-space: nowrap;
+}
+
+.map-link-btn:hover {
+  background: #eff6ff;
+
+  border-color: #2563eb;
+}
+
+
+/* =====================================================
+   BOOKING FORM
+===================================================== */
+
+.form-section {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 24px;
+}
+
+.input-block {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.input-block label {
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #1e293b;
+}
+
+
+/* =====================================================
+   INPUT
+===================================================== */
+
+.clean-input {
+  width: 100%;
+
+  padding: 14px 16px;
+
+  border-radius: 12px;
+
+  border: 1px solid #cbd5e1;
+
+  font-size: 15px;
+
+  background: #ffffff;
+
+  box-sizing: border-box;
+
+  outline: none;
+
+  transition: all 0.2s ease;
+}
+
+.clean-input:focus {
+  border-color: #2563eb;
+
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.clean-input:disabled {
+  background: #f1f5f9;
+
+  color: #94a3b8;
+
+  cursor: not-allowed;
+}
+
+
+/* =====================================================
+   TIME SLOTS
+===================================================== */
+
+.slot-scroll-container {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 12px;
+
+  max-height: 300px;
+
+  overflow-y: auto;
+
+  padding-right: 8px;
+}
+
+.slot-scroll-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.slot-scroll-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+
+  border-radius: 20px;
+}
+
+.clean-slot-btn {
+  padding: 14px 12px;
+
+  border-radius: 12px;
+
+  border: 1px solid #e2e8f0;
+
+  background: #ffffff;
+
+  color: #334155;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.clean-slot-btn:hover:not(:disabled) {
+  border-color: #2563eb;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+}
+
+.clean-slot-btn.selected {
+  background: #2563eb;
+
+  border-color: #2563eb;
+
+  color: #ffffff;
+
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+
+/* Already booked */
+
+.clean-slot-btn.booked,
+.clean-slot-btn:disabled {
+  background: #f1f5f9;
+
+  border-color: #e2e8f0;
+
+  color: #94a3b8;
+
+  cursor: not-allowed;
+
+  text-decoration: line-through;
+}
+
+
+/* =====================================================
+   DISABLED BOOKING AREA
+===================================================== */
+
+.booking-disabled {
+  opacity: 0.65;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+.booking-disabled-message {
+  padding: 18px;
+
+  border-radius: 14px;
+
+  background: #fef2f2;
+
+  border: 1px solid #fecaca;
+
+  color: #b91c1c;
+
+  text-align: center;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   BILLING SUMMARY
+===================================================== */
+
+.clean-summary {
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 16px;
+
+  padding: 20px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.summary-item {
+  display: flex;
+
+  justify-content: space-between;
+
+  font-size: 14px;
+
+  color: #475569;
+}
+
+.summary-divider {
+  height: 1px;
+
+  background: #e2e8f0;
+
+  margin: 4px 0;
+}
+
+.summary-item.total-item {
+  font-size: 18px;
+
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+.summary-item.total-item .price-highlight {
+  color: #16a34a;
+}
+
+
+/* =====================================================
+   UNAVAILABLE SUMMARY
+===================================================== */
+
+.unavailable-summary {
+  background: #fef2f2;
+
+  border: 1px solid #fecaca;
+
+  border-radius: 16px;
+
+  padding: 20px;
+
+  text-align: center;
+}
+
+.unavailable-summary h3 {
+  margin: 0 0 6px;
+
+  color: #dc2626;
+
+  font-size: 18px;
+}
+
+.unavailable-summary p {
+  margin: 0;
+
+  color: #991b1b;
+
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   PRIMARY BUTTON
+===================================================== */
+
+.primary-pay-btn {
+  width: 100%;
+
+  padding: 18px;
+
+  border-radius: 14px;
+
+  border: none;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+.primary-pay-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+
+  transform: translateY(-1px);
+}
+
+.primary-pay-btn:disabled {
+  background: #cbd5e1;
+
+  box-shadow: none;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+
+/* =====================================================
+   UNAVAILABLE BUTTON
+===================================================== */
+
+.primary-pay-btn.unavailable-btn {
+  background: #dc2626;
+
+  box-shadow: none;
+
+  cursor: not-allowed;
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 700px) {
+  .booking-page {
+    padding: 20px 12px;
+  }
+
+  .booking-wrapper {
+    border-radius: 18px;
+  }
+
+  .booking-content {
+    padding: 24px 20px;
+
+    gap: 24px;
+  }
+
+  .hero-section {
+    height: 240px;
+  }
+
+  .stats-grid {
+    gap: 8px;
+
+    padding: 14px;
+  }
+
+  .stat-value {
+    font-size: 14px;
+  }
+
+  .owner-info-card {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .map-link-btn {
+    width: 100%;
+
+    text-align: center;
+  }
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 500px) {
+  .booking-page {
+    padding: 0;
+  }
+
+  .booking-wrapper {
+    min-height: 100vh;
+
+    border-radius: 0;
+
+    border: none;
+  }
+
+  .hero-section {
+    height: 230px;
+  }
+
+  .hero-overlay {
+    padding: 18px;
+  }
+
+  .hero-overlay h1 {
+    font-size: 23px;
+  }
+
+  .booking-content {
+    padding: 22px 16px;
+
+    gap: 22px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+  }
+
+  .stat-item {
+    flex-direction: row;
+
+    justify-content: space-between;
+
+    text-align: left;
+
+    padding: 4px 8px;
+  }
+
+  .slot-scroll-container {
+    grid-template-columns: 1fr;
+
+    max-height: 320px;
+  }
+
+  .clean-slot-btn {
+    padding: 15px;
+  }
+
+  .clean-summary {
+    padding: 18px;
+  }
+
+  .primary-pay-btn {
+    padding: 16px;
+  }
+
+  .unavailable-message {
+    width: calc(100% - 40px);
+
+    box-sizing: border-box;
+  }
+}
+
+.owner-name,
+.unavailable-message {
+  overflow-wrap: anywhere;
+}

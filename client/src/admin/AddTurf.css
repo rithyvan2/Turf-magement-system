@@ -1,0 +1,280 @@
+.admin-add-turf-page {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 6vw, 72px) !important;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(37, 99, 235, 0.25), transparent 26%),
+    radial-gradient(circle at 92% 76%, rgba(14, 165, 233, 0.13), transparent 29%),
+    #050912 !important;
+  color: #e2e8f0;
+}
+
+.admin-add-turf-card {
+  position: relative;
+  width: min(100%, 940px);
+  padding: 0 0 34px !important;
+  overflow: hidden;
+  border: 1px solid rgba(96, 165, 250, 0.17) !important;
+  border-radius: 24px !important;
+  background: #0a1220 !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38) !important;
+}
+
+.add-turf-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 190px;
+  padding: 38px clamp(24px, 6vw, 68px);
+  background:
+    linear-gradient(115deg, rgba(30, 64, 175, 0.92), rgba(8, 47, 73, 0.95)),
+    #1d4ed8;
+}
+
+.add-turf-eyebrow {
+  color: #93c5fd;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.add-turf-hero h1 {
+  margin: 12px 0 8px !important;
+  color: #fff !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3.35rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: left !important;
+}
+
+.add-turf-hero p {
+  margin: 0;
+  color: #bfdbfe;
+  font-size: 14px;
+}
+
+.add-turf-hero-mark {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 22px 22px 22px 5px;
+  color: #fff;
+  font-size: 42px;
+  font-weight: 200;
+  transform: rotate(-6deg);
+}
+
+.add-turf-form {
+  padding: 25px clamp(24px, 6vw, 68px) 0;
+}
+
+.admin-add-turf-card input,
+.admin-add-turf-card select,
+.admin-add-turf-card textarea {
+  display: block;
+  width: 100% !important;
+  margin-top: 12px !important;
+  padding: 14px 16px !important;
+  box-sizing: border-box;
+  border: 1px solid #22324a !important;
+  border-radius: 10px !important;
+  outline: none;
+  background: #0d1727 !important;
+  color: #f8fafc;
+  font: inherit;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.admin-add-turf-card input::placeholder,
+.admin-add-turf-card textarea::placeholder {
+  color: #64748b;
+}
+
+.admin-add-turf-card input:focus,
+.admin-add-turf-card select:focus,
+.admin-add-turf-card textarea:focus {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+}
+
+.admin-add-turf-card textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.add-turf-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 34px 0 2px !important;
+  color: #f8fafc;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+}
+
+.add-turf-section-title::after {
+  height: 1px;
+  flex: 1;
+  background: #1e3048;
+  content: "";
+}
+
+.add-turf-field-label {
+  margin-top: 14px !important;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.admin-add-turf-card input,
+.admin-add-turf-card select,
+.admin-add-turf-card textarea {
+  max-width: 100%;
+}
+
+.admin-add-turf-facilities {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 15px !important;
+}
+
+.admin-add-turf-facilities label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 13px !important;
+  border: 1px solid #22324a !important;
+  border-radius: 10px !important;
+  background: #0d1727 !important;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 13px;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.admin-add-turf-facilities label:has(input:checked) {
+  border-color: rgba(96, 165, 250, 0.65) !important;
+  background: rgba(37, 99, 235, 0.14) !important;
+  color: #fff;
+}
+
+.admin-add-turf-facilities input[type="checkbox"] {
+  width: 17px !important;
+  height: 17px;
+  margin: 0 !important;
+  accent-color: #3b82f6;
+}
+
+.add-turf-upload {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 27px;
+  padding: 17px 18px;
+  border: 1px dashed #315176;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.07);
+}
+
+.add-turf-upload strong,
+.add-turf-upload span {
+  display: block;
+}
+
+.add-turf-upload strong {
+  color: #f8fafc;
+  font-size: 13px;
+}
+
+.add-turf-upload span {
+  margin-top: 4px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.add-turf-upload input[type="file"] {
+  width: min(100%, 260px) !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #bfdbfe;
+  font-size: 12px;
+}
+
+.add-turf-preview {
+  height: 270px !important;
+  margin-top: 18px !important;
+  border: 1px solid #22324a;
+  border-radius: 14px !important;
+}
+
+.add-turf-submit {
+  margin-top: 30px !important;
+  width: 100%;
+  padding: 16px !important;
+  border: 0;
+  border-radius: 11px !important;
+  background: linear-gradient(100deg, #2563eb, #0891b2) !important;
+  color: #fff;
+  font-size: 15px !important;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 14px 25px rgba(37, 99, 235, 0.24);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.add-turf-submit:hover {
+  box-shadow: 0 17px 32px rgba(37, 99, 235, 0.35);
+  transform: translateY(-2px);
+}
+
+.admin-add-turf-card img {
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .admin-add-turf-page {
+    padding: 18px 12px !important;
+  }
+
+  .add-turf-hero {
+    min-height: 160px;
+    padding: 28px 22px;
+  }
+
+  .add-turf-hero-mark {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px 15px 15px 4px;
+    font-size: 28px;
+  }
+
+  .add-turf-form {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .add-turf-upload {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .add-turf-upload input[type="file"] {
+    width: 100% !important;
+  }
+
+  .admin-add-turf-facilities {
+    grid-template-columns: 1fr !important;
+  }
+
+  .admin-add-turf-card h1 {
+    font-size: clamp(1.65rem, 8vw, 2rem);
+  }
+}

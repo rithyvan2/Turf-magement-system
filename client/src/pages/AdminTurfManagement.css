@@ -1,0 +1,980 @@
+/* =====================================================
+   PAGE
+===================================================== */
+
+.admin-turf-page {
+  min-height: 100vh;
+  padding: 40px;
+  background: linear-gradient(135deg, #eef4ff, #f8fafc);
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.admin-turf-header {
+  max-width: 1450px;
+  margin: 0 auto 30px;
+  padding: 28px 32px;
+
+  background: #ffffff;
+  border-radius: 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.admin-turf-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-turf-title > span {
+  font-size: 44px;
+}
+
+.admin-turf-title h1 {
+  margin: 0;
+  color: #172554;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.admin-turf-title p {
+  margin: 6px 0 0;
+  color: #64748b;
+}
+
+
+/* =====================================================
+   ADD BUTTON
+===================================================== */
+
+.add-turf-btn {
+  border: none;
+  padding: 13px 20px;
+
+  border-radius: 11px;
+
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+  );
+
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+
+  transition: 0.2s ease;
+}
+
+.add-turf-btn:hover {
+  transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   ERROR
+===================================================== */
+
+.admin-turf-error {
+  max-width: 1450px;
+  margin: 0 auto 25px;
+
+  padding: 17px 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  border-radius: 14px;
+
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+
+  color: #9a3412;
+}
+
+.admin-turf-error > span {
+  font-size: 25px;
+}
+
+.admin-turf-error div {
+  flex: 1;
+}
+
+.admin-turf-error strong {
+  display: block;
+}
+
+.admin-turf-error p {
+  margin: 4px 0 0;
+}
+
+.admin-turf-error button {
+  border: none;
+  background: transparent;
+  color: #9a3412;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   STATS
+===================================================== */
+
+.turf-stats {
+  max-width: 1450px;
+  margin: 0 auto 30px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  padding: 22px;
+
+  background: white;
+  border-radius: 17px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+
+  border-radius: 14px;
+
+  display: grid;
+  place-items: center;
+
+  font-size: 24px;
+}
+
+.stat-icon.blue {
+  background: #dbeafe;
+}
+
+.stat-icon.green {
+  background: #dcfce7;
+}
+
+.stat-icon.orange {
+  background: #ffedd5;
+}
+
+.stat-icon.purple {
+  background: #ede9fe;
+}
+
+.stat-card span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 4px;
+  color: #172554;
+  font-size: 25px;
+}
+
+
+/* =====================================================
+   TURF GRID
+===================================================== */
+
+.turf-grid {
+  max-width: 1450px;
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 25px;
+
+  align-items: stretch;
+}
+
+
+/* =====================================================
+   TURF CARD
+===================================================== */
+
+.admin-turf-card {
+  overflow: hidden;
+
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: white;
+
+  border-radius: 20px;
+
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.admin-turf-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.14);
+}
+
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.admin-turf-image {
+  height: 230px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background: #e2e8f0;
+}
+
+.admin-turf-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+
+  transition: transform 0.4s ease;
+}
+
+.admin-turf-card:hover
+.admin-turf-image img {
+  transform: scale(1.06);
+}
+
+.no-turf-image {
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+
+  font-size: 60px;
+}
+
+
+/* =====================================================
+   AVAILABILITY
+===================================================== */
+
+.availability-badge {
+  position: absolute;
+
+  top: 14px;
+  left: 14px;
+
+  padding: 7px 13px;
+
+  border-radius: 20px;
+
+  color: white;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.availability-badge.available {
+  background: #16a34a;
+}
+
+.availability-badge.unavailable {
+  background: #dc2626;
+}
+
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.admin-turf-content {
+  padding: 22px;
+
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.turf-card-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  min-height: 58px;
+}
+
+.turf-card-heading h2 {
+  margin: 0;
+
+  color: #172554;
+
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.sport-badge {
+  display: inline-block;
+
+  margin-top: 7px;
+
+  padding: 5px 9px;
+
+  border-radius: 7px;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rating {
+  color: #b45309;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.turf-location {
+  margin-top: 15px;
+
+  min-height: 21px;
+
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+.turf-price {
+  margin-top: 15px;
+
+  color: #15803d;
+
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.turf-price span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.turf-owner {
+  margin-top: 15px;
+
+  min-height: 76px;
+
+  padding: 13px;
+
+  border-radius: 11px;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.turf-owner strong {
+  color: #334155;
+  font-size: 12px;
+}
+
+.turf-owner p {
+  margin: 4px 0;
+
+  color: #1e293b;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.turf-owner small {
+  color: #64748b;
+}
+
+
+/* =====================================================
+   ACTIONS
+===================================================== */
+
+.turf-actions {
+  margin-top: auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+}
+
+.turf-actions button {
+  padding: 10px;
+
+  border: none;
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  font-weight: 700;
+
+  transition: 0.2s ease;
+}
+
+.edit-btn {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.edit-btn:hover {
+  background: #dbeafe;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.delete-btn:hover {
+  background: #fecaca;
+}
+
+
+/* =====================================================
+   EMPTY
+===================================================== */
+
+.empty-turf {
+  max-width: 650px;
+
+  margin: 70px auto;
+
+  padding: 60px 30px;
+
+  text-align: center;
+
+  background: white;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.empty-turf-icon {
+  font-size: 65px;
+}
+
+.empty-turf h2 {
+  color: #1e293b;
+}
+
+.empty-turf p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.turf-modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  padding: 25px;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(15, 23, 42, 0.6);
+
+  backdrop-filter: blur(5px);
+}
+
+.turf-modal {
+  width: min(900px, 100%);
+
+  max-height: 92vh;
+
+  overflow-y: auto;
+
+  background: white;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 30px 80px rgba(15, 23, 42, 0.25);
+}
+
+
+/* =====================================================
+   MODAL HEADER
+===================================================== */
+
+.turf-modal-header {
+  position: sticky;
+
+  top: 0;
+
+  z-index: 2;
+
+  padding: 22px 25px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  background: white;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.turf-modal-header h2 {
+  margin: 0;
+
+  color: #172554;
+
+  font-size: 24px;
+}
+
+.turf-modal-header p {
+  margin: 4px 0 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+.modal-close {
+  width: 38px;
+  height: 38px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  background: #f1f5f9;
+
+  color: #475569;
+
+  cursor: pointer;
+
+  font-size: 18px;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.turf-form {
+  padding: 25px;
+}
+
+.form-section {
+  margin-bottom: 28px;
+
+  padding-bottom: 25px;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.form-section h3 {
+  margin: 0 0 18px;
+
+  color: #1e293b;
+
+  font-size: 16px;
+}
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 17px;
+}
+
+.form-group {
+  min-width: 0;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #334155;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 11px 13px;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 9px;
+
+  outline: none;
+
+  font-family: inherit;
+
+  color: #1e293b;
+
+  background: white;
+
+  transition: 0.2s ease;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.image-upload {
+  padding: 18px;
+
+  border: 2px dashed #cbd5e1;
+
+  border-radius: 12px;
+
+  background: #f8fafc;
+}
+
+.image-upload input {
+  width: 100%;
+}
+
+.image-upload p {
+  margin: 10px 0 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   FACILITIES
+===================================================== */
+
+.facility-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 12px;
+}
+
+.facility-item {
+  padding: 12px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 10px;
+
+  background: #f8fafc;
+
+  cursor: pointer;
+
+  color: #334155;
+
+  font-size: 13px;
+
+  transition: 0.2s ease;
+}
+
+.facility-item:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.facility-item input {
+  accent-color: #2563eb;
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status-toggle {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: #334155;
+
+  font-size: 14px;
+
+  cursor: pointer;
+}
+
+.status-toggle input {
+  width: 18px;
+  height: 18px;
+
+  accent-color: #16a34a;
+}
+
+
+/* =====================================================
+   FORM ACTIONS
+===================================================== */
+
+.form-actions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 12px;
+}
+
+.form-actions button {
+  padding: 12px 20px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  font-weight: 700;
+}
+
+.cancel-form-btn {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.save-turf-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.save-turf-btn:hover {
+  background: #1d4ed8;
+}
+
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+.admin-turf-loading {
+  min-height: 70vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  color: #2563eb;
+}
+
+.turf-spinner {
+  width: 45px;
+  height: 45px;
+
+  margin-bottom: 15px;
+
+  border: 5px solid #dbeafe;
+
+  border-top-color: #2563eb;
+
+  border-radius: 50%;
+
+  animation: turfSpin 0.8s linear infinite;
+}
+
+@keyframes turfSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+  .admin-turf-page {
+    padding: 30px;
+  }
+
+  .turf-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .turf-stats {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+  .admin-turf-page {
+    padding: 20px 15px;
+  }
+
+  .admin-turf-header {
+    padding: 22px;
+
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .add-turf-btn {
+    width: 100%;
+  }
+
+  .turf-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .turf-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full {
+    grid-column: auto;
+  }
+
+  .facility-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .turf-modal-overlay {
+    padding: 10px;
+  }
+
+  .turf-modal {
+    max-height: 96vh;
+  }
+
+  .turf-form {
+    padding: 18px;
+  }
+
+  .turf-modal-header {
+    padding: 18px;
+  }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 450px) {
+
+  .admin-turf-title h1 {
+    font-size: 25px;
+  }
+
+  .admin-turf-title > span {
+    font-size: 34px;
+  }
+
+  .admin-turf-image {
+    height: 210px;
+  }
+
+}

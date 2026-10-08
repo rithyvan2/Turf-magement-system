@@ -1,0 +1,218 @@
+/* Outer Container */
+.profile-container {
+  width: 100%;
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+/* Profile Card */
+.profile-card {
+  width: 100%;
+  max-width: 480px;
+  background-color: #111827 !important;
+  border: 1px solid #374151 !important;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+}
+
+/* Header Section */
+.profile-header {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.avatar-circle {
+  width: 60px;
+  height: 60px;
+  background-color: #111827 !important;
+  color: #10b981 !important;
+  font-size: 1.8rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px auto;
+  border: 3px solid #ffffff !important;
+}
+
+.profile-name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff !important;
+}
+
+.profile-email {
+  margin: 4px 0 0 0;
+  font-size: 0.9rem;
+  color: #f3f4f6 !important;
+}
+
+/* Info List Section */
+.profile-body {
+  padding: 24px;
+  background-color: #111827 !important;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #1f2937 !important;
+}
+
+.info-row:last-child {
+  border-bottom: none !important;
+}
+
+.info-label {
+  color: #9ca3af !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.info-value {
+  color: #ffffff !important;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.id-code {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #9ca3af !important;
+}
+
+.role-badge {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+  color: #34d399 !important;
+  border: 1px solid #10b981 !important;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Form Styles */
+.profile-form {
+  padding: 24px;
+  background-color: #111827 !important;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  color: #9ca3af !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.form-group input {
+  background-color: #1f2937 !important;
+  border: 1px solid #4b5563 !important;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #ffffff !important;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #10b981 !important;
+}
+
+/* Buttons */
+.profile-footer {
+  padding: 0 24px 24px 24px;
+  background-color: #111827 !important;
+}
+
+.edit-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #10b981 !important;
+  color: #000000 !important;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.save-btn {
+  flex: 1;
+  padding: 10px;
+  background-color: #10b981 !important;
+  color: #000000 !important;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  flex: 1;
+  padding: 10px;
+  background-color: #374151 !important;
+  color: #ffffff !important;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-alert {
+  margin: 16px 24px 0 24px;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.profile-alert.success {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+  color: #34d399 !important;
+}
+
+.profile-alert.error {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+}
+
+.info-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .profile-container { align-items: flex-start; padding: 24px 12px; }
+  .profile-body, .profile-form { padding: 20px 16px; }
+  .info-row { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .info-value { text-align: left; }
+}
+
+@media (max-width: 420px) {
+  .button-group { flex-direction: column; }
+}
