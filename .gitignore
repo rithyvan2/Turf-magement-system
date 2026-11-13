@@ -1,0 +1,17 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Installed dependencies
+node_modules/
+
+# Generated output
+build/
+coverage/
+*.log
+
+# Local editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
