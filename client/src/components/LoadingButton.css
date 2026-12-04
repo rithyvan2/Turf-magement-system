@@ -1,0 +1,24 @@
+.loading-button-spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.55em;
+  border: 0.14em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.15em;
+  animation: loading-button-spin 0.75s linear infinite;
+}
+
+@keyframes loading-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-button-spinner {
+    animation: none;
+    border-right-color: currentColor;
+  }
+}
