@@ -68,3 +68,25 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Vercel deployment
+
+Deploy the `client` directory with these Vercel settings:
+
+- Framework preset: Create React App
+- Build command: `npm run build`
+- Output directory: `build`
+- Install command: `npm install`
+
+Add this production environment variable in the Vercel project settings:
+
+```text
+REACT_APP_API_URL=https://turfkart-backend-8d3y.onrender.com/api
+```
+
+CRA embeds `REACT_APP_*` values during the build, so redeploy after changing
+this variable. The Socket.IO client derives its server origin from this API
+URL.
+
+After Vercel provides the frontend URL, add that exact origin to the Render
+backend's `CLIENT_URLS` environment variable (without a trailing slash).

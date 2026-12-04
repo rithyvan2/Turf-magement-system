@@ -29,13 +29,18 @@ const browserDevelopmentApiUrl =
   process.env.NODE_ENV === "development" &&
   typeof window !== "undefined" &&
   isLocalDevelopmentHost(hostname)
-    ? `${protocol}//${hostname}:3000/api`
+    ? `${protocol}//${hostname}:5000/api`
     : null;
+
+const defaultApiUrl =
+  process.env.NODE_ENV === "production"
+    ? "https://turfkart-backend-8d3y.onrender.com/api"
+    : `${protocol}//${hostname}:5000/api`;
 
 export const API_BASE_URL =
   browserDevelopmentApiUrl ||
   process.env.REACT_APP_API_URL ||
-  `${protocol}//${hostname}:3000/api`;
+  defaultApiUrl;
 
 export const SERVER_BASE_URL = new URL(API_BASE_URL).origin;
 
