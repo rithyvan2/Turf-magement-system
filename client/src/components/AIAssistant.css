@@ -1,40 +1,132 @@
 /* =====================================================
+   TURFKART AI ASSISTANT - LIQUID GLASS (iOS style)
+   Drop-in replacement: all class names are unchanged.
+   Works on PC, tablet and mobile.
+   Colors inherit the shared global theme tokens.
+===================================================== */
+
+
+/* =====================================================
+   THEME
+===================================================== */
+
+.ai-floating-button,
+.ai-assistant {
+  --glass: var(--color-panel);
+  --glass-strong: var(--color-panel-strong);
+  --glass-border: var(--color-border);
+  --glass-shine: var(--color-glass-shine);
+  --surface: var(--color-panel);
+  --surface-hover: var(--color-border-strong);
+  --surface-border: var(--color-border);
+  --text: var(--color-text);
+  --text-soft: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --accent: var(--color-gold);
+  --accent-2: var(--color-gold);
+  --accent-glow: var(--color-orb-gold);
+  --blur: blur(24px) saturate(180%);
+  --ease: var(--ease-spring);
+
+  --pad: 20px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+
+/* =====================================================
    FLOATING AI BUTTON
 ===================================================== */
 
 .ai-floating-button {
   position: fixed;
-  right: 25px;
-  bottom: 25px;
+  right: calc(24px + var(--safe-right));
+  bottom: calc(24px + var(--safe-bottom));
 
-  width: 60px;
-  height: 60px;
+  width: 62px;
+  height: 62px;
 
-  border: none;
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--glass-border);
   border-radius: 50%;
 
-  background: linear-gradient(
-    135deg,
-    #2563eb,
-    #06b6d4
-  );
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(255, 255, 255, 0.55),
+      rgba(255, 255, 255, 0) 45%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(37, 99, 235, 0.85),
+      rgba(6, 182, 212, 0.8)
+    );
+
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
 
   color: #ffffff;
-
   font-size: 27px;
+  line-height: 1;
 
   cursor: pointer;
 
   box-shadow:
-    0 8px 25px rgba(0, 0, 0, 0.3);
+    inset 0 1.5px 0 var(--glass-shine),
+    inset 0 -6px 14px rgba(0, 40, 120, 0.25),
+    0 10px 30px var(--accent-glow),
+    0 4px 12px rgba(0, 0, 0, 0.3);
 
   z-index: 9999;
 
-  transition: 0.25s ease;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+
+  animation: aiFloat 4.5s ease-in-out infinite;
+
+  -webkit-tap-highlight-color: transparent;
 }
 
 .ai-floating-button:hover {
-  transform: scale(1.08);
+  transform: scale(1.1);
+
+  box-shadow:
+    inset 0 1.5px 0 var(--glass-shine),
+    inset 0 -6px 14px rgba(0, 40, 120, 0.25),
+    0 14px 38px var(--accent-glow),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.ai-floating-button:active {
+  transform: scale(0.94);
+}
+
+.ai-floating-button:focus-visible,
+.ai-close-button:focus-visible,
+.ai-input-area button:focus-visible,
+.ai-book-turf-btn:focus-visible,
+.slot-button:focus-visible,
+.ai-quick-actions button:focus-visible,
+.ai-clear-results:focus-visible,
+.ai-booking-history-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@keyframes aiFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -4px;
+  }
 }
 
 
@@ -45,35 +137,67 @@
 .ai-assistant {
   position: fixed;
 
-  right: 25px;
-  bottom: 95px;
+  right: calc(24px + var(--safe-right));
+  bottom: calc(100px + var(--safe-bottom));
 
-  width: 360px;
-  max-width: calc(100vw - 30px);
+  width: 400px;
+  max-width: calc(100vw - 24px);
 
-  height: 520px;
-  max-height: calc(100vh - 40px);
-
-  background: #f8fafc;
-
-  border-radius: 18px;
-
-  overflow: hidden;
+  height: min(560px, calc(100dvh - 130px - var(--safe-bottom)));
+  max-height: calc(100dvh - 24px);
 
   display: flex;
   flex-direction: column;
 
-  border: 1px solid #dbe3ef;
+  overflow: hidden;
+
+  border-radius: 28px;
+  border: 1px solid var(--glass-border);
+
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0) 40%
+    ),
+    var(--glass);
+
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+
+  color: var(--text);
 
   box-shadow:
-    0 20px 60px rgba(15, 23, 42, 0.25);
+    inset 0 1.5px 0 var(--glass-shine),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 30px 80px rgba(2, 8, 23, 0.55),
+    0 8px 24px rgba(2, 8, 23, 0.3);
 
-  z-index: 9999;
+  z-index: 10000;
 
   font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    "Segoe UI",
+    Roboto,
     Arial,
-    Helvetica,
     sans-serif;
+
+  transform-origin: bottom right;
+  animation: aiOpen 0.45s var(--ease) both;
+}
+
+@keyframes aiOpen {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 
@@ -84,27 +208,25 @@
 .ai-header {
   min-height: 72px;
 
-  padding: 15px 18px;
+  padding: 14px var(--pad);
 
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
 
-  background:
-    linear-gradient(
-      135deg,
-      #111827,
-      #1d4ed8
-    );
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--surface-border);
 
-  color: #ffffff;
+  color: var(--text);
 }
 
 .ai-header-title {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
+  letter-spacing: -0.2px;
 
-  color: #ffffff;
+  color: var(--text);
 }
 
 .ai-header-subtitle {
@@ -112,30 +234,90 @@
 
   font-size: 12px;
 
-  color: #dbeafe;
+  color: var(--text-soft);
 }
 
 .ai-close-button {
-  width: 35px;
-  height: 35px;
+  width: 44px;
+  height: 44px;
 
-  border: none;
+  flex-shrink: 0;
 
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--surface-border);
   border-radius: 50%;
 
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--surface);
 
-  color: #ffffff;
+  color: var(--text);
 
-  font-size: 25px;
-
+  font-size: 24px;
   line-height: 1;
 
   cursor: pointer;
+
+  transition:
+    background 0.25s var(--ease),
+    transform 0.25s var(--ease);
+
+  -webkit-tap-highlight-color: transparent;
 }
 
 .ai-close-button:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: var(--surface-hover);
+}
+
+.ai-close-button:active {
+  transform: scale(0.92);
+}
+
+
+/* Header text block: neat stacked title + subtitle,
+   even if the markup uses h1-h4 / p / span or default margins */
+
+.ai-header > div:first-child {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.ai-header .ai-header-title,
+.ai-header :is(h1, h2, h3, h4) {
+  margin: 0;
+
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+
+  color: var(--text);
+}
+
+.ai-header .ai-header-subtitle,
+.ai-header p {
+  margin: 0;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+
+  color: var(--text-soft);
+}
+
+.ai-floating-button img {
+  width: 62%;
+  height: 62%;
+
+  object-fit: contain;
+  border-radius: 50%;
+
+  pointer-events: none;
 }
 
 
@@ -145,12 +327,15 @@
 
 .ai-chat-body {
   flex: 1;
+  min-height: 0;
 
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 
-  padding: 16px;
+  padding: 16px var(--pad);
 
-  background: #f8fafc;
+  background: transparent;
 }
 
 
@@ -164,6 +349,8 @@
   margin-bottom: 12px;
 
   width: 100%;
+
+  animation: aiPop 0.35s var(--ease) both;
 }
 
 .ai-row {
@@ -174,30 +361,46 @@
   justify-content: flex-end;
 }
 
+@keyframes aiPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 
 /* =====================================================
    AI MESSAGE
 ===================================================== */
 
 .ai-message-bubble {
-  max-width: 82%;
+  max-width: 84%;
 
-  padding: 11px 14px;
+  padding: 11px 15px;
 
-  border-radius: 14px 14px 14px 4px;
+  border-radius: 20px 20px 20px 6px;
 
-  background: #ffffff;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
 
-  color: #172033;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 
-  border: 1px solid #dbe3ef;
+  color: var(--text);
 
   font-size: 14px;
-
   line-height: 1.5;
 
+  overflow-wrap: anywhere;
+
   box-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.05);
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 14px rgba(0, 0, 0, 0.15);
 }
 
 
@@ -206,22 +409,30 @@
 ===================================================== */
 
 .user-message {
-  max-width: 82%;
+  max-width: 84%;
 
-  padding: 11px 14px;
+  padding: 11px 15px;
 
-  border-radius: 14px 14px 4px 14px;
+  border-radius: 20px 20px 6px 20px;
 
-  background: #2563eb;
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent-2)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
 
   color: #ffffff;
 
   font-size: 14px;
-
   line-height: 1.5;
 
+  overflow-wrap: anywhere;
+
   box-shadow:
-    0 3px 8px rgba(37, 99, 235, 0.2);
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 18px var(--accent-glow);
 }
 
 
@@ -247,14 +458,17 @@
 
   overflow: hidden;
 
-  background: #ffffff;
+  background: var(--surface);
 
-  border: 1px solid #dbe3ef;
+  border: 1px solid var(--surface-border);
 
-  border-radius: 15px;
+  border-radius: 22px;
 
   box-shadow:
-    0 5px 15px rgba(15, 23, 42, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 8px 22px rgba(0, 0, 0, 0.25);
+
+  animation: aiPop 0.4s var(--ease) both;
 }
 
 
@@ -262,29 +476,36 @@
    TURF IMAGE
 ===================================================== */
 
+.ai-turf-image-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .ai-turf-image {
   width: 100%;
-  height: 155px;
+  height: 100%;
 
-  background: #eaf1ff;
-
-  overflow: hidden;
-  object-fit: cover;
   display: block;
+
+  object-fit: cover;
 }
 
 .ai-no-image {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 9;
 
   display: flex;
 
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 
   font-size: 48px;
 
-  background: #eaf1ff;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 
@@ -293,21 +514,21 @@
 ===================================================== */
 
 .ai-turf-info {
-  padding: 15px;
+  padding: 16px;
 
-  background: #ffffff;
+  background: transparent;
 
-  color: #172033;
+  color: var(--text);
 }
 
 .ai-turf-info h3 {
-  margin: 0 0 13px;
+  margin: 0 0 12px;
 
   font-size: 19px;
-
-  color: #0f172a;
-
   font-weight: 700;
+  letter-spacing: -0.2px;
+
+  color: var(--text);
 }
 
 
@@ -323,25 +544,27 @@
 
   gap: 10px;
 
-  padding: 7px 0;
+  padding: 8px 0;
 
-  border-bottom: 1px solid #eef2f7;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
   font-size: 13px;
 }
 
 .ai-detail span {
-  color: #64748b;
+  color: var(--text-muted);
 
   font-weight: 500;
 }
 
 .ai-detail strong {
-  color: #172033;
+  color: var(--text);
 
   font-weight: 600;
 
   text-align: right;
+
+  overflow-wrap: anywhere;
 }
 
 
@@ -351,32 +574,47 @@
 
 .ai-book-turf-btn {
   width: 100%;
+  min-height: 46px;
 
   margin-top: 14px;
+  padding: 12px;
 
-  padding: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
 
-  border: none;
+  border-radius: 14px;
 
-  border-radius: 9px;
-
-  background: #2563eb;
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent-2)
+  );
 
   color: #ffffff;
 
   font-size: 14px;
-
   font-weight: 700;
 
   cursor: pointer;
 
-  transition: 0.2s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 8px 20px var(--accent-glow);
+
+  transition:
+    transform 0.25s var(--ease),
+    filter 0.25s var(--ease);
+
+  -webkit-tap-highlight-color: transparent;
 }
 
 .ai-book-turf-btn:hover {
-  background: #1d4ed8;
+  filter: brightness(1.1);
 
   transform: translateY(-1px);
+}
+
+.ai-book-turf-btn:active {
+  transform: scale(0.98);
 }
 
 
@@ -386,26 +624,221 @@
 
 .ai-clear-results {
   width: 100%;
+  min-height: 40px;
 
   padding: 8px;
 
   margin-bottom: 10px;
 
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--surface-border);
 
-  border-radius: 8px;
+  border-radius: 14px;
 
-  background: #ffffff;
+  background: var(--surface);
 
-  color: #475569;
+  color: var(--text-soft);
 
   font-size: 12px;
+  font-weight: 600;
 
   cursor: pointer;
+
+  transition: background 0.25s var(--ease);
 }
 
 .ai-clear-results:hover {
-  background: #f1f5f9;
+  background: var(--surface-hover);
+}
+
+
+/* =====================================================
+   PERSONAL BOOKING HISTORY
+===================================================== */
+
+.ai-booking-results {
+  width: 100%;
+  margin: 4px 0 14px;
+}
+
+.ai-booking-card {
+  margin-bottom: 10px;
+  padding: 13px;
+
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.ai-booking-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ai-booking-card-heading strong {
+  min-width: 0;
+
+  color: var(--text);
+  font-size: 13px;
+
+  overflow-wrap: anywhere;
+}
+
+.ai-booking-status {
+  flex: 0 0 auto;
+
+  padding: 4px 9px;
+
+  border-radius: 999px;
+
+  background: rgba(96, 165, 250, 0.2);
+  border: 1px solid rgba(147, 197, 253, 0.4);
+
+  color: #bfdbfe;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ai-booking-status.confirmed,
+.ai-booking-status.completed {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(74, 222, 128, 0.45);
+  color: #bbf7d0;
+}
+
+.ai-booking-status.pending {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.ai-booking-status.cancelled {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+.ai-booking-details {
+  display: grid;
+  gap: 4px;
+
+  margin-top: 9px;
+
+  color: var(--text-muted);
+  font-size: 12px;
+
+  overflow-wrap: anywhere;
+}
+
+.ai-booking-empty {
+  margin: 0 0 10px;
+  padding: 13px;
+
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.ai-booking-history-btn {
+  width: 100%;
+  min-height: 42px;
+
+  margin: 2px 0 10px;
+  padding: 9px;
+
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: background 0.25s var(--ease);
+}
+
+.ai-booking-history-btn:hover {
+  background: var(--surface-hover);
+}
+
+
+/* =====================================================
+   QUICK ACTIONS
+===================================================== */
+
+.ai-quick-actions {
+  display: flex;
+  gap: 8px;
+
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  padding: 10px var(--pad);
+
+  border-top: 1px solid var(--surface-border);
+
+  background: rgba(255, 255, 255, 0.05);
+
+  scrollbar-width: none;
+}
+
+.ai-quick-actions::-webkit-scrollbar {
+  display: none;
+}
+
+.ai-quick-actions button {
+  flex: 0 0 auto;
+
+  min-height: 36px;
+
+  padding: 8px 14px;
+
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s var(--ease),
+    transform 0.25s var(--ease);
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ai-quick-actions button:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.ai-quick-actions button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.ai-quick-actions button:disabled {
+  cursor: wait;
+  opacity: 0.55;
 }
 
 
@@ -419,24 +852,24 @@
   margin-top: 10px;
   margin-bottom: 14px;
 
-  padding: 15px;
+  padding: 16px;
 
-  background: #ffffff;
+  background: var(--surface);
 
-  border: 1px solid #dbe3ef;
+  border: 1px solid var(--surface-border);
 
-  border-radius: 14px;
+  border-radius: 22px;
 
   box-shadow:
-    0 4px 12px rgba(15, 23, 42, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 6px 18px rgba(0, 0, 0, 0.2);
 }
 
 .availability-title {
   font-size: 17px;
-
   font-weight: 700;
 
-  color: #0f172a;
+  color: var(--text);
 }
 
 .availability-date {
@@ -444,19 +877,17 @@
 
   font-size: 12px;
 
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .slot-heading {
   margin-top: 14px;
-
   margin-bottom: 9px;
 
   font-size: 13px;
-
   font-weight: 600;
 
-  color: #334155;
+  color: var(--text-soft);
 }
 
 
@@ -469,105 +900,61 @@
 
   flex-direction: column;
 
-  gap: 7px;
+  gap: 8px;
 }
 
 .slot-button {
   width: 100%;
+  min-height: 44px;
 
-  padding: 9px 10px;
+  padding: 10px 14px;
 
-  border-radius: 8px;
+  border-radius: 14px;
 
-  font-size: 12px;
-
+  font-size: 13px;
   font-weight: 600;
 
   text-align: left;
-}
 
+  transition:
+    background 0.25s var(--ease),
+    transform 0.25s var(--ease);
+
+  -webkit-tap-highlight-color: transparent;
+}
 
 /* AVAILABLE */
 
 .available-slot {
-  border: 1px solid #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.5);
 
-  background: #dcfce7;
+  background: rgba(34, 197, 94, 0.18);
 
-  color: #166534;
+  color: #bbf7d0;
 
   cursor: pointer;
 }
 
 .available-slot:hover {
-  background: #bbf7d0;
-
-  border-color: #4ade80;
+  background: rgba(34, 197, 94, 0.3);
 }
 
+.available-slot:active {
+  transform: scale(0.98);
+}
 
 /* BOOKED */
 
 .booked-slot {
-  border: 1px solid #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.45);
 
-  background: #fee2e2;
+  background: rgba(239, 68, 68, 0.16);
 
-  color: #991b1b;
+  color: #fecaca;
 
   cursor: not-allowed;
 
-  opacity: 0.85;
-}
-
-
-/* =====================================================
-   LOADING
-===================================================== */
-
-.ai-loading {
-  display: flex;
-
-  align-items: center;
-
-  gap: 5px;
-
-  margin-top: 5px;
-
-  padding: 8px;
-}
-
-.ai-loading span {
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-
-  background: #2563eb;
-
-  animation: aiBounce 1.2s infinite;
-}
-
-.ai-loading span:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.ai-loading span:nth-child(3) {
-  animation-delay: 0.3s;
-}
-
-@keyframes aiBounce {
-  0%,
-  60%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.5;
-  }
-
-  30% {
-    transform: translateY(-5px);
-    opacity: 1;
-  }
+  opacity: 0.8;
 }
 
 
@@ -580,73 +967,120 @@
 
   align-items: center;
 
-  gap: 8px;
+  gap: 10px;
 
-  padding: 12px;
+  padding: 14px var(--pad) calc(16px + var(--safe-bottom));
 
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
 
-  border-top: 1px solid #dbe3ef;
+  border-top: 1px solid var(--surface-border);
 }
 
 .ai-input-area input {
   flex: 1;
 
   min-width: 0;
+  height: 48px;
 
-  padding: 11px 13px;
+  padding: 0 18px;
 
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--surface-border);
 
-  border-radius: 10px;
+  border-radius: 999px;
 
   outline: none;
 
-  background: #f8fafc;
+  background: rgba(255, 255, 255, 0.1);
 
-  color: #172033;
+  color: var(--text);
 
-  font-size: 14px;
+  /* 16px stops iPhone Safari zooming on focus */
+  font-size: 16px;
+
+  transition:
+    border-color 0.25s var(--ease),
+    background 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
 }
 
 .ai-input-area input::placeholder {
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .ai-input-area input:focus {
-  border-color: #2563eb;
+  border-color: rgba(125, 211, 252, 0.8);
 
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
 
-  box-shadow:
-    0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
 }
 
 .ai-input-area button {
-  width: 42px;
-  height: 42px;
+  width: 48px;
+  height: 48px;
 
   flex-shrink: 0;
 
-  border: none;
+  display: grid;
+  place-items: center;
 
-  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
 
-  background: #2563eb;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent-2)
+  );
 
   color: #ffffff;
 
   font-size: 18px;
 
   cursor: pointer;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 6px 16px var(--accent-glow);
+
+  transition:
+    transform 0.25s var(--ease),
+    filter 0.25s var(--ease);
+
+  -webkit-tap-highlight-color: transparent;
 }
 
-.ai-input-area button:hover {
-  background: #1d4ed8;
+.ai-input-area button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.ai-input-area button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.ai-input-area .ai-cancel-button {
+  width: auto;
+  min-width: 62px;
+
+  padding: 0 14px;
+
+  border-radius: 999px;
+
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 16px rgba(220, 38, 38, 0.4);
+
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .ai-input-area button:disabled {
-  background: #94a3b8;
+  background: rgba(148, 163, 184, 0.45);
+
+  box-shadow: none;
 
   cursor: not-allowed;
 }
@@ -656,56 +1090,277 @@
    SCROLLBAR
 ===================================================== */
 
+.ai-chat-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
 .ai-chat-body::-webkit-scrollbar {
   width: 6px;
 }
 
 .ai-chat-body::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: transparent;
 }
 
 .ai-chat-body::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgba(255, 255, 255, 0.28);
 
   border-radius: 10px;
 }
 
 .ai-chat-body::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgba(255, 255, 255, 0.45);
 }
 
 
 /* =====================================================
-   MOBILE
+   TABLET (601px - 1024px)
+===================================================== */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+  .ai-assistant {
+    width: 420px;
+
+    height: min(560px, calc(100dvh - 130px - var(--safe-bottom)));
+  }
+
+}
+
+
+/* =====================================================
+   LARGE SCREENS (1600px and up)
+===================================================== */
+
+@media (min-width: 1600px) {
+
+  .ai-assistant {
+    width: 440px;
+
+    height: min(600px, calc(100dvh - 140px));
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE (up to 600px) - bottom sheet style
 ===================================================== */
 
 @media (max-width: 600px) {
 
-  .ai-assistant {
-    right: 10px;
-    bottom: 85px;
-
-    width: calc(100vw - 20px);
-
-    height: 70vh;
-
-    border-radius: 15px;
-  }
-
   .ai-floating-button {
-    right: 15px;
-    bottom: 15px;
+    right: calc(16px + var(--safe-right));
+    bottom: calc(16px + var(--safe-bottom));
 
     width: 56px;
     height: 56px;
+
+    font-size: 24px;
   }
 
-  .ai-turf-image {
-    height: 140px;
+  .ai-assistant {
+    left: auto;
+    right: calc(16px + var(--safe-right));
+    bottom: calc(84px + var(--safe-bottom));
+
+    width: min(400px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+
+    height: min(70dvh, calc(100dvh - 112px - var(--safe-top) - var(--safe-bottom)));
+
+    border-radius: 24px;
+
+    transform-origin: bottom right;
   }
 
   .ai-header {
-    min-height: 65px;
+    min-height: 60px;
+    padding: 10px var(--pad);
   }
 
+  .ai-chat-body {
+    padding: 12px var(--pad);
+  }
+
+  .ai-message-bubble,
+  .user-message {
+    max-width: 88%;
+  }
+
+}
+
+
+/* =====================================================
+   SHORT SCREENS / PHONE LANDSCAPE
+===================================================== */
+
+@media (max-height: 520px) {
+
+  .ai-assistant {
+    top: calc(8px + var(--safe-top));
+    bottom: 8px;
+
+    height: auto;
+  }
+
+  .ai-header {
+    min-height: 56px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+}
+
+
+/* =====================================================
+   FALLBACK - browsers without backdrop-filter
+===================================================== */
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
+  .ai-assistant {
+    background: #14203a;
+  }
+
+  .ai-floating-button {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+  }
+
+  .ai-message-bubble,
+  .ai-turf-card,
+  .ai-booking-card,
+  .ai-availability-card {
+    background: #1d2c4a;
+  }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ai-floating-button,
+  .ai-assistant,
+  .ai-message-row,
+  .ai-turf-card {
+    animation: none;
+  }
+
+  .ai-floating-button,
+  .ai-close-button,
+  .ai-book-turf-btn,
+  .slot-button,
+  .ai-input-area button {
+    transition: none;
+  }
+
+}
+
+.ai-message-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 14px;
+  padding-left: 4px;
+}
+
+.ai-message-quick-replies button,
+.ai-header .ai-clear-results {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.ai-header .ai-clear-results {
+  width: auto;
+  min-width: 68px;
+  min-height: 40px;
+  padding: 0 14px;
+  flex-shrink: 0;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.ai-message-quick-replies button:disabled,
+.ai-header .ai-clear-results:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.ai-contact-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.ai-contact-card a {
+  color: var(--color-primary-contrast);
+  font-weight: 700;
+}
+
+/* Clear first steps and a forgiving, accessible chat composer. */
+.ai-starter-prompts {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin: 2px 0 14px;
+  padding-left: 4px;
+}
+
+.ai-starter-prompts > span {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+
+.ai-starter-prompts button {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ai-starter-prompts button:hover:not(:disabled) {
+  border-color: var(--color-border-strong);
+  background: var(--surface-hover);
+}
+
+.ai-input-help {
+  margin: 0;
+  padding: 7px var(--pad) 0;
+  background: rgba(255, 255, 255, .06);
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.ai-input-area input:focus-visible {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 22%, transparent);
+}
+
+.ai-starter-prompts button:focus-visible,
+.ai-message-quick-replies button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }

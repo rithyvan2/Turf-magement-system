@@ -1,148 +1,193 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import API from "../services/api";
+import { Skeleton, SkeletonStatus } from "../components/skeletons/Skeleton";
 import "./Auth.css";
 
 function Login() {
   const navigate = useNavigate();
-
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
-
+  const location = useLocation();
+  const [formData, setFormData] = useState({ email: "", password: "" });
+  const [captcha, setCaptcha] = useState(null);
+  const [captchaAnswer, setCaptchaAnswer] = useState("");
+  const [captchaRequired, setCaptchaRequired] = useState(
+    !localStorage.getItem("captchaVerificationToken")
+  );
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  useEffect(() => {
-    const storedMessage = localStorage.getItem("authMessage");
+  const loadCaptcha = useCallback(async () => {
+    if (localStorage.getItem("captchaVerificationToken")) {
+      setCaptchaRequired(false);
+      setCaptcha(null);
+      return;
+    }
 
-    if (storedMessage) {
-      setMessage(storedMessage);
-      localStorage.removeItem("authMessage");
+    try {
+      const response = await API.get("/auth/captcha");
+      setCaptcha(response.data);
+      setCaptchaRequired(true);
+      setCaptchaAnswer("");
+    } catch (error) {
+      setCaptcha(null);
+      setMessage(error.response?.data?.message || "Could not load CAPTCHA. Please refresh the page.");
     }
   }, []);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  useEffect(() => {
+    const storedMessage = localStorage.getItem("authMessage");
+    setMessage(location.state?.message || storedMessage || "");
+    localStorage.removeItem("authMessage");
+    loadCaptcha();
+  }, [location.state, loadCaptcha]);
+
+  const handleChange = (event) => {
+    setFormData((current) => ({
+      ...current,
+      [event.target.name]: event.target.value,
+    }));
   };
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
+  const handleLogin = async (event) => {
+    event.preventDefault();
     if (submitting) return;
     setMessage("");
-    localStorage.removeItem("authMessage");
     setSubmitting(true);
 
     try {
-      const res = await API.post("/auth/login", formData);
-
-      localStorage.setItem("token", res.data.token);
-
+      const response = await API.post("/auth/login", {
+        ...formData,
+        ...(captchaRequired
+          ? {
+              captchaChallengeId: captcha?.challengeId,
+              captchaAnswer,
+            }
+          : {
+              captchaVerificationToken: localStorage.getItem("captchaVerificationToken"),
+            }),
+      });
       localStorage.setItem(
-        "user",
-        JSON.stringify(res.data.user)
+        "captchaVerificationToken",
+        response.data.captchaVerificationToken
       );
-
-      alert("Login Successful");
-
-      if (res.data.user.role === "admin") {
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+      if (response.data.user.role === "admin") {
         navigate("/admin/dashboard");
       } else {
         navigate("/");
       }
     } catch (error) {
-      setMessage(
-        error.response?.data?.message || "Login Failed"
-      );
+      const verificationToken = error.response?.data?.captchaVerificationToken;
+      if (verificationToken) {
+        localStorage.setItem("captchaVerificationToken", verificationToken);
+        setCaptchaRequired(false);
+        setCaptcha(null);
+      } else if (error.response?.data?.message?.includes("CAPTCHA")) {
+        localStorage.removeItem("captchaVerificationToken");
+        setCaptchaRequired(true);
+      }
+      setMessage(error.response?.data?.message || "Login failed.");
     } finally {
+      if (captchaRequired || !localStorage.getItem("captchaVerificationToken")) {
+        await loadCaptcha();
+      }
       setSubmitting(false);
     }
   };
 
   return (
-    <div
-      className="auth-page"
-    >
-      <div
-      className="auth-card"
-      style={{
-        width: "400px",
-        margin: "50px auto",
-        padding: "25px",
-        border: "1px solid #ddd",
-        borderRadius: "10px",
-      }}
-    >
-      <h2>Login</h2>
+    <main className="auth-page">
+      <section className="auth-card">
+        <p className="auth-eyebrow">WELCOME BACK</p>
+        <h1>Sign in to TurfKart</h1>
+        <p className="auth-intro">Your next game is just around the corner.</p>
 
-      {message && (
-        <p style={{ color: "red" }}>{message}</p>
-      )}
+        {message && <p className="auth-message" role="alert">{message}</p>}
 
-      <form onSubmit={handleLogin}>
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-          style={{
-            width: "100%",
-            padding: "10px",
-            marginBottom: "15px",
-          }}
-        />
-
-        <div className="password-field">
+        <form className="auth-form" onSubmit={handleLogin}>
+          <label htmlFor="login-email">Email</label>
           <input
-            type={showPassword ? "text" : "password"}
-            name="password"
-            placeholder="Password"
-            value={formData.password}
+            id="login-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            placeholder="you@example.com"
+            value={formData.email}
             onChange={handleChange}
             required
-            minLength={8}
-            pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}"
-            title="Use at least 8 characters and include a number."
-            style={{
-              width: "100%",
-              padding: "10px 44px 10px 10px",
-              marginBottom: "15px",
-            }}
           />
-          <button
-            type="button"
-            className="password-toggle"
-            onClick={() => setShowPassword((visible) => !visible)}
-            aria-label={showPassword ? "Hide password" : "Show password"}
-            title={showPassword ? "Hide password" : "Show password"}
-          >
-            {showPassword ? <FiEyeOff /> : <FiEye />}
-          </button>
-        </div>
 
-        <button
-          type="submit"
-          style={{
-            width: "100%",
-            padding: "10px",
-            background: "#2563eb",
-            color: "#fff",
-            border: "none",
-          }}
-        >
-          {submitting ? "Signing in..." : "Login"}
-        </button>
-      </form>
-      </div>
-    </div>
+          <label htmlFor="login-password">Password</label>
+          <div className="password-field">
+            <input
+              id="login-password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShowPassword((visible) => !visible)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              title={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? <FiEyeOff /> : <FiEye />}
+            </button>
+          </div>
+
+          <Link className="auth-forgot-link" to="/forgot-password">Forgot password?</Link>
+
+          {captchaRequired && (
+            <>
+            <div className="captcha-panel">
+              <div>
+                <span className="captcha-label">Security check</span>
+                <strong>
+                  {captcha?.question || (
+                    <SkeletonStatus className="captcha-loading">
+                      <Skeleton width="180px" height="1rem" variant="text" />
+                    </SkeletonStatus>
+                  )}
+                </strong>
+              </div>
+              <button className="captcha-refresh" type="button" onClick={loadCaptcha} aria-label="Refresh CAPTCHA">
+                Refresh
+              </button>
+            </div>
+            <label htmlFor="login-captcha">Answer</label>
+            <input
+              id="login-captcha"
+              name="captchaAnswer"
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              placeholder="Enter the answer"
+              value={captchaAnswer}
+              onChange={(event) => setCaptchaAnswer(event.target.value)}
+              required
+            />
+            </>
+          )}
+
+          <button className="auth-primary" type="submit" disabled={submitting || (captchaRequired && !captcha)}>
+            Sign in
+          </button>
+        </form>
+
+        <p className="auth-switch">
+          New to TurfKart? <Link to="/register">Create an account</Link>
+        </p>
+      </section>
+    </main>
   );
 }
 

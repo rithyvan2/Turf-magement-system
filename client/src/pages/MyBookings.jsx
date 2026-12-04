@@ -1,13 +1,15 @@
   import { useEffect, useState } from "react";
   import API from "../services/api";
+  import { getAssetUrl } from "../config";
+  import LoadingImage from "../components/LoadingImage";
+  import { BookingListSkeleton } from "../components/skeletons/Skeleton";
   import "./MyBookings.css";
   import "./ReviewModal.css";
-
-  const BACKEND_URL = "http://localhost:5000";
 
   function MyBookings() {
     const [bookings, setBookings] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [fetchError, setFetchError] = useState("");
 
     // Review modal
     const [showReviewModal, setShowReviewModal] = useState(false);
@@ -27,6 +29,7 @@
     const fetchBookings = async () => {
       try {
         setLoading(true);
+        setFetchError("");
 
         const res = await API.get("/bookings/my");
 
@@ -60,10 +63,8 @@
         setMyReviews(reviewMap);
       } catch (err) {
         console.error("Fetch bookings error:", err);
-
-        alert(
-          err.response?.data?.message ||
-            "Failed to load bookings"
+        setFetchError(
+          err.response?.data?.message || "Failed to load bookings."
         );
       } finally {
         setLoading(false);
@@ -90,7 +91,7 @@
       if (!confirmed) return;
 
       try {
-        await API.put(`/bookings/${id}/cancel`);
+        await API.put(`/bookings/cancel/${id}`);
 
         alert("Booking cancelled successfully.");
 
@@ -230,12 +231,7 @@
     // =========================================
 
     if (loading) {
-      return (
-        <div className="bookings-loading">
-          <div className="loading-spinner"></div>
-          <p>Loading your bookings...</p>
-        </div>
-      );
+      return <BookingListSkeleton />;
     }
 
     // =========================================
@@ -275,7 +271,13 @@
 
             {/* EMPTY STATE */}
 
-            {bookings.length === 0 ? (
+            {fetchError ? (
+              <div className="bookings-empty-card" role="alert">
+                <h2>We could not load your bookings</h2>
+                <p>{fetchError}</p>
+                <button type="button" onClick={fetchBookings}>Retry</button>
+              </div>
+            ) : bookings.length === 0 ? (
               <div className="bookings-empty-card">
                 <div className="empty-icon">📅</div>
 
@@ -295,9 +297,7 @@
                   const turf = booking?.turf;
 
                   const imageUrl = turf?.image
-                    ? turf.image.startsWith("http")
-                      ? turf.image
-                      : `${BACKEND_URL}/uploads/${turf.image}`
+                    ? getAssetUrl(turf.image)
                     : "https://placehold.co/640x480?text=No+Turf+Image";
 
                   const bookingStatus =
@@ -338,16 +338,11 @@
 
                       <div className="booking-image-container">
 
-                        <img
+                        <LoadingImage
                           src={imageUrl}
                           alt={turf?.name || "Turf"}
                           className="booking-image"
-                          onError={(e) => {
-                            e.currentTarget.onerror = null;
-
-                            e.currentTarget.src =
-                              "https://placehold.co/640x480?text=No+Turf+Image";
-                          }}
+                          fallback="Turf image unavailable"
                         />
 
                       </div>
@@ -697,9 +692,7 @@
                         comment.trim().length < 3
                       }
                     >
-                      {submittingReview
-                        ? "Submitting..."
-                        : "Submit Review"}
+                      Submit Review
                     </button>
                   </>
                 )}

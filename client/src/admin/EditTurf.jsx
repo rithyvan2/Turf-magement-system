@@ -1,6 +1,9 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import API from "../services/api";
+import { getAssetUrl } from "../config";
+import LoadingImage from "../components/LoadingImage";
+import { FormSkeleton } from "../components/skeletons/Skeleton";
 
 function EditTurf() {
   const { id } = useParams();
@@ -8,6 +11,8 @@ function EditTurf() {
 
   const [preview, setPreview] = useState("");
   const [image, setImage] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -17,12 +22,10 @@ function EditTurf() {
     description: "",
   });
 
-  useEffect(() => {
-    fetchTurf();
-  }, []);
-
-  const fetchTurf = async () => {
+  const fetchTurf = useCallback(async () => {
     try {
+      setLoading(true);
+      setError("");
       const res = await API.get(`/turfs/${id}`);
 
       setFormData({
@@ -33,12 +36,18 @@ function EditTurf() {
         description: res.data.turf.description,
       });
 
-      setPreview(res.data.turf.image);
+      setPreview(getAssetUrl(res.data.turf.image));
     } catch (err) {
-      console.log(err);
-      alert("Unable to load turf");
+      console.error("Unable to load turf:", err);
+      setError(err.response?.data?.message || "Unable to load turf.");
+    } finally {
+      setLoading(false);
     }
-  };
+  }, [id]);
+
+  useEffect(() => {
+    fetchTurf();
+  }, [fetchTurf]);
 
   const handleChange = (e) => {
     setFormData({
@@ -83,6 +92,20 @@ function EditTurf() {
       alert("Update Failed");
     }
   };
+
+  if (loading) {
+    return <FormSkeleton fields={5} />;
+  }
+
+  if (error) {
+    return (
+      <div className="state-card error-state" role="alert">
+        <h2>Unable to load turf</h2>
+        <p>{error}</p>
+        <button type="button" onClick={fetchTurf}>Retry</button>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -169,16 +192,15 @@ function EditTurf() {
           />
 
           {preview && (
-            <img
+            <LoadingImage
               src={preview}
               alt="Preview"
+              containerStyle={{ width: "100%", height: "250px", marginTop: "20px" }}
               style={{
-                width: "100%",
-                height: "250px",
                 objectFit: "cover",
-                marginTop: "20px",
                 borderRadius: "12px",
               }}
+              fallback="Preview unavailable"
             />
           )}
 

@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import API from "../services/api";
+import { getAssetUrl } from "../config";
+import LoadingImage from "./LoadingImage";
+import {
+  ReviewListSkeleton,
+  TurfDetailsSkeleton,
+} from "./skeletons/Skeleton";
 import "./TurfDetails.css";
 
 function TurfDetails() {
@@ -13,6 +19,7 @@ function TurfDetails() {
 
   const [turf, setTurf] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [turfError, setTurfError] = useState("");
 
   // =====================================================
   // REVIEWS
@@ -20,6 +27,7 @@ function TurfDetails() {
 
   const [reviews, setReviews] = useState([]);
   const [reviewLoading, setReviewLoading] = useState(true);
+  const [reviewError, setReviewError] = useState("");
 
   // =====================================================
   // REVIEW FORM
@@ -64,33 +72,25 @@ function TurfDetails() {
   // FETCH TURF
   // =====================================================
 
-  useEffect(() => {
-    const fetchTurf = async () => {
-      try {
-        setLoading(true);
+  const fetchTurf = useCallback(async () => {
+    if (!id) return;
 
-        const response = await API.get(
-          `/turfs/${id}`
-        );
-
-        setTurf(
-          response.data.turf ||
-          response.data
-        );
-      } catch (error) {
-        console.error(
-          "❌ Fetch Turf Error:",
-          error
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    if (id) {
-      fetchTurf();
+    try {
+      setLoading(true);
+      setTurfError("");
+      const response = await API.get(`/turfs/${id}`);
+      setTurf(response.data.turf || response.data);
+    } catch (error) {
+      console.error("❌ Fetch Turf Error:", error);
+      setTurfError(error.response?.data?.message || "Unable to load turf details.");
+    } finally {
+      setLoading(false);
     }
   }, [id]);
+
+  useEffect(() => {
+    fetchTurf();
+  }, [fetchTurf]);
 
   // =====================================================
   // FETCH REVIEWS
@@ -101,6 +101,7 @@ function TurfDetails() {
 
     try {
       setReviewLoading(true);
+      setReviewError("");
 
       const response = await API.get(
         `/reviews/turf/${id}`
@@ -117,6 +118,7 @@ function TurfDetails() {
         error
       );
 
+      setReviewError(error.response?.data?.message || "Unable to load reviews.");
       setReviews([]);
     } finally {
       setReviewLoading(false);
@@ -334,15 +336,7 @@ function TurfDetails() {
   // =====================================================
 
   if (loading) {
-    return (
-      <div className="turf-details-loading">
-        <div className="loading-spinner"></div>
-
-        <p>
-          Loading turf details...
-        </p>
-      </div>
-    );
+    return <TurfDetailsSkeleton />;
   }
 
   // =====================================================
@@ -353,14 +347,15 @@ function TurfDetails() {
     return (
       <div className="turf-details-error">
         <h2>
-          Turf not found
+          {turfError || "Turf not found"}
         </h2>
 
         <button
-          onClick={() => navigate("/turfs")}
+          onClick={fetchTurf}
         >
-          Back to Turfs
+          Retry
         </button>
+        <button onClick={() => navigate("/")}>Back to Turfs</button>
       </div>
     );
   }
@@ -380,9 +375,7 @@ function TurfDetails() {
   // =====================================================
 
   const imageUrl = turf.image
-    ? turf.image.startsWith("http")
-      ? turf.image
-      : `http://localhost:5000/uploads/${turf.image}`
+    ? getAssetUrl(turf.image)
     : "https://placehold.co/1000x600?text=Turf";
 
   // =====================================================
@@ -398,10 +391,11 @@ function TurfDetails() {
 
       <section className="turf-details-hero">
 
-        <img
+        <LoadingImage
           src={imageUrl}
           alt={turf.name}
           className="turf-details-image"
+          fallback="Turf image unavailable"
         />
 
         <div className="turf-details-overlay">
@@ -710,9 +704,7 @@ function TurfDetails() {
                     !comment.trim()
                   }
                 >
-                  {submittingReview
-                    ? "Submitting..."
-                    : "Submit Review →"}
+                  Submit Review →
                 </button>
 
               </form>
@@ -727,8 +719,12 @@ function TurfDetails() {
           <div className="review-list">
 
             {reviewLoading ? (
-              <div className="reviews-loading">
-                Loading reviews...
+              <ReviewListSkeleton />
+            ) : reviewError ? (
+              <div className="no-reviews" role="alert">
+                <h3>We could not load reviews</h3>
+                <p>{reviewError}</p>
+                <button type="button" onClick={fetchReviews}>Retry</button>
               </div>
             ) : reviews.length === 0 ? (
               <div className="no-reviews">
@@ -851,7 +847,7 @@ function TurfDetails() {
             <span>
               Ready to play?
             </span>
-
+ nbh; 
             <h2>
               Reserve your slot now
             </h2>

@@ -1,0 +1,768 @@
+.booking-page {
+  min-height: calc(100dvh - 72px);
+  padding: clamp(24px, 4vw, 52px) clamp(14px, 3vw, 32px);
+  background: transparent;
+}
+
+.booking-wrapper {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.booking-wrapper .hero-section {
+  height: clamp(240px, 32vw, 340px);
+}
+
+.booking-wrapper .hero-overlay {
+  gap: 6px;
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.booking-wrapper .hero-overlay h1,
+.booking-wrapper .hero-overlay p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.booking-content {
+  min-width: 0;
+  gap: clamp(20px, 3vw, 30px);
+  padding: clamp(20px, 4vw, 38px);
+  padding-bottom: calc(188px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+}
+
+.booking-content .stats-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(10px, 2vw, 18px);
+}
+
+.booking-content .stat-item {
+  min-width: 0;
+  justify-content: center;
+  padding: 8px;
+}
+
+.booking-content .stat-label,
+.booking-content .owner-title {
+  color: var(--color-text-secondary);
+}
+
+.booking-content .stat-value {
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+}
+
+.booking-content .owner-info-card {
+  min-width: 0;
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+}
+
+.booking-content .owner-name {
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+}
+
+.booking-content .form-section {
+  gap: 22px;
+}
+
+.booking-content .input-block {
+  min-width: 0;
+}
+
+.booking-content .input-block label {
+  color: var(--color-text);
+  line-height: 1.45;
+}
+
+.booking-content .clean-input {
+  min-height: 48px;
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+.booking-content .clean-input:focus {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 24%, transparent);
+}
+
+.booking-content .slot-scroll-container {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 10px;
+  padding: 2px 6px 2px 2px;
+}
+
+.booking-content .clean-slot-btn {
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px;
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.booking-content .clean-slot-btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--surface-hover);
+  color: var(--color-primary-contrast);
+}
+
+.booking-content .clean-slot-btn.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.booking-content .clean-slot-btn.booked,
+.booking-content .clean-slot-btn:disabled {
+  border-color: var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-muted);
+}
+
+.booking-content .clean-summary {
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+  gap: 13px;
+  padding: clamp(16px, 3vw, 22px);
+}
+
+.booking-content .summary-item {
+  min-width: 0;
+  align-items: baseline;
+  gap: 16px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.booking-content .summary-item > :last-child {
+  color: var(--color-text);
+  font-weight: 650;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.booking-content .summary-divider {
+  background: var(--color-border);
+}
+
+.booking-content .summary-item.total-item {
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: 6px;
+  color: var(--color-text);
+}
+
+.booking-content .summary-item.total-item .price-highlight {
+  color: var(--color-success);
+}
+
+.booking-content .primary-pay-btn {
+  position: fixed;
+  z-index: 30;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  width: min(calc(100vw - 32px), 900px);
+  transform: translateX(-50%);
+  min-height: 52px;
+  padding: 14px 18px;
+  border: 1px solid var(--color-border-strong);
+  background: linear-gradient(110deg, var(--color-gold-button-start), var(--color-gold-button-end));
+  color: var(--color-gold-button-text);
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  box-shadow: 0 12px 32px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+}
+
+.booking-content .primary-pay-btn:hover:not(:disabled) {
+  transform: translate(-50%, -2px);
+  filter: brightness(1.06);
+}
+
+.booking-content .primary-pay-btn:disabled {
+  background: var(--color-bg-elevated);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.booking-content .primary-pay-btn:focus-visible,
+.booking-content .clean-slot-btn:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.booking-page .unavailable-page-card {
+  align-self: center;
+  margin: auto;
+  border-color: var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text);
+  box-shadow: 0 20px 52px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+}
+
+.booking-page .unavailable-page-card h1 {
+  color: var(--color-danger);
+}
+
+.booking-page .unavailable-page-card p,
+.booking-page .unavailable-page-card strong {
+  color: var(--color-text-secondary);
+}
+
+.auth-page {
+  min-height: calc(100dvh - 72px);
+  padding: clamp(24px, 5vw, 56px) 18px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 12% 18%, var(--color-orb-blue), transparent 34%),
+    radial-gradient(ellipse at 88% 82%, var(--color-orb-gold), transparent 34%),
+    transparent;
+}
+
+.auth-page .auth-card {
+  width: min(100%, 460px);
+  min-width: 0;
+  margin: auto;
+  box-sizing: border-box;
+}
+
+.auth-page .auth-form {
+  gap: 11px;
+}
+
+.auth-page .auth-form input {
+  box-sizing: border-box;
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.auth-page .password-field {
+  min-width: 0;
+}
+
+.auth-page .captcha-panel {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.auth-page .auth-primary,
+.auth-page .captcha-refresh,
+.auth-page .password-toggle {
+  min-height: 44px;
+}
+
+.turf-details-page {
+  min-height: 100dvh;
+  padding: clamp(20px, 4vw, 44px) clamp(14px, 4vw, 48px) 72px;
+  background: transparent;
+}
+
+.turf-details-content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 4vw, 38px);
+}
+
+.turf-details-content .turf-info-grid {
+  order: 0;
+  margin-bottom: 0;
+}
+
+.turf-details-content .booking-cta {
+  position: sticky;
+  z-index: 20;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  order: 1;
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-panel-strong);
+  color: var(--color-text);
+  box-shadow: 0 16px 40px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+
+.turf-details-content .booking-cta span,
+.turf-details-content .booking-cta p {
+  color: var(--color-text-secondary);
+}
+
+.turf-details-content .booking-cta h2 {
+  color: var(--color-text);
+  font-size: clamp(18px, 2.4vw, 24px);
+}
+
+.turf-details-content .booking-cta button {
+  min-height: 48px;
+  border: 1px solid var(--color-border-strong);
+  background: linear-gradient(110deg, var(--color-gold-button-start), var(--color-gold-button-end));
+  color: var(--color-gold-button-text);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.turf-details-content .reviews-section {
+  order: 2;
+  min-width: 0;
+  padding: 0 0 clamp(150px, 20vw, 190px);
+}
+
+.turf-details-content .reviews-header {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.turf-details-content .rating-summary {
+  width: min(100%, 440px);
+  min-width: 0;
+  box-sizing: border-box;
+  border-color: var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text);
+}
+
+.turf-details-content .rating-summary p {
+  color: var(--color-text-secondary);
+}
+
+.turf-details-content .review-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.turf-details-content .review-card,
+.turf-details-content .review-form-card,
+.turf-details-content .no-reviews {
+  min-width: 0;
+  box-sizing: border-box;
+  border-color: var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text);
+  box-shadow: 0 16px 40px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+}
+
+.turf-details-content .review-user h4,
+.turf-details-content .review-form-heading h3,
+.turf-details-content .no-reviews h3 {
+  color: var(--color-text);
+}
+
+.turf-details-content .review-user span,
+.turf-details-content .review-comment,
+.turf-details-content .no-reviews p {
+  color: var(--color-text-secondary);
+}
+
+.turf-details-content .comment-field textarea {
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+.turf-details-hero {
+  width: min(1120px, 100%);
+  height: clamp(390px, 52vw, 620px);
+  min-height: 0;
+  margin: 0 auto;
+}
+
+.hero-content,
+.turf-details-content {
+  width: min(1120px, calc(100% - 48px));
+}
+
+.hero-content {
+  padding: clamp(30px, 6vw, 72px) clamp(20px, 5vw, 58px);
+}
+
+.turf-details-content {
+  padding-top: clamp(28px, 4vw, 48px);
+}
+
+.turf-info-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: clamp(34px, 5vw, 58px);
+}
+
+.details-section {
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+
+.booking-cta {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(44px, 6vw, 72px);
+}
+
+.booking-cta > div {
+  min-width: 0;
+}
+
+.booking-cta button {
+  width: auto;
+  min-width: 190px;
+  flex: 0 0 auto;
+}
+
+.reviews-section {
+  padding-top: 0;
+}
+
+.reviews-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.rating-summary {
+  width: auto;
+  min-width: 250px;
+}
+
+.review-form-card {
+  margin-bottom: 20px;
+}
+
+.review-form-card form {
+  display: grid;
+  gap: 18px;
+}
+
+.review-form-card .star-selector {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 8px;
+  margin-bottom: 0;
+}
+
+.review-form-card .star-selector .stars {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.review-form-card .star-selector .rating-text {
+  grid-column: 1;
+}
+
+.review-form-card .submit-review-btn {
+  justify-self: start;
+  min-width: 180px;
+}
+
+.review-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.review-list .no-reviews {
+  grid-column: 1 / -1;
+}
+
+.admin-turf-page {
+  width: 100%;
+  min-height: calc(100dvh - 72px);
+  box-sizing: border-box;
+  padding: clamp(20px, 4vw, 48px) clamp(14px, 3vw, 36px);
+  background: transparent;
+}
+
+.admin-turf-page .admin-turf-header,
+.admin-turf-page .admin-turf-error,
+.admin-turf-page .turf-stats,
+.admin-turf-page > .turf-grid {
+  width: min(100%, 1480px);
+  box-sizing: border-box;
+}
+
+.admin-turf-page .admin-turf-header {
+  min-width: 0;
+  margin: 0 auto clamp(20px, 3vw, 30px);
+  padding: clamp(20px, 3vw, 30px);
+}
+
+.admin-turf-page .admin-turf-title {
+  min-width: 0;
+}
+
+.admin-turf-page .admin-turf-title h1,
+.admin-turf-page .admin-turf-title p {
+  overflow-wrap: anywhere;
+}
+
+.admin-turf-page .add-turf-btn {
+  min-height: 46px;
+  flex: 0 0 auto;
+}
+
+.admin-turf-page .admin-turf-error {
+  margin: 0 auto 22px;
+}
+
+.admin-turf-page .turf-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  margin: 0 auto clamp(22px, 3vw, 32px);
+}
+
+.admin-turf-page > .turf-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(14px, 2vw, 24px);
+  margin: 0 auto;
+}
+
+.admin-turf-page .admin-turf-card {
+  min-width: 0;
+  height: 100%;
+}
+
+.admin-turf-page .admin-turf-image {
+  height: clamp(180px, 18vw, 240px);
+}
+
+.admin-turf-page .admin-turf-content {
+  gap: 12px;
+  padding: clamp(16px, 2vw, 22px);
+}
+
+.admin-turf-page .turf-card-heading {
+  min-width: 0;
+}
+
+.admin-turf-page .turf-card-heading > div:first-child {
+  min-width: 0;
+}
+
+.admin-turf-page .turf-card-heading h2 {
+  overflow-wrap: anywhere;
+}
+
+.admin-turf-page .turf-location,
+.admin-turf-page .turf-price,
+.admin-turf-page .turf-owner {
+  margin-top: 0;
+}
+
+.admin-turf-page .turf-owner {
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-turf-page .turf-actions {
+  margin-top: auto;
+}
+
+.admin-turf-page .turf-actions button {
+  min-height: 44px;
+}
+
+.admin-turf-page .empty-turf {
+  width: min(100%, 650px);
+  box-sizing: border-box;
+}
+
+@media (max-width: 1023px) {
+  .turf-details-hero {
+    height: clamp(360px, 54vw, 500px);
+  }
+
+  .turf-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .turf-info-grid .info-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .admin-turf-page > .turf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-turf-page .turf-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .booking-page {
+    padding: 18px 12px;
+  }
+
+  .booking-wrapper {
+    border-radius: 20px;
+  }
+
+  .booking-wrapper .hero-section {
+    height: 240px;
+  }
+
+  .booking-content .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-content .stat-item {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .booking-content .slot-scroll-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .booking-content .primary-pay-btn {
+    width: calc(100vw - 24px);
+  }
+
+  .turf-details-page {
+    padding: 18px 12px 48px;
+  }
+
+  .turf-details-hero {
+    height: clamp(320px, 72vw, 440px);
+  }
+
+  .hero-content,
+  .turf-details-content {
+    width: 100%;
+  }
+
+  .turf-details-content {
+    padding-top: 28px;
+  }
+
+  .turf-info-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .turf-info-grid .info-card:last-child {
+    grid-column: auto;
+  }
+
+  .booking-cta {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+  }
+
+  .booking-cta button {
+    width: 100%;
+  }
+
+  .reviews-header {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .rating-summary {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .review-list {
+    grid-template-columns: 1fr;
+  }
+
+  .turf-details-content .booking-cta {
+    gap: 12px;
+  }
+
+  .turf-details-content .booking-cta button {
+    width: 100%;
+  }
+
+  .review-form-card .star-selector {
+    grid-template-columns: 1fr;
+  }
+
+  .review-form-card .star-selector .stars,
+  .review-form-card .star-selector .rating-text {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .admin-turf-page .admin-turf-header {
+    align-items: stretch;
+  }
+
+  .admin-turf-page .add-turf-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-turf-page {
+    padding: 18px 12px;
+  }
+
+  .admin-turf-page .admin-turf-header {
+    padding: 18px;
+  }
+
+  .admin-turf-page .turf-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .admin-turf-page .stat-card {
+    min-width: 0;
+    padding: 14px 12px;
+    gap: 10px;
+  }
+
+  .admin-turf-page .stat-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+  }
+
+  .admin-turf-page .stat-card strong {
+    font-size: 21px;
+  }
+
+  .admin-turf-page > .turf-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-turf-page .admin-turf-image {
+    height: 210px;
+  }
+
+  .review-form-card {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-turf-page *,
+  .booking-page *,
+  .turf-details-page *,
+  .auth-page * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

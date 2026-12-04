@@ -38,8 +38,44 @@ connectDB();
 // ===========================
 // CORS
 // ===========================
+const isAllowedClientOrigin = (origin, callback) => {
+  if (!origin) {
+    callback(null, true);
+    return;
+  }
+
+  let parsedOrigin;
+  try {
+    parsedOrigin = new URL(origin);
+  } catch {
+    callback(new Error("Origin not allowed by CORS"));
+    return;
+  }
+
+  const hostname = parsedOrigin.hostname;
+  const isLocalhost =
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "::1";
+  const octets = hostname.split(".").map(Number);
+  const isValidIPv4 =
+    octets.length === 4 &&
+    octets.every((octet) => Number.isInteger(octet) && octet >= 0 && octet <= 255);
+  const isPrivateIPv4 =
+    isValidIPv4 &&
+    (octets[0] === 10 ||
+      (octets[0] === 172 && octets[1] >= 16 && octets[1] <= 31) ||
+      (octets[0] === 192 && octets[1] === 168));
+  const isAllowedOrigin =
+    parsedOrigin.protocol === "http:" &&
+    parsedOrigin.port === "3000" &&
+    (isLocalhost || isPrivateIPv4);
+
+  callback(null, isAllowedOrigin);
+};
+
 const corsOptions = {
-  origin: "http://localhost:3000",
+  origin: isAllowedClientOrigin,
   credentials: true,
 
   methods: [
@@ -58,6 +94,7 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
 
 // ===========================
 // BODY PARSER
@@ -85,7 +122,7 @@ app.use(
 // ===========================
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:3000",
+    origin: isAllowedClientOrigin,
     credentials: true,
 
     methods: [
@@ -302,6 +339,7 @@ const PORT =
 
 server.listen(
   PORT,
+  "0.0.0.0",
   () => {
     console.log("");
     console.log(
@@ -317,23 +355,23 @@ server.listen(
     );
 
     console.log(
-      `🌐 Server: http://localhost:${PORT}`
+      `🌐 Server listening on 0.0.0.0:${PORT}`
     );
 
     console.log(
-      `📡 API: http://localhost:${PORT}/api`
+      `📡 API: http://<server-ip>:${PORT}/api`
     );
 
     console.log(
-      `📁 Uploads: http://localhost:${PORT}/uploads`
+      `📁 Uploads: http://<server-ip>:${PORT}/uploads`
     );
 
     console.log(
-      `⭐ Reviews: http://localhost:${PORT}/api/reviews`
+      `⭐ Reviews: http://<server-ip>:${PORT}/api/reviews`
     );
 
     console.log(
-      `🤖 AI Assistant: http://localhost:${PORT}/api/ai`
+      `🤖 AI Assistant: http://<server-ip>:${PORT}/api/ai`
     );
 
     console.log(

@@ -4,6 +4,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AIAssistant from "./components/AIAssistant";
+import "./AdminTheme.css";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute";
@@ -11,6 +12,8 @@ import AdminRoute from "./components/AdminRoute";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 import Profile from "./pages/Profile";
 import MyBookings from "./pages/MyBookings";
 import TurfDetails from "./components/TurfDetails";
@@ -21,6 +24,12 @@ import AdminTurfManagement from "./pages/AdminTurfManagement";
 import Dashboard from "./admin/Dashboard";
 import ManageBookings from "./admin/ManageBookings";
 import AddTurf from "./admin/AddTurf";
+import "./styles/royal-components.css";
+import "./styles/page-alignment.css";
+import "./styles/turf-details-layout.css";
+import "./styles/logo-animation.css";
+import "./styles/layout-polish.css";
+import "./styles/ui-refinement.css";
 
 function ScrollToTop() {
   const { key } = useLocation();
@@ -36,21 +45,31 @@ function ScrollToTop() {
   return null;
 }
 
+function getStoredUser() {
+  try {
+    return JSON.parse(localStorage.getItem("user") || "null");
+  } catch {
+    return null;
+  }
+}
+
 function App() {
   const location = useLocation();
-  const user = JSON.parse(localStorage.getItem("user") || "null");
-  const isLoggedInUser =
-    Boolean(localStorage.getItem("token")) && user?.role === "user";
-
+  const user = getStoredUser();
   const isAdminRoute =
     location.pathname.startsWith("/admin");
+  const isAdminUser = user?.role === "admin";
 
   return (
     <div
       className={
-        isAdminRoute
-          ? "app-shell admin-shell"
-          : "app-shell"
+        [
+          "app-shell",
+          isAdminRoute ? "admin-shell" : "",
+          isAdminUser ? "admin-theme" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")
       }
     >
       {/* =========================
@@ -85,6 +104,16 @@ function App() {
         <Route
           path="/register"
           element={<Register />}
+        />
+
+        <Route
+          path="/forgot-password"
+          element={<ForgotPassword />}
+        />
+
+        <Route
+          path="/reset-password"
+          element={<ResetPassword />}
         />
 
         <Route
@@ -188,7 +217,9 @@ function App() {
           This is outside Routes so
           it can appear on every page.
       */}
-      {isLoggedInUser && <AIAssistant />}
+      {!isAdminRoute && !isAdminUser && (
+        <AIAssistant key={user?.id || user?._id || "guest"} />
+      )}
 
     </div>
   );

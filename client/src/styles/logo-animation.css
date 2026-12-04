@@ -1,0 +1,30 @@
+.navbar .logo-mark {
+  background: linear-gradient(
+    125deg,
+    #d4af37,
+    #7c3aed,
+    #2563eb,
+    #0f9f88,
+    #d4af37
+  );
+  background-size: 300% 300%;
+  animation: logo-background-disco 8s ease-in-out infinite;
+}
+
+@keyframes logo-background-disco {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .logo-mark {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}

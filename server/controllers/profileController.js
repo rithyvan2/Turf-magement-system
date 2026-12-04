@@ -24,6 +24,7 @@ const getProfile = async (req, res) => {
         name: user.name,
         email: user.email,
         phone: user.phone,
+        profilePicture: user.profilePicture,
         role: user.role,
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,
@@ -61,6 +62,9 @@ const updateProfile = async (req, res) => {
 
     user.name = name || user.name;
     user.phone = phone || user.phone;
+    if (req.file) {
+      user.profilePicture = req.file.filename;
+    }
 
     await user.save();
 
@@ -72,6 +76,7 @@ const updateProfile = async (req, res) => {
         name: user.name,
         email: user.email,
         phone: user.phone,
+        profilePicture: user.profilePicture,
         role: user.role,
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,

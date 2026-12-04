@@ -1,8 +1,10 @@
 import { io } from "socket.io-client";
 
-const socket = io("http://localhost:5000", {
-  transports: ["websocket"],
+const socket = io(undefined, {
   autoConnect: true,
+  withCredentials: true,
+  path: "/socket.io",
+  transports: ["websocket", "polling"],
 });
 
 export default socket;

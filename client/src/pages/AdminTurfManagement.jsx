@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL, getAssetUrl } from "../config";
+import LoadingImage from "../components/LoadingImage";
+import { AdminTurfPageSkeleton } from "../components/skeletons/Skeleton";
 import "./AdminTurfManagement.css";
-
-const API_URL = "http://localhost:5000/api";
-const SERVER_URL = "http://localhost:5000";
 
 const AdminTurfManagement = () => {
   const [turfs, setTurfs] = useState([]);
@@ -10,6 +10,7 @@ const AdminTurfManagement = () => {
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
   const [error, setError] = useState("");
+  const [fetchError, setFetchError] = useState("");
 
   const [showForm, setShowForm] = useState(false);
   const [editingTurf, setEditingTurf] = useState(null);
@@ -66,20 +67,7 @@ const AdminTurfManagement = () => {
   // =====================================================
 
   const getImageUrl = (image) => {
-    if (!image) return "";
-
-    // Cloud/full URL
-    if (image.startsWith("http://") || image.startsWith("https://")) {
-      return image;
-    }
-
-    // If backend stores /uploads/filename
-    if (image.startsWith("/")) {
-      return `${SERVER_URL}${image}`;
-    }
-
-    // If backend stores only filename
-    return `${SERVER_URL}/uploads/${image}`;
+    return getAssetUrl(image);
   };
 
   // =====================================================
@@ -90,8 +78,11 @@ const AdminTurfManagement = () => {
     try {
       setLoading(true);
       setError("");
+      setFetchError("");
 
-      const response = await fetch(`${API_URL}/turfs`);
+      const response = await fetch(`${API_BASE_URL}/turfs`, {
+        credentials: "include",
+      });
 
       const data = await response.json();
 
@@ -108,6 +99,7 @@ const AdminTurfManagement = () => {
       setError(
         err.message || "Unable to load turfs"
       );
+      setFetchError(err.message || "Unable to load turfs");
     } finally {
       setLoading(false);
     }
@@ -436,8 +428,8 @@ const AdminTurfManagement = () => {
       // =================================================
 
       const url = editingTurf
-        ? `${API_URL}/turfs/${editingTurf._id}`
-        : `${API_URL}/turfs`;
+        ? `${API_BASE_URL}/turfs/${editingTurf._id}`
+        : `${API_BASE_URL}/turfs`;
 
       const method = editingTurf
         ? "PUT"
@@ -449,6 +441,7 @@ const AdminTurfManagement = () => {
 
       const response = await fetch(url, {
         method,
+        credentials: "include",
 
         headers: {
           Authorization: `Bearer ${token}`,
@@ -530,9 +523,10 @@ const AdminTurfManagement = () => {
       setError("");
 
       const response = await fetch(
-        `${API_URL}/turfs/${id}`,
+        `${API_BASE_URL}/turfs/${id}`,
         {
           method: "DELETE",
+          credentials: "include",
 
           headers: {
             Authorization:
@@ -592,15 +586,7 @@ const AdminTurfManagement = () => {
   // =====================================================
 
   if (loading) {
-    return (
-      <div className="admin-turf-loading">
-        <div className="turf-spinner"></div>
-
-        <p>
-          Loading turfs...
-        </p>
-      </div>
-    );
+    return <AdminTurfPageSkeleton />;
   }
 
   // =====================================================
@@ -663,11 +649,9 @@ const AdminTurfManagement = () => {
           </div>
 
           <button
-            onClick={() =>
-              setError("")
-            }
+            onClick={fetchTurfs}
           >
-            ✕
+            Retry
           </button>
 
         </div>
@@ -782,7 +766,7 @@ const AdminTurfManagement = () => {
           TURF LIST
       ================================================= */}
 
-      {turfs.length === 0 ? (
+      {fetchError ? null : turfs.length === 0 ? (
 
         <div className="empty-turf">
 
@@ -827,17 +811,14 @@ const AdminTurfManagement = () => {
 
                 {turf.image ? (
 
-                  <img
+                  <LoadingImage
                     src={getImageUrl(
                       turf.image
                     )}
                     alt={
                       turf.name
                     }
-                    onError={(e) => {
-                      e.currentTarget.style.display =
-                        "none";
-                    }}
+                    fallback="Turf image unavailable"
                   />
 
                 ) : (
@@ -977,10 +958,7 @@ const AdminTurfManagement = () => {
                       turf._id
                     }
                   >
-                    {deletingId ===
-                    turf._id
-                      ? "Deleting..."
-                      : "🗑️ Delete"}
+                    🗑️ Delete
                   </button>
 
                 </div>
@@ -1382,11 +1360,12 @@ const AdminTurfManagement = () => {
 
                     <div className="image-preview">
 
-                      <img
+                      <LoadingImage
                         src={
                           imagePreview
                         }
                         alt="Turf Preview"
+                        fallback="Preview unavailable"
                       />
 
                     </div>
@@ -1543,11 +1522,7 @@ const AdminTurfManagement = () => {
                   disabled={saving}
                 >
 
-                  {saving
-                    ? "⏳ Saving..."
-                    : editingTurf
-                    ? "💾 Update Turf"
-                    : "➕ Add Turf"}
+                  {editingTurf ? "💾 Update Turf" : "➕ Add Turf"}
 
                 </button>
 

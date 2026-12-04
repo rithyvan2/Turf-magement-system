@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import API from "../services/api";
+import { DashboardSkeleton } from "../components/skeletons/Skeleton";
 
 import {
   FiArrowUpRight,
@@ -200,7 +201,7 @@ function Dashboard() {
         <p>{title}</p>
 
         <strong>
-          {loading ? "—" : value}
+          {value}
         </strong>
       </div>
 
@@ -441,42 +442,25 @@ function Dashboard() {
                 disabled={loading}
                 title="Refresh dashboard"
               >
-                <FiRefreshCw
-                  className={
-                    loading
-                      ? "refresh-spin"
-                      : ""
-                  }
-                />
+                <FiRefreshCw />
               </button>
 
             </div>
 
           </header>
 
-          {/* =================================================
-              ERROR
-          ================================================= */}
-
-          {error && (
+          {loading ? (
+            <DashboardSkeleton />
+          ) : error ? (
             <div className="dashboard-error">
-
               <div>
-                <strong>
-                  Dashboard Error
-                </strong>
-
+                <strong>Dashboard Error</strong>
                 <p>{error}</p>
               </div>
-
-              <button
-                onClick={fetchDashboard}
-              >
-                Try Again
-              </button>
-
+              <button onClick={fetchDashboard}>Try Again</button>
             </div>
-          )}
+          ) : (
+          <>
 
           {/* =================================================
               MAIN STATISTICS
@@ -508,9 +492,7 @@ function Dashboard() {
             {statCard(
               <FiDollarSign />,
               "Total revenue",
-              formatCurrency(
-                stats.totalRevenue
-              ),
+              formatCurrency(stats.totalRevenue),
               "coral"
             )}
 
@@ -555,9 +537,7 @@ function Dashboard() {
                   </span>
 
                   <strong>
-                    {loading
-                      ? "—"
-                      : stats.todayBookings}
+                    {stats.todayBookings}
                   </strong>
                 </div>
 
@@ -575,9 +555,7 @@ function Dashboard() {
                   </span>
 
                   <strong>
-                    {loading
-                      ? "—"
-                      : stats.todayConfirmedBookings}
+                    {stats.todayConfirmedBookings}
                   </strong>
                 </div>
 
@@ -595,11 +573,7 @@ function Dashboard() {
                   </span>
 
                   <strong>
-                    {loading
-                      ? "—"
-                      : formatCurrency(
-                          stats.todayRevenue
-                        )}
+                    {formatCurrency(stats.todayRevenue)}
                   </strong>
                 </div>
 
@@ -969,6 +943,9 @@ function Dashboard() {
             )}
 
           </section>
+
+          </>
+          )}
 
         </div>
 

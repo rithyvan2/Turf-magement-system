@@ -1,0 +1,262 @@
+/* A consistent, quieter accent and shared interaction language. */
+:root {
+  --ui-glass: rgba(255, 255, 255, 0.055);
+  --ui-glass-strong: rgba(255, 255, 255, 0.085);
+  --ui-border: rgba(226, 238, 228, 0.12);
+  --ui-radius: 18px;
+  --ui-ease: 260ms cubic-bezier(.2,.75,.25,1);
+}
+
+body { font-family: var(--font-body, Inter, "Segoe UI", sans-serif); }
+:is(button, a, input, select, textarea) { -webkit-tap-highlight-color: transparent; }
+:is(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+button { transition: background-color var(--ui-ease), border-color var(--ui-ease), color var(--ui-ease), box-shadow var(--ui-ease), transform var(--ui-ease); }
+
+/* Navigation */
+.navbar {
+  min-height: 72px;
+  border-bottom-color: var(--ui-border);
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  box-shadow: 0 10px 28px rgba(0,0,0,.15);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.logo-mark { border-color: var(--color-border-strong); border-radius: 14px; }
+.logo-monogram, .logo-bat { color: var(--color-primary-contrast); }
+.logo-wordmark { color: var(--color-text); }
+.nav-item { border-radius: 10px; transition: color var(--ui-ease), background var(--ui-ease); }
+.nav-item:hover, .nav-item.is-active { background: color-mix(in srgb, var(--color-primary) 10%, transparent); color: var(--color-primary-contrast); }
+.register-btn, .logout-btn { border: 1px solid var(--color-primary); border-radius: 11px; box-shadow: 0 6px 18px color-mix(in srgb, var(--color-primary) 16%, transparent); }
+.site-footer { border-top-color: var(--ui-border); }
+
+/* Landing page */
+.home { background: transparent; }
+.home::before { opacity: .18; background: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--color-primary) 13%, transparent), transparent 48%); mix-blend-mode: normal; }
+.home .hero {
+  min-height: clamp(400px, 52vw, 610px);
+  padding: clamp(58px, 8vw, 104px) 22px clamp(52px, 7vw, 86px);
+  border: 1px solid var(--ui-border);
+  border-radius: 0 0 28px 28px;
+  background: linear-gradient(100deg, rgba(5,12,9,.79), rgba(5,12,9,.48) 54%, rgba(5,12,9,.34)), url("../assets/home-turf.webp") center 53% / cover no-repeat;
+  box-shadow: 0 22px 55px rgba(0,0,0,.18);
+}
+.home .hero::after { opacity: .4; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--color-primary-contrast); font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+.hero-eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: var(--color-primary); box-shadow: 0 0 12px color-mix(in srgb, var(--color-primary) 55%, transparent); content: ""; }
+.home .hero h1 { margin: 15px 0 13px; font-family: var(--font-heading, Georgia, serif); font-size: clamp(2.35rem, 5.4vw, 4.35rem); letter-spacing: -.045em; }
+.home .hero p { max-width: 630px; font-size: clamp(1rem, 1.7vw, 1.2rem); line-height: 1.65; }
+.home .search-box { min-height: 56px; border-radius: 14px; border-color: rgba(255,255,255,.18); background: rgba(11,18,14,.76); backdrop-filter: blur(15px); transition: border-color var(--ui-ease), box-shadow var(--ui-ease), background var(--ui-ease); }
+.home .search-box:focus { border-color: var(--color-primary); background: rgba(11,18,14,.92); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 14%, transparent); }
+.home .search-box::placeholder { color: rgba(228,236,229,.68); }
+.home .sports { gap: 11px; margin-top: 30px; }
+.home .sport-card { min-height: 48px; padding: 11px 19px; border-radius: 13px; background: var(--ui-glass); box-shadow: 0 7px 20px rgba(0,0,0,.12); }
+.home .sport-card:hover { transform: translateY(-2px); border-color: var(--color-border-strong); background: var(--ui-glass-strong); }
+.home .sport-card.active { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-primary-text); box-shadow: 0 7px 22px color-mix(in srgb, var(--color-primary) 20%, transparent); }
+.home .section-title { margin: 48px 0 22px; font-family: var(--font-heading, Georgia, serif); }
+.home .turf-grid { gap: 20px; }
+.home .turf-card { min-height: 360px; border-radius: var(--ui-radius); }
+.home .turf-card:hover { transform: translateY(-4px); border-color: var(--color-border-strong); box-shadow: 0 24px 52px var(--color-shadow); }
+.home .feature-card { border-radius: var(--ui-radius); background: var(--ui-glass); }
+.home .feature-card:hover { transform: translateY(-3px); border-color: var(--color-border-strong); }
+.home .features-heading span { color: var(--color-primary-contrast); }
+.home .state-card { border-color: var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-glass); box-shadow: 0 14px 40px rgba(0,0,0,.14); backdrop-filter: blur(14px); }
+.home .state-card h2 { margin-bottom: 9px; }
+.home .state-card p { line-height: 1.6; }
+.home .state-card button { min-height: 44px; padding: 0 18px; border: 1px solid var(--color-primary); border-radius: 11px; background: var(--color-primary); color: var(--color-primary-text); font-weight: 750; }
+
+/* Shared panels and fields across account, booking and management pages. */
+:is(.auth-card,.auth-modal,.booking-wrapper,.bookings-page-header,.booking-card,.profile-card,.info-card,.review-card,.rating-summary,.review-form-card,.no-reviews,.dashboard-page .dashboard-sidebar,.dashboard-page .dashboard-stat,.dashboard-page .dashboard-section,.dashboard-page .recent-booking,.admin-booking-header,.booking-table-card,.booking-stat-card,.booking-filter-panel,.booking-list,.booking-row,.admin-booking-card,.admin-turf-card,.admin-turf-stat,.admin-add-turf-card,.ai-assistant) {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius);
+  box-shadow: 0 16px 42px var(--color-shadow), inset 0 1px 0 rgba(255,255,255,.035);
+}
+:is(.auth-form,.profile-form,.booking-wrapper,.admin-booking-page,.admin-bookings-page,.admin-turf-page,.admin-add-turf-page) :is(input,select,textarea) {
+  min-height: 44px;
+  border-color: var(--color-border);
+  border-radius: 11px;
+  transition: border-color var(--ui-ease), box-shadow var(--ui-ease), background var(--ui-ease);
+}
+:is(.auth-form,.profile-form,.booking-wrapper,.admin-booking-page,.admin-bookings-page,.admin-turf-page,.admin-add-turf-page) :is(input,select,textarea):focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+:is(.auth-primary,.primary-pay-btn,.back-to-turfs-btn,.map-link-btn) { border-radius: 11px; font-weight: 750; }
+:is(.auth-primary,.primary-pay-btn):hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 22px color-mix(in srgb, var(--color-primary) 20%, transparent); }
+.clean-slot-btn { min-height: 48px; border-color: var(--color-border); border-radius: 11px; }
+.clean-slot-btn:hover:not(:disabled) { border-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 9%, var(--color-panel-strong)); color: var(--color-primary-contrast); }
+.clean-slot-btn.selected { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-primary-text); box-shadow: 0 5px 16px color-mix(in srgb, var(--color-primary) 20%, transparent); }
+.booking-card:hover,.recent-booking:hover { border-color: var(--color-border-strong); }
+.ai-floating-button { background: var(--color-primary); color: var(--color-primary-text); box-shadow: 0 10px 26px color-mix(in srgb, var(--color-primary) 23%, transparent); }
+.ai-floating-button:hover { transform: translateY(-2px); }
+
+/* Loading cards echo the real turf cards. */
+.skeleton-turf-card { border-color: var(--ui-border); border-radius: var(--ui-radius); box-shadow: 0 15px 38px rgba(0,0,0,.16); }
+.skeleton-turf-grid { gap: 20px; }
+
+@media (max-width: 767px) {
+  .navbar { min-height: 64px; padding-inline: 16px; }
+  .home .hero { min-height: 430px; padding: 68px 18px 48px; border-radius: 0 0 20px 20px; background-position: 59% center; }
+  .home .hero h1 { font-size: clamp(2.2rem, 9vw, 3.25rem); }
+  .home .hero p { max-width: 520px; font-size: 1rem; }
+  .home .search-box { width: min(100%, 560px); padding: 15px 16px; }
+  .home .sports { justify-content: flex-start; gap: 8px; margin-top: 22px; }
+  .home .sport-card { min-height: 44px; padding: 9px 13px; font-size: 13px; }
+  .home .section-title { margin: 36px 0 18px; font-size: 1.75rem; }
+  .home .turf-grid,.home .features { width: min(100% - 24px, 560px); gap: 14px; }
+  .home .features { margin-top: 44px; }
+  .home .turf-card { min-height: 350px; }
+  .home .feature-card { min-height: 160px; padding: 23px 19px; }
+  .booking-page { padding-inline: 12px; }
+  .booking-content { gap: 23px; }
+  .slot-scroll-container { gap: 9px; }
+  .site-footer { padding: 20px 14px; font-size: 13px; }
+}
+
+@media (max-width: 420px) {
+  .home .hero { min-height: 405px; padding-top: 57px; }
+  .home .hero-eyebrow { font-size: 9px; letter-spacing: .12em; }
+  .home .turf-card { min-height: 330px; }
+  .auth-page { padding: 28px 14px; }
+  .auth-card { padding: 24px 19px; }
+  .stats-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Keep admin turf form text paired with its surface in either theme. */
+html[data-theme] .admin-theme .admin-turf-page .turf-modal {
+  border-color: var(--color-border) !important;
+  background: var(--color-panel-strong) !important;
+  color: var(--color-text) !important;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-modal-header {
+  border-color: var(--color-border) !important;
+  background: var(--color-panel-strong) !important;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-modal :is(
+  h1, h2, h3, h4, p, label, span, strong, small
+) {
+  color: var(--color-text) !important;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-modal :is(
+  .turf-modal-header p, .image-upload p
+) {
+  color: var(--color-text-secondary) !important;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-modal .form-section {
+  border-color: var(--color-border) !important;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-modal :is(
+  .form-group input, .form-group select, .form-group textarea
+) {
+  border-color: var(--color-border) !important;
+  background: var(--color-bg-elevated) !important;
+  color: var(--color-text) !important;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-modal :is(
+  .form-group input, .form-group textarea
+)::placeholder {
+  color: var(--color-text-muted) !important;
+  opacity: 1;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-modal .facility-item {
+  border-color: var(--color-border) !important;
+  background: var(--color-bg-elevated) !important;
+  color: var(--color-text) !important;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-modal .facility-item:hover {
+  border-color: var(--color-border-strong) !important;
+  background: var(--color-panel) !important;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-modal .facility-item input,
+html[data-theme] .admin-theme .admin-turf-page .turf-modal .status-toggle input {
+  accent-color: var(--color-primary);
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-modal .image-upload {
+  border-color: var(--color-border) !important;
+  background: var(--color-bg-elevated) !important;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-modal .modal-close,
+html[data-theme] .admin-theme .admin-turf-page .turf-modal .cancel-form-btn {
+  border: 1px solid var(--color-border) !important;
+  background: var(--color-bg-elevated) !important;
+  color: var(--color-text) !important;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-modal .save-turf-btn {
+  border: 1px solid var(--color-primary) !important;
+  background: var(--color-primary) !important;
+  color: var(--color-primary-text) !important;
+}
+
+/* The admin theme previously forced image-card copy to white in both modes. */
+html[data-theme="light"] .admin-theme .home .turf-card .card-body h2,
+html[data-theme="light"] .admin-theme .home .turf-card .card-body p {
+  color: var(--color-text) !important;
+  -webkit-text-fill-color: var(--color-text) !important;
+}
+
+html[data-theme="light"] .admin-theme .home .turf-card .sport {
+  border-color: rgba(74, 117, 38, .22) !important;
+  background: rgba(110, 161, 67, .12) !important;
+  color: #3d6b21 !important;
+}
+
+html[data-theme="light"] .admin-theme .home .turf-card .book-btn:disabled {
+  border-color: #d4ddd2 !important;
+  background: #e8eee7 !important;
+  color: #4e5c50 !important;
+}
+
+/* Keep admin dashboard copy readable on its light-mode accent panels. */
+html[data-theme="light"] .admin-theme .dashboard-page .dashboard-hero {
+  border-color: #d5e5c8 !important;
+  background: linear-gradient(120deg, #eff6e8, #dcebcf) !important;
+}
+
+html[data-theme="light"] .admin-theme .dashboard-page .dashboard-hero :is(
+  h1, h2, h3, p, span, strong
+) {
+  color: #17211b !important;
+  -webkit-text-fill-color: #17211b !important;
+}
+
+html[data-theme="light"] .admin-theme .admin-add-turf-page .add-turf-hero {
+  border-color: #d5e5c8 !important;
+  background: linear-gradient(120deg, #eff6e8, #dcebcf) !important;
+}
+
+html[data-theme="light"] .admin-theme .admin-add-turf-page .add-turf-hero :is(
+  .add-turf-eyebrow, h1, p, .add-turf-hero-mark
+) {
+  color: #17211b !important;
+}
+
+/* Add Turf facility labels were dark text on a dark tile in light mode. */
+html[data-theme="light"] .admin-theme .admin-add-turf-page .admin-add-turf-facilities label {
+  border-color: #d4dfd2 !important;
+  background: #f5f8f3 !important;
+  color: #26352a !important;
+}
+
+html[data-theme="light"] .admin-theme .admin-add-turf-page .admin-add-turf-facilities label:has(input:checked) {
+  border-color: #8dbb62 !important;
+  background: #e8f2df !important;
+  color: #29451c !important;
+}
+
+html[data-theme="light"] .admin-theme .admin-add-turf-page .admin-add-turf-facilities input[type="checkbox"] {
+  accent-color: #5d941f !important;
+}

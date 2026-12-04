@@ -28,7 +28,7 @@ const formatTurf = (turf) => {
     image: data.image
       ? data.image.startsWith("http")
         ? data.image
-        : `http://localhost:5000/uploads/${data.image}`
+        : `/uploads/${data.image}`
       : "",
 
     rating: data.rating || 0,

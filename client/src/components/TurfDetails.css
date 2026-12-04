@@ -114,7 +114,6 @@
 .rating-summary,
 .review-form-card,
 .review-card,
-.reviews-loading,
 .no-reviews {
   border: 1px solid #1d355f;
   border-radius: 14px;
@@ -482,7 +481,6 @@
   cursor: pointer;
 }
 
-.reviews-loading,
 .no-reviews {
   padding: 44px 20px;
   text-align: center;
@@ -501,7 +499,6 @@
   color: #91a5c7;
 }
 
-.turf-details-loading,
 .turf-details-error {
   display: grid;
   min-height: 60vh;
@@ -509,19 +506,6 @@
   justify-items: center;
   gap: 12px;
   color: #b1c1dc;
-}
-
-.loading-spinner {
-  width: 30px;
-  height: 30px;
-  border: 3px solid #dce5f5;
-  border-top-color: #3d7cfa;
-  border-radius: 50%;
-  animation: turf-details-spin 0.8s linear infinite;
-}
-
-@keyframes turf-details-spin {
-  to { transform: rotate(360deg); }
 }
 
 @media (max-width: 800px) {

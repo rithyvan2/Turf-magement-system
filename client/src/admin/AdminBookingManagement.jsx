@@ -1,5 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import API from "../services/api";
+import { getAssetUrl } from "../config";
+import LoadingImage from "../components/LoadingImage";
+import { TableSkeleton } from "../components/skeletons/Skeleton";
 import "./AdminBookingManagement.css";
 
 function AdminBookingManagement() {
@@ -165,18 +168,7 @@ function AdminBookingManagement() {
   // =====================================================
 
   if (loading) {
-    return (
-      <div className="admin-booking-loading">
-        <div className="booking-spinner"></div>
-
-        <h3>Loading Bookings...</h3>
-
-        <p>
-          Please wait while we fetch the latest booking
-          information.
-        </p>
-      </div>
-    );
+    return <TableSkeleton rows={7} columns={5} />;
   }
 
   // =====================================================
@@ -239,9 +231,9 @@ function AdminBookingManagement() {
           </div>
 
           <button
-            onClick={() => setError("")}
+            onClick={fetchBookings}
           >
-            ✕
+            Retry
           </button>
 
         </div>
@@ -482,15 +474,17 @@ function AdminBookingManagement() {
 
                   <div className="booking-turf-image">
 
-                    <img
+                    <LoadingImage
                       src={
-                        booking.turf?.image ||
-                        "https://placehold.co/300x200?text=Turf"
+                        booking.turf?.image
+                          ? getAssetUrl(booking.turf.image)
+                          : "https://placehold.co/300x200?text=Turf"
                       }
                       alt={
                         booking.turf?.name ||
                         "Turf"
                       }
+                      fallback="Turf image unavailable"
                     />
 
                   </div>

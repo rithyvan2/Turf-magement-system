@@ -1,0 +1,1658 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+  transition:
+    background var(--theme-transition),
+    color var(--theme-transition);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-panel-strong);
+  color: var(--color-text);
+  font-size: 16px;
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    box-shadow var(--theme-transition),
+    color var(--theme-transition);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-focus);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 24%, transparent);
+}
+
+#root input,
+#root select,
+#root textarea {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+#root button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.site-footer {
+  position: relative;
+  padding: 26px 20px calc(26px + var(--safe-bottom));
+  border-top: 1px solid var(--color-border-strong);
+  background: var(--color-panel);
+  color: var(--color-text-secondary);
+  text-align: center;
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    color var(--theme-transition);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+.site-footer::before {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: min(220px, 42vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-light), transparent);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.navbar {
+  position: sticky;
+  top: var(--safe-top);
+  min-height: 72px;
+  border: 1px solid var(--color-border);
+  border-top: 0;
+  border-radius: 0 0 22px 22px;
+  background: var(--color-panel-strong);
+  box-shadow: 0 16px 42px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+.logo-mark {
+  border-color: var(--color-border-strong);
+  background: linear-gradient(145deg, var(--color-gold-light), var(--color-gold));
+  box-shadow: 0 8px 22px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+}
+
+.logo-monogram,
+.logo-bat {
+  color: var(--color-bg);
+}
+
+.logo-wordmark {
+  color: var(--color-text);
+}
+
+.logo-tagline {
+  color: var(--color-gold);
+}
+
+.nav-item {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    color var(--theme-transition),
+    transform var(--theme-transition);
+}
+
+.nav-item:hover,
+.nav-item.is-active:not(.login-btn):not(.register-btn) {
+  border-color: var(--color-border-strong);
+  background: var(--color-panel);
+  color: var(--color-text);
+}
+
+.login-btn,
+.register-btn,
+.logout-btn {
+  min-height: 44px;
+  border-radius: 999px;
+}
+
+.register-btn {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.register-btn:hover,
+.register-btn.is-active {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
+  color: var(--color-primary-text);
+}
+
+.login-btn {
+  border-color: var(--color-border-strong);
+  color: var(--color-gold);
+}
+
+.login-btn:hover,
+.login-btn.is-active {
+  background: var(--color-panel);
+  color: var(--color-text);
+}
+
+.nav-user,
+.nav-user-avatar {
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.nav-user-avatar {
+  background: var(--color-panel);
+}
+
+.logout-btn {
+  border-color: var(--color-danger);
+  background: transparent;
+  color: var(--color-danger);
+}
+
+.logout-btn:hover {
+  background: var(--color-danger);
+  color: var(--color-primary-text);
+}
+
+.theme-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  border-color: var(--color-border-strong);
+  background: var(--color-panel);
+  color: var(--color-gold);
+}
+
+.mobile-menu-toggle {
+  border-color: var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text);
+}
+
+.nav-links.is-open {
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+  box-shadow: 0 18px 45px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+.home {
+  min-height: 100dvh;
+  overflow: clip;
+  padding-bottom: clamp(36px, 6vw, 72px);
+  background: transparent !important;
+  color: var(--color-text);
+}
+
+.home::before {
+  display: none;
+}
+
+.home .hero {
+  overflow: hidden;
+  display: flex;
+  min-height: clamp(400px, 52vw, 560px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(68px, 10vw, 128px) 20px clamp(42px, 7vw, 88px);
+  border: 1px solid var(--color-border);
+  border-top: 0;
+  border-radius: 0 0 34px 34px;
+  background:
+    linear-gradient(100deg, rgba(7, 20, 32, 0.72), rgba(7, 20, 32, 0.38) 58%, rgba(7, 20, 32, 0.48)),
+    url("../assets/home-turf.webp") center 52% / cover no-repeat;
+  box-shadow: 0 14px 36px rgba(2, 8, 23, 0.16);
+}
+
+.home .hero::after {
+  display: none;
+}
+
+.home .hero-eyebrow {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.home .hero h1 {
+  max-width: 900px;
+  margin-right: auto;
+  margin-left: auto;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.24);
+  -webkit-text-fill-color: #fff;
+}
+
+.home .hero p {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
+}
+
+.search-box {
+  width: min(100%, 700px);
+  min-height: 58px;
+  padding: 16px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #172a24;
+  box-shadow: 0 10px 24px rgba(2, 8, 23, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.search-box::placeholder {
+  color: #64736d;
+}
+
+.sport-card,
+.feature-card,
+.state-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-panel);
+  color: var(--color-text);
+  box-shadow: inset 0 1px 0 var(--color-glass-shine), 0 14px 36px var(--color-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  backdrop-filter: blur(20px) saturate(175%);
+  transition:
+    transform var(--theme-transition),
+    border-color var(--theme-transition),
+    background-color var(--theme-transition),
+    box-shadow var(--theme-transition);
+}
+
+.sport-card:hover,
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-border-strong);
+  background: var(--color-panel-strong);
+}
+
+.sport-card.active {
+  border-color: var(--color-gold-light);
+  background: linear-gradient(120deg, var(--color-primary), var(--color-primary-hover));
+  color: var(--color-primary-text);
+}
+
+.section-title,
+.features-heading h2 {
+  color: var(--color-text);
+}
+
+.features-heading span {
+  color: var(--color-gold);
+}
+
+.features-heading p,
+.feature-card p {
+  color: var(--color-text-secondary);
+}
+
+.feature-card h3 {
+  color: var(--color-text);
+}
+
+.state-card {
+  width: min(100% - 32px, 650px);
+}
+
+.state-card p {
+  color: var(--color-text-secondary);
+}
+
+.state-card button {
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.turf-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.turf-grid > * {
+  min-width: 0;
+}
+
+.turf-details-page,
+.booking-page,
+.bookings-wrapper,
+.profile-container,
+.admin-booking-page,
+.admin-bookings-page,
+.admin-turf-page,
+.admin-add-turf-page {
+  background: transparent !important;
+  color: var(--color-text);
+}
+
+.turf-details-page {
+  padding: clamp(22px, 4vw, 52px) clamp(14px, 4vw, 44px) 76px;
+}
+
+.turf-details-hero {
+  width: min(1120px, 100%);
+  height: clamp(380px, 60vw, 660px);
+  min-height: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 30px;
+  box-shadow: 0 26px 60px var(--color-shadow);
+}
+
+.turf-details-overlay {
+  background: var(--image-overlay);
+}
+
+.hero-content h1 {
+  color: var(--color-primary-text);
+}
+
+.hero-sport,
+.section-heading > span,
+.review-form-heading span {
+  color: var(--color-gold-text);
+}
+
+.turf-details-content {
+  width: min(1120px, 100%);
+}
+
+.info-card,
+.rating-summary,
+.review-form-card,
+.review-card,
+.no-reviews {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-panel);
+  color: var(--color-text);
+  box-shadow: inset 0 1px 0 var(--color-glass-shine), 0 14px 36px var(--color-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+.info-card > span,
+.user-avatar {
+  background: var(--color-panel-strong);
+  color: var(--color-gold);
+}
+
+.info-card small,
+.review-user span,
+.no-reviews p {
+  color: var(--color-text-muted);
+}
+
+.info-card strong,
+.section-heading h2,
+.review-user h4,
+.no-reviews h3 {
+  color: var(--color-text);
+}
+
+.description,
+.review-comment {
+  color: var(--color-text-secondary);
+}
+
+.booking-cta {
+  position: sticky;
+  z-index: 2;
+  bottom: calc(14px + var(--safe-bottom));
+  border: 1px solid var(--color-border-strong);
+  border-radius: 22px;
+  background: linear-gradient(125deg, var(--color-primary), var(--color-primary-hover));
+  box-shadow: 0 20px 48px var(--color-shadow);
+}
+
+.booking-cta button,
+.submit-review-btn,
+.login-review-box button {
+  min-height: 46px;
+  border: 1px solid var(--color-gold-light);
+  border-radius: 12px;
+  background: linear-gradient(110deg, var(--color-gold-button-start), var(--color-gold-button-end));
+  color: var(--color-gold-button-text);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.booking-page {
+  min-height: 100dvh;
+  padding: clamp(22px, 5vw, 56px) 16px;
+}
+
+.booking-wrapper {
+  max-width: 960px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 26px;
+  background: var(--color-panel);
+  color: var(--color-text);
+  box-shadow: 0 24px 58px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+.booking-wrapper :is(h1, h2, h3, p, label, strong) {
+  color: var(--color-text);
+}
+
+.booking-wrapper :is(.booking-content, .booking-form, .booking-summary) {
+  color: var(--color-text);
+}
+
+.bookings-wrapper {
+  min-height: 100dvh;
+  padding: clamp(24px, 5vw, 58px) clamp(12px, 3vw, 30px) 80px;
+}
+
+.bookings-wrapper::before {
+  display: none;
+}
+
+.bookings-container {
+  width: min(1120px, 100%);
+}
+
+.bookings-page-header,
+.booking-card,
+.bookings-empty-card {
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  background: var(--color-panel);
+  color: var(--color-text);
+  box-shadow: 0 18px 46px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+.bookings-title,
+.turf-name,
+.booking-card :is(h2, h3, strong) {
+  color: var(--color-text) !important;
+}
+
+.bookings-subtitle,
+.booking-meta,
+.bookings-wrapper .info-label {
+  color: var(--color-text-secondary);
+}
+
+.bookings-title::after {
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+}
+
+.bookings-page-header .booking-count {
+  border-color: var(--color-border-strong);
+  background: var(--color-panel-strong);
+  color: var(--color-gold);
+}
+
+.booking-card {
+  grid-template-columns: minmax(220px, 32%) minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.booking-card:hover {
+  border-color: var(--color-border-strong);
+}
+
+.booking-details {
+  min-width: 0;
+}
+
+.bookings-wrapper .info-value,
+.bookings-wrapper .info-value.price {
+  color: var(--color-text) !important;
+}
+
+.booking-info-grid,
+.booking-info-grid > div {
+  border-color: var(--color-border);
+}
+
+.status-badge.confirmed,
+.status-badge.completed,
+.booking-status.confirmed,
+.booking-status.completed {
+  border-color: color-mix(in srgb, var(--color-success) 40%, transparent);
+  background: color-mix(in srgb, var(--color-success) 14%, var(--color-panel-strong));
+  color: var(--color-success);
+}
+
+.status-badge.pending,
+.booking-status.pending {
+  border-color: color-mix(in srgb, var(--color-warning) 45%, transparent);
+  background: color-mix(in srgb, var(--color-warning) 12%, var(--color-panel-strong));
+  color: var(--color-warning);
+}
+
+.status-badge.cancelled,
+.booking-status.cancelled {
+  border-color: color-mix(in srgb, var(--color-danger) 45%, transparent);
+  background: color-mix(in srgb, var(--color-danger) 12%, var(--color-panel-strong));
+  color: var(--color-danger);
+}
+
+.review-btn,
+.review-btn.reviewed,
+.cancel-btn,
+.cancel-form-btn,
+.cancel-booking-btn,
+.delete-btn {
+  min-height: 44px;
+  border-radius: 11px;
+  background: var(--color-panel);
+  color: var(--color-text);
+}
+
+.review-btn {
+  border-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.cancel-btn,
+.cancel-form-btn,
+.cancel-booking-btn,
+.delete-btn {
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+}
+
+.cancel-btn:hover,
+.cancel-form-btn:hover,
+.cancel-booking-btn:hover,
+.delete-btn:hover {
+  background: var(--color-danger);
+  color: var(--color-primary-text);
+}
+
+.review-modal-overlay,
+.auth-modal-backdrop,
+.turf-modal-overlay {
+  background: var(--color-modal-backdrop);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.review-modal,
+.auth-modal,
+.turf-modal {
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-panel-strong);
+  color: var(--color-text);
+  box-shadow: 0 28px 70px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+.review-modal :is(h1, h2, h3, p, label, strong),
+.auth-modal :is(h1, h2, h3, p, label, strong),
+.turf-modal :is(h1, h2, h3, p, label, strong) {
+  color: var(--color-text);
+}
+
+.review-modal-header,
+.review-modal-actions,
+.turf-modal-header {
+  border-color: var(--color-border);
+}
+
+.modal-secondary-btn,
+.modal-delete-btn,
+.modal-submit-btn,
+.modal-close {
+  min-height: 44px;
+  border-radius: 12px;
+}
+
+.modal-secondary-btn {
+  border: 1px solid var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text);
+}
+
+.modal-delete-btn {
+  border: 1px solid var(--color-danger);
+  background: var(--color-panel);
+  color: var(--color-danger);
+}
+
+.modal-submit-btn {
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.modal-close {
+  border: 1px solid var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text);
+}
+
+.auth-page {
+  min-height: calc(100dvh - 72px);
+  background:
+    radial-gradient(ellipse at 12% 18%, var(--color-orb-blue), transparent 34%),
+    radial-gradient(ellipse at 88% 82%, var(--color-orb-gold), transparent 34%),
+    transparent;
+}
+
+.auth-card {
+  border: 1px solid var(--color-border);
+  border-radius: 26px;
+  background: var(--color-panel);
+  color: var(--color-text);
+  box-shadow: 0 24px 60px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+.auth-card h1,
+.auth-modal h2 {
+  color: var(--color-text);
+}
+
+.auth-eyebrow,
+.auth-switch a,
+.auth-forgot-link,
+.auth-message a {
+  color: var(--color-gold);
+}
+
+.auth-intro,
+.auth-switch,
+.auth-hint {
+  color: var(--color-text-secondary);
+}
+
+.auth-form label {
+  color: var(--color-text-secondary);
+}
+
+.auth-form input,
+.password-field input {
+  min-height: 48px;
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+  color: var(--color-text);
+}
+
+.auth-form input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.auth-form input:focus {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 24%, transparent);
+}
+
+.auth-primary {
+  min-height: 48px;
+  background: linear-gradient(110deg, var(--color-primary), var(--color-primary-hover));
+  color: var(--color-primary-text);
+}
+
+.password-toggle {
+  color: var(--color-text-secondary);
+}
+
+.captcha-panel {
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+}
+
+.captcha-label,
+.captcha-panel strong {
+  color: var(--color-text-secondary);
+}
+
+.captcha-refresh,
+.auth-modal-close {
+  border-color: var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text);
+}
+
+.auth-message {
+  border-color: color-mix(in srgb, var(--color-danger) 38%, transparent);
+  background: color-mix(in srgb, var(--color-danger) 12%, var(--color-panel-strong));
+  color: var(--color-danger);
+}
+
+.auth-message.success {
+  border-color: color-mix(in srgb, var(--color-success) 38%, transparent);
+  background: color-mix(in srgb, var(--color-success) 12%, var(--color-panel-strong));
+  color: var(--color-success);
+}
+
+.profile-container {
+  min-height: 80dvh;
+}
+
+.profile-card,
+.profile-card .profile-body,
+.profile-card .profile-form,
+.profile-card .profile-footer {
+  border-color: var(--color-border) !important;
+  background: var(--color-panel) !important;
+  color: var(--color-text) !important;
+  box-shadow: 0 24px 60px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+.profile-card .profile-header {
+  border-bottom: 1px solid var(--color-border);
+  background: linear-gradient(120deg, var(--color-primary), var(--color-primary-hover)) !important;
+}
+
+.profile-card .profile-name,
+.profile-card .profile-email {
+  color: var(--color-primary-text) !important;
+}
+
+.profile-card .avatar-circle {
+  border-color: var(--color-gold-light) !important;
+  background: var(--color-panel-strong) !important;
+  color: var(--color-gold) !important;
+}
+
+.profile-card .info-row {
+  border-color: var(--color-border) !important;
+}
+
+.profile-card .info-label,
+.profile-card .form-group label,
+.profile-card .id-code {
+  color: var(--color-text-muted) !important;
+}
+
+.profile-card .info-value {
+  color: var(--color-text) !important;
+}
+
+.profile-card .role-badge {
+  border-color: var(--color-border-strong) !important;
+  background: var(--color-panel-strong) !important;
+  color: var(--color-gold) !important;
+}
+
+.profile-card .form-group input {
+  min-height: 46px;
+  border-color: var(--color-border) !important;
+  background: var(--color-panel-strong) !important;
+  color: var(--color-text) !important;
+}
+
+.profile-card .edit-btn,
+.profile-card .save-btn {
+  min-height: 46px;
+  background: var(--color-primary) !important;
+  color: var(--color-primary-text) !important;
+}
+
+.profile-card .cancel-btn {
+  background: var(--color-panel-strong) !important;
+  color: var(--color-text) !important;
+}
+
+.profile-alert.success {
+  background: color-mix(in srgb, var(--color-success) 13%, var(--color-panel-strong)) !important;
+  color: var(--color-success) !important;
+}
+
+.profile-alert.error {
+  background: color-mix(in srgb, var(--color-danger) 13%, var(--color-panel-strong)) !important;
+  color: var(--color-danger) !important;
+}
+
+.details-page {
+  min-height: 80dvh;
+  padding: clamp(20px, 4vw, 48px) 16px;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.details-container {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.details-container :is(.left-card, .right-card, .content, .description-box, .price-box, .meta-item) {
+  border-color: var(--color-border);
+  background-color: var(--color-panel);
+  color: var(--color-text);
+}
+
+.details-container :is(h1, h2, h3, p, span) {
+  color: var(--color-text);
+}
+
+.details-container .book-btn,
+.details-container .contact-btn {
+  min-height: 46px;
+  border-radius: 12px;
+}
+
+.details-container .book-btn {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.dashboard-page {
+  --dash-bg: var(--color-bg);
+  --dash-panel: var(--color-panel);
+  --dash-panel-2: var(--color-panel-strong);
+  --dash-border: var(--color-border);
+  --dash-blue: var(--color-primary);
+  --dash-blue-light: var(--color-focus);
+  --dash-blue-soft: var(--color-panel);
+  --dash-cyan: var(--color-gold-text);
+  --dash-green: var(--color-success);
+  --dash-yellow: var(--color-warning);
+  --dash-red: var(--color-danger);
+  --dash-text: var(--color-text);
+  --dash-muted: var(--color-text-secondary);
+  --dash-muted-2: var(--color-text-muted);
+  background: transparent !important;
+  color: var(--color-text) !important;
+}
+
+.dashboard-page :is(
+  .dashboard-sidebar,
+  .dashboard-hero,
+  .dashboard-date,
+  .dashboard-stat,
+  .dashboard-section,
+  .today-card,
+  .popular-turf-card,
+  .recent-booking,
+  .monthly-row,
+  .recent-bookings-card,
+  .monthly-revenue,
+  .dashboard-action
+) {
+  border-color: var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text);
+  box-shadow: 0 16px 38px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+.dashboard-page .dashboard-hero {
+  border-color: var(--color-border-strong);
+  background:
+    radial-gradient(ellipse at 90% 0%, var(--color-orb-gold), transparent 42%),
+    linear-gradient(120deg, var(--color-primary), var(--color-primary-hover));
+}
+
+.dashboard-page :is(
+  .dashboard-sidebar,
+  .dashboard-stat,
+  .dashboard-section,
+  .today-card,
+  .popular-turf-card,
+  .recent-booking,
+  .monthly-row,
+  .recent-bookings-card,
+  .monthly-revenue,
+  .dashboard-date
+) :is(strong, h2, h3, p) {
+  color: var(--color-text);
+}
+
+.dashboard-page .dashboard-sidebar .sidebar-header span,
+.dashboard-page .dashboard-sidebar .admin-online small {
+  color: var(--color-text-muted);
+}
+
+.dashboard-page .dashboard-sidebar .sidebar-link {
+  color: var(--color-text-secondary);
+}
+
+.dashboard-page .dashboard-sidebar .sidebar-link:is(:hover, .active) {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.dashboard-page .dashboard-sidebar .sidebar-link:is(:hover, .active) svg {
+  color: var(--color-primary-text);
+}
+
+.dashboard-page .dashboard-stat strong {
+  color: var(--color-text);
+}
+
+.admin-add-turf-page .add-turf-hero {
+  background: linear-gradient(120deg, var(--color-primary), var(--color-primary-hover));
+}
+
+.admin-add-turf-page .add-turf-hero :is(.add-turf-eyebrow, h1, p, .add-turf-hero-mark) {
+  color: var(--color-primary-text);
+}
+
+.admin-booking-header,
+.admin-bookings-header,
+.admin-turf-header,
+.admin-add-turf-card,
+.booking-table-card,
+.booking-stat-card,
+.booking-filter-panel,
+.booking-list,
+.booking-row,
+.admin-booking-card,
+.admin-turf-card,
+.admin-turf-stat,
+.booking-card,
+.booking-table-wrapper,
+.booking-toolbar,
+.booking-table-container {
+  border-color: var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text);
+  box-shadow: 0 16px 38px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+}
+
+.admin-booking-page,
+.admin-bookings-page,
+.admin-turf-page,
+.admin-add-turf-page,
+.admin-dashboard-main,
+.admin-page-frame,
+.admin-booking-container,
+.admin-turf-content {
+  color: var(--color-text);
+}
+
+.admin-booking-page :is(h1, h2, h3, h4, p, label),
+.admin-bookings-page :is(h1, h2, h3, h4, p, label),
+.admin-turf-page :is(h1, h2, h3, h4, p, label),
+.admin-add-turf-page :is(h1, h2, h3, h4, p, label),
+.dashboard-page :is(h1, h2, h3, h4, p, label) {
+  color: var(--color-text);
+}
+
+.admin-booking-page :is(input, select, textarea),
+.admin-bookings-page :is(input, select, textarea),
+.admin-turf-page :is(input, select, textarea),
+.admin-add-turf-page :is(input, select, textarea) {
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+  color: var(--color-text);
+}
+
+.booking-table {
+  color: var(--color-text);
+}
+
+.booking-table thead,
+.booking-table thead tr {
+  background: var(--color-panel-strong);
+}
+
+.booking-table th,
+.booking-table td {
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.booking-table tbody tr:hover {
+  background: var(--color-panel);
+}
+
+.admin-booking-page :is(.booking-stat-card, .booking-filter-panel, .booking-table-card),
+.admin-bookings-page :is(.admin-booking-card, .booking-card),
+.admin-turf-page :is(.admin-turf-card, .stat-card, .turf-modal),
+.admin-add-turf-page .admin-add-turf-card {
+  border-radius: 20px;
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+.admin-booking-page button:not(.cancel-btn):not(.cancel-form-btn):not(.cancel-booking-btn):not(.delete-btn),
+.admin-bookings-page button:not(.cancel-btn):not(.cancel-form-btn):not(.cancel-booking-btn):not(.delete-btn),
+.admin-turf-page button:not(.cancel-btn):not(.cancel-form-btn):not(.cancel-booking-btn):not(.delete-btn),
+.admin-add-turf-page button:not(.cancel-btn):not(.cancel-form-btn):not(.cancel-booking-btn):not(.delete-btn) {
+  transition:
+    filter var(--theme-transition),
+    transform var(--theme-transition),
+    background-color var(--theme-transition);
+}
+
+.admin-booking-page button:not(:disabled):hover,
+.admin-bookings-page button:not(:disabled):hover,
+.admin-turf-page button:not(:disabled):hover,
+.admin-add-turf-page button:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+.admin-booking-page :is(.booking-status, .status-pill),
+.admin-bookings-page :is(.booking-status, .status-pill),
+.admin-turf-page :is(.booking-status, .status-pill) {
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+  color: var(--color-text);
+}
+
+.ai-assistant,
+.ai-floating-button {
+  color-scheme: inherit;
+}
+
+.ai-assistant {
+  border: 1px solid var(--color-border);
+  box-shadow: 0 24px 64px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine);
+  transition:
+    background var(--theme-transition),
+    border-color var(--theme-transition),
+    box-shadow var(--theme-transition),
+    color var(--theme-transition);
+}
+
+.ai-floating-button {
+  border: 1px solid var(--color-border-strong);
+  background: linear-gradient(130deg, var(--color-primary), var(--color-primary-hover));
+  color: var(--color-primary-text);
+  box-shadow: 0 14px 34px var(--color-shadow);
+  transition:
+    transform var(--theme-transition),
+    background var(--theme-transition),
+    box-shadow var(--theme-transition);
+}
+
+.ai-floating-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.ai-assistant .ai-header,
+.ai-assistant .ai-input-area,
+.ai-assistant .ai-quick-actions {
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+}
+
+.ai-assistant .ai-input-area input {
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+  color: var(--color-text);
+}
+
+.ai-assistant .ai-input-area input:focus {
+  border-color: var(--color-focus);
+  background: var(--color-panel-strong);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 24%, transparent);
+}
+
+.ai-assistant .ai-message-bubble {
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+  color: var(--color-text);
+}
+
+.ai-assistant .user-message,
+.ai-assistant .ai-book-turf-btn,
+.ai-assistant .ai-input-area button:not(.ai-cancel-button) {
+  border-color: var(--color-border-strong);
+  background: linear-gradient(130deg, var(--color-gold-button-start), var(--color-gold-button-end));
+  color: var(--color-gold-button-text);
+}
+
+.ai-assistant .ai-turf-card,
+.ai-assistant .ai-booking-card,
+.ai-assistant .ai-availability-card {
+  border-color: var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text);
+}
+
+.ai-assistant .ai-detail {
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.ai-assistant .ai-booking-status {
+  border: 1px solid var(--color-border);
+  background: var(--color-panel-strong);
+  color: var(--color-text);
+}
+
+.ai-assistant .ai-booking-status.confirmed,
+.ai-assistant .ai-booking-status.completed,
+.ai-assistant .available-slot {
+  border-color: color-mix(in srgb, var(--color-success) 44%, transparent);
+  background: color-mix(in srgb, var(--color-success) 14%, var(--color-panel-strong));
+  color: var(--color-success);
+}
+
+.ai-assistant .ai-booking-status.pending {
+  border-color: color-mix(in srgb, var(--color-warning) 45%, transparent);
+  background: color-mix(in srgb, var(--color-warning) 12%, var(--color-panel-strong));
+  color: var(--color-warning);
+}
+
+.ai-assistant .ai-booking-status.cancelled,
+.ai-assistant .booked-slot {
+  border-color: color-mix(in srgb, var(--color-danger) 45%, transparent);
+  background: color-mix(in srgb, var(--color-danger) 12%, var(--color-panel-strong));
+  color: var(--color-danger);
+}
+
+.ai-assistant .ai-cancel-booking-btn,
+.ai-assistant .ai-input-area .ai-cancel-button {
+  border: 1px solid var(--color-danger-fill);
+  background: var(--color-danger-fill);
+  color: var(--color-primary-text);
+}
+
+.ai-assistant .ai-input-area button:disabled {
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+  color: var(--color-text-muted);
+  box-shadow: none;
+}
+
+.admin-theme .home .turf-card .book-btn {
+  background: linear-gradient(110deg, var(--color-gold-button-start), var(--color-gold-button-end)) !important;
+  color: var(--color-gold-button-text) !important;
+}
+
+.booking-cta span {
+  color: var(--color-primary-text);
+}
+
+.booking-cta,
+.booking-wrapper,
+.bookings-page-header,
+.booking-card,
+.auth-card,
+.profile-card,
+.info-card,
+.review-card,
+.dashboard-page :is(.dashboard-sidebar, .dashboard-stat, .dashboard-section, .recent-booking),
+.ai-assistant,
+.ai-turf-card,
+.ai-booking-card {
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    box-shadow var(--theme-transition),
+    color var(--theme-transition);
+}
+
+.turf-card,
+.feature-card,
+.booking-card {
+  transition:
+    transform var(--theme-transition),
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    box-shadow var(--theme-transition),
+    color var(--theme-transition);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .turf-card,
+  .feature-card,
+  .booking-card,
+  .auth-card,
+  .info-card,
+  .dashboard-stat {
+    animation: royal-card-enter 560ms var(--ease-spring);
+  }
+}
+
+@keyframes royal-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ai-assistant :is(input, textarea, button) {
+  font-size: 16px;
+}
+
+.ai-assistant :is(button, input, textarea):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.admin-theme .navbar,
+.admin-theme .site-footer {
+  border-color: var(--color-border);
+  background: var(--color-panel-strong);
+  color: var(--color-text-secondary);
+}
+
+.admin-theme .navbar :is(.logo-wordmark, .nav-item, .nav-user),
+.admin-theme .site-footer {
+  color: var(--color-text);
+}
+
+html[data-theme] .admin-theme {
+  --bg-primary: var(--color-bg);
+  --bg-secondary: var(--color-bg-elevated);
+  --bg-card: var(--color-panel);
+  --bg-elevated: var(--color-panel-strong);
+  --surface: var(--color-panel);
+  --surface-strong: var(--color-panel-strong);
+  --text-primary: var(--color-text);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --primary: var(--color-primary);
+  --primary-strong: var(--color-primary-hover);
+  --secondary: var(--color-gold-text);
+  --accent: var(--color-gold);
+  --border: var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+html[data-theme] .admin-theme .dashboard-page {
+  --dash-bg: var(--color-bg);
+  --dash-panel: var(--color-panel);
+  --dash-panel-2: var(--color-panel-strong);
+  --dash-border: var(--color-border);
+  --dash-blue: var(--color-primary);
+  --dash-blue-light: var(--color-focus);
+  --dash-blue-soft: var(--color-panel);
+  --dash-cyan: var(--color-gold-text);
+  --dash-green: var(--color-success);
+  --dash-yellow: var(--color-warning);
+  --dash-red: var(--color-danger);
+  --dash-text: var(--color-text);
+  --dash-muted: var(--color-text-secondary);
+  --dash-muted-2: var(--color-text-muted);
+}
+
+html[data-theme] .admin-theme :is(
+  .dashboard-page,
+  .admin-booking-page,
+  .admin-bookings-page,
+  .admin-turf-page,
+  .admin-add-turf-page,
+  .bookings-wrapper,
+  .booking-page,
+  .profile-container,
+  .home
+) {
+  background: transparent !important;
+  color: var(--color-text) !important;
+}
+
+html[data-theme] .admin-theme :is(
+  .dashboard-sidebar,
+  .dashboard-date,
+  .dashboard-stat,
+  .dashboard-section,
+  .today-card,
+  .popular-turf-card,
+  .recent-booking,
+  .monthly-row,
+  .recent-bookings-card,
+  .monthly-revenue,
+  .dashboard-action,
+  .admin-booking-header,
+  .booking-table-card,
+  .booking-stat-card,
+  .booking-filter-panel,
+  .booking-list,
+  .booking-row,
+  .booking-card,
+  .admin-bookings-header,
+  .admin-booking-card,
+  .admin-turf-header,
+  .stat-card,
+  .admin-turf-card,
+  .turf-modal,
+  .booking-count,
+  .admin-turf-stat,
+  .profile-card,
+  .profile-body,
+  .profile-form,
+  .profile-footer,
+  .admin-add-turf-card,
+  .bookings-page-header,
+  .bookings-empty-card
+) {
+  border-color: var(--color-border) !important;
+  background: var(--color-panel) !important;
+  color: var(--color-text) !important;
+  box-shadow: 0 16px 38px var(--color-shadow), inset 0 1px 0 var(--color-glass-shine) !important;
+}
+
+html[data-theme] .admin-theme .dashboard-page .dashboard-hero {
+  border-color: var(--color-border-strong) !important;
+  background:
+    radial-gradient(ellipse at 90% 0%, var(--color-orb-gold), transparent 42%),
+    linear-gradient(120deg, var(--color-primary), var(--color-primary-hover)) !important;
+  color: var(--color-primary-text) !important;
+}
+
+html[data-theme] .admin-theme .dashboard-page .dashboard-hero :is(h1, h2, h3, p, span, strong) {
+  color: var(--color-primary-text) !important;
+  -webkit-text-fill-color: var(--color-primary-text);
+}
+
+html[data-theme] .admin-theme :is(
+  .dashboard-page,
+  .admin-booking-page,
+  .admin-bookings-page,
+  .admin-turf-page,
+  .admin-add-turf-page,
+  .bookings-wrapper,
+  .booking-page,
+  .profile-container
+) :is(h1, h2, h3, h4, p, span, strong, small, label, a, td, th) {
+  color: var(--color-text) !important;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-owner {
+  border-color: var(--color-border) !important;
+  background: var(--color-panel-strong) !important;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-owner strong,
+html[data-theme] .admin-theme .admin-turf-page .turf-owner p {
+  color: var(--color-text) !important;
+}
+
+html[data-theme] .admin-theme .admin-turf-page .turf-owner small {
+  color: var(--color-text-secondary) !important;
+}
+
+html[data-theme] .admin-theme :is(.dashboard-page, .admin-booking-page, .admin-bookings-page, .admin-turf-page, .admin-add-turf-page) :is(input, select, textarea) {
+  border-color: var(--color-border) !important;
+  background: var(--color-panel-strong) !important;
+  color: var(--color-text) !important;
+}
+
+html[data-theme] .admin-theme .home .hero {
+  border-color: var(--color-border) !important;
+  background:
+    linear-gradient(100deg, rgba(7, 20, 32, 0.72), rgba(7, 20, 32, 0.38) 58%, rgba(7, 20, 32, 0.48)),
+    url("../assets/home-turf.webp") center 52% / cover no-repeat !important;
+}
+
+html[data-theme] .admin-theme .home .hero h1 {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff;
+}
+
+html[data-theme] .admin-theme .home .hero p {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+html[data-theme] .admin-theme .home .search-box {
+  border-color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.94);
+  color: #172a24;
+}
+
+html[data-theme] .admin-theme .home .sport-card,
+html[data-theme] .admin-theme .home .feature-card {
+  border-color: var(--color-border) !important;
+  background: var(--color-panel) !important;
+  color: var(--color-text) !important;
+}
+
+html[data-theme] .admin-theme .home .turf-card {
+  border-color: var(--color-border) !important;
+  background: var(--color-bg-elevated) !important;
+}
+
+html[data-theme] .admin-theme .home .turf-card .card-body h2,
+html[data-theme] .admin-theme .home .turf-card .card-body p {
+  color: var(--color-image-text) !important;
+}
+
+html[data-theme] .admin-theme .home .turf-card .sport {
+  border-color: var(--color-sport-chip-border) !important;
+  background: var(--color-sport-chip-background) !important;
+  color: var(--color-sport-chip-text) !important;
+}
+
+html[data-theme] .admin-theme .home .turf-card .book-btn {
+  border-color: var(--color-gold-light) !important;
+  background: linear-gradient(110deg, var(--color-gold-button-start), var(--color-gold-button-end)) !important;
+  color: var(--color-gold-button-text) !important;
+}
+
+html[data-theme] .admin-theme .home .turf-card .book-btn:disabled {
+  border-color: var(--color-image-border) !important;
+  background: var(--color-disabled-overlay) !important;
+  color: var(--color-image-text) !important;
+}
+
+html[data-theme] .admin-theme :is(.admin-add-turf-page, .admin-turf-page, .admin-booking-page, .admin-bookings-page) button:not(.cancel-btn):not(.cancel-form-btn):not(.cancel-booking-btn):not(.delete-btn):not(.modal-delete-btn) {
+  border-color: var(--color-primary) !important;
+  background: var(--color-primary) !important;
+  color: var(--color-primary-text) !important;
+}
+
+html[data-theme] .admin-theme :is(.cancel-btn, .cancel-form-btn, .cancel-booking-btn, .delete-btn, .modal-delete-btn) {
+  border-color: var(--color-danger) !important;
+  background: var(--color-panel) !important;
+  color: var(--color-danger) !important;
+}
+
+html[data-theme] .admin-theme .profile-header :is(.profile-name, .profile-email) {
+  color: var(--color-primary-text) !important;
+}
+
+html[data-theme] .admin-theme :is(.status-badge.confirmed, .status-badge.completed, .booking-status.confirmed, .booking-status.completed) {
+  border-color: color-mix(in srgb, var(--color-success) 40%, transparent) !important;
+  background: color-mix(in srgb, var(--color-success) 14%, var(--color-panel-strong)) !important;
+  color: var(--color-success) !important;
+}
+
+html[data-theme] .admin-theme :is(.status-badge.pending, .booking-status.pending) {
+  border-color: color-mix(in srgb, var(--color-warning) 45%, transparent) !important;
+  background: color-mix(in srgb, var(--color-warning) 12%, var(--color-panel-strong)) !important;
+  color: var(--color-warning) !important;
+}
+
+html[data-theme] .admin-theme :is(.status-badge.cancelled, .booking-status.cancelled) {
+  border-color: color-mix(in srgb, var(--color-danger) 45%, transparent) !important;
+  background: color-mix(in srgb, var(--color-danger) 12%, var(--color-panel-strong)) !important;
+  color: var(--color-danger) !important;
+}
+
+@media (max-width: 1023px) {
+  .turf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .turf-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .navbar {
+    min-height: 64px;
+    border-radius: 0 0 18px 18px;
+  }
+
+  .home .hero {
+    border-radius: 0 0 24px 24px;
+  }
+
+  .turf-grid {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100% - 24px, 520px);
+  }
+
+  .turf-card {
+    min-height: 370px;
+  }
+
+  .booking-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking-image-container {
+    min-height: 220px;
+    max-height: 270px;
+  }
+
+  .bookings-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 21px;
+  }
+
+  .booking-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .booking-info-grid > div,
+  .booking-info-grid > div:first-child,
+  .booking-info-grid > div:last-child {
+    padding: 0;
+    border: 0;
+  }
+
+  .booking-cta {
+    bottom: calc(8px + var(--safe-bottom));
+    padding: 22px;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .navbar,
+  .nav-links.is-open,
+  .home .hero,
+  .sport-card,
+  .feature-card,
+  .info-card,
+  .rating-summary,
+  .review-form-card,
+  .review-card,
+  .no-reviews,
+  .booking-wrapper,
+  .bookings-page-header,
+  .booking-card,
+  .auth-card,
+  .profile-card,
+  .profile-card .profile-body,
+  .profile-card .profile-form,
+  .profile-card .profile-footer,
+  .dashboard-page :is(.dashboard-sidebar, .dashboard-stat, .dashboard-section, .recent-booking),
+  .admin-booking-header,
+  .booking-table-card,
+  .booking-stat-card,
+  .admin-turf-card,
+  .admin-add-turf-card,
+  .ai-assistant {
+    background-color: var(--color-bg-elevated);
+  }
+}
+@media (max-width: 479px) {
+  .turf-card {
+    min-height: 350px;
+    border-radius: 21px;
+  }
+
+  .turf-card .card-body {
+    padding: 20px;
+  }
+
+  .auth-card {
+    border-radius: 20px;
+  }
+
+  .profile-container {
+    align-items: flex-start;
+    padding: 24px 12px;
+  }
+
+  .booking-page {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+}

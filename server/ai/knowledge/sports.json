@@ -1,0 +1,26 @@
+{
+  "football": {
+    "players": "Standard association football has 11 players per team on the field.",
+    "equipment": "Players generally need a football, suitable footwear, and goalposts; the venue may provide some equipment."
+  },
+  "cricket": {
+    "players": "A standard cricket team has 11 players.",
+    "equipment": "Cricket is played with a bat, ball, and wickets; the venue may provide some equipment."
+  },
+  "badminton": {
+    "players": "Badminton is played as singles (one player per side) or doubles (two players per side).",
+    "equipment": "Players use rackets and a shuttlecock across a net; the venue may provide some equipment."
+  },
+  "volleyball": {
+    "players": "Standard indoor volleyball has six players per team on the court.",
+    "equipment": "Volleyball uses a ball and a net; the venue may provide some equipment."
+  },
+  "basketball": {
+    "players": "Standard basketball has five players per team on the court.",
+    "equipment": "Basketball uses a ball and hoops; the venue may provide some equipment."
+  },
+  "tennis": {
+    "players": "Tennis is played as singles (one player per side) or doubles (two players per side).",
+    "equipment": "Players use rackets and a tennis ball; the venue may provide some equipment."
+  }
+}

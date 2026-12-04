@@ -470,7 +470,6 @@
   cursor: not-allowed;
 }
 
-.bookings-loading,
 .bookings-empty {
   min-height: 60vh;
   display: grid;
@@ -479,11 +478,6 @@
   margin: 0;
   color: #59667b;
   text-align: center;
-}
-
-.bookings-loading {
-  font-size: 1rem;
-  font-weight: 700;
 }
 
 .bookings-empty {

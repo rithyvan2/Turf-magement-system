@@ -836,46 +836,6 @@
 
 
 /* =====================================================
-   LOADING
-===================================================== */
-
-.admin-turf-loading {
-  min-height: 70vh;
-
-  display: flex;
-
-  flex-direction: column;
-
-  justify-content: center;
-
-  align-items: center;
-
-  color: #2563eb;
-}
-
-.turf-spinner {
-  width: 45px;
-  height: 45px;
-
-  margin-bottom: 15px;
-
-  border: 5px solid #dbeafe;
-
-  border-top-color: #2563eb;
-
-  border-radius: 50%;
-
-  animation: turfSpin 0.8s linear infinite;
-}
-
-@keyframes turfSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-
-/* =====================================================
    TABLET
 ===================================================== */
 

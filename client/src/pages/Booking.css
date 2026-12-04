@@ -193,6 +193,15 @@
   display: block;
 }
 
+.hero-section > .loading-image-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-section > .hero-overlay {
+  z-index: 1;
+}
+
 /* Dark overlay */
 
 .hero-overlay {

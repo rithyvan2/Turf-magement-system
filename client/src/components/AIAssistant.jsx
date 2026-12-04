@@ -1,102 +1,83 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import API from "../api";
+import API from "../services/api";
+import { getAssetUrl } from "../config";
+import LoadingImage from "./LoadingImage";
+import { ChatSkeleton } from "./skeletons/Skeleton";
 import "./AIAssistant.css";
 
-const getTurfImageUrl = (image) => {
-  if (/^https?:\/\//i.test(image)) {
-    return image;
-  }
+const createWelcomeMessage = () => ({
+  sender: "ai",
+  text: "Hi! Tell me what you're looking for in your own words. I can find turfs, check current slot availability, or explain booking steps. English, Tamil, and Tanglish are welcome. For the best matches, include a sport, place, or date when you know it. Chat checks availability but does not reserve a slot; your booking is confirmed on the booking page.",
+});
 
-  const normalizedImage = image.replace(/\\/g, "/");
-
-  if (normalizedImage.startsWith("/")) {
-    return `http://localhost:5000${normalizedImage}`;
-  }
-
-  return `http://localhost:5000/uploads/${normalizedImage.replace(
-    /^uploads\//i,
-    ""
-  )}`;
-};
+const starterPrompts = [
+  "Find football turfs",
+  "Check slots for tomorrow",
+  "How do I book a turf?",
+];
 
 function AIAssistant() {
   const navigate = useNavigate();
+  const requestController = useRef(null);
+  const inputRef = useRef(null);
+  const chatBodyRef = useRef(null);
+  let user = null;
+  try {
+    user = JSON.parse(localStorage.getItem("user") || "null");
+  } catch {
+    user = null;
+  }
+  const chatIdentity = user?.id || user?._id || "guest";
+  const chatStorageKey = `turfkart-ai-chat:${chatIdentity}`;
 
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-
-  const [messages, setMessages] = useState([
-    {
-      sender: "ai",
-      text: "Hi! I can help you find turfs, check availability, and start a booking.",
-    },
-  ]);
-
-  const getFriendlyReply = (message) => {
-    const normalizedMessage = message.trim().toLowerCase();
-
-    if (
-      /^(?:hi+|hello+|hey+|hai+|good morning|good afternoon|good evening)\b/.test(
-        normalizedMessage
-      )
-    ) {
-      return "Hey! Great to chat with you. Which sport are you interested in? I can help with football, cricket, badminton, volleyball, basketball, or tennis.";
-    }
-
-    if (/\b(?:how are you|how's it going|what's up)\b/.test(normalizedMessage)) {
-      return "I'm doing well, thanks for asking! What sport do you enjoy? I can help you find football, cricket, badminton, volleyball, basketball, or tennis turfs.";
-    }
-
-    if (/\b(?:thanks|thank you|thx)\b/.test(normalizedMessage)) {
-      return "You're welcome! Tell me which sport you'd like to play, and I can help you find a place.";
-    }
-
-    return "I'm here to help with TurfKart, sports, and bookings. Which sport are you interested in? I can suggest football, cricket, badminton, volleyball, basketball, or tennis.";
-  };
-
-  // --------------------------------------------------
-  // SEARCH TURFS
-  // --------------------------------------------------
-
-  const searchTurfs = async (message, availabilitySearch = false) => {
+  const [messages, setMessages] = useState(() => {
     try {
-      const today = new Date();
-      const bookingDate = [
-        today.getFullYear(),
-        String(today.getMonth() + 1).padStart(2, "0"),
-        String(today.getDate()).padStart(2, "0"),
-      ].join("-");
-
-      const response = await API.post(
-        availabilitySearch
-          ? "/ai/search-availability"
-          : "/ai/search-turfs",
-        {
-          message,
-          ...(availabilitySearch ? { bookingDate } : {}),
-        }
-      );
-
-      const turfs = Array.isArray(response.data?.turfs)
-        ? response.data.turfs
-        : [];
-
-      return {
-        turfs,
-        message: response.data?.message,
-        availabilitySearch,
-      };
+      const savedMessages = JSON.parse(sessionStorage.getItem(chatStorageKey) || "null");
+      if (Array.isArray(savedMessages) && savedMessages.length) return savedMessages;
     } catch (error) {
-      console.error(
-        "Turf search error:",
-        error.response?.data || error.message
-      );
-
-      return null;
+      console.warn("Could not restore AI chat session", error.message);
     }
-  };
+
+    return [createWelcomeMessage()];
+  });
+  const conversationHistory = useRef(
+    messages
+      .filter((message) => message.sender === "user" || message.sender === "ai")
+      .map((message) => ({
+        role: message.sender === "user" ? "user" : "assistant",
+        text: message.text,
+      }))
+      .slice(-6)
+  );
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(chatStorageKey, JSON.stringify(messages));
+    } catch (error) {
+      console.warn("Could not save AI chat session", error.message);
+    }
+  }, [chatStorageKey, messages]);
+
+  useEffect(
+    () => () => {
+      requestController.current?.abort();
+    },
+    []
+  );
+
+  useEffect(() => {
+    if (isOpen) inputRef.current?.focus({ preventScroll: true });
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen && chatBodyRef.current) {
+      chatBodyRef.current.scrollTop = chatBodyRef.current.scrollHeight;
+    }
+  }, [isOpen, loading, messages.length]);
 
   // --------------------------------------------------
   // OPEN BOOKING PAGE
@@ -127,155 +108,96 @@ function AIAssistant() {
   // SEND MESSAGE
   // --------------------------------------------------
 
-  const sendMessage = async () => {
-    const userMessage = input.trim();
+  const sendMessage = async (prompt = input) => {
+    const userMessage = typeof prompt === "string" ? prompt.trim() : "";
 
-    if (!userMessage || loading) {
-      return;
-    }
+    if (!userMessage || loading) return;
 
-    setMessages((previous) => [
-      ...previous,
-      {
-        sender: "user",
-        text: userMessage,
-      },
-    ]);
-
+    setMessages((previous) => [...previous, { sender: "user", text: userMessage }]);
     setInput("");
     setLoading(true);
 
+    const controller = new AbortController();
+    requestController.current = controller;
+
     try {
-      const lowerMessage = userMessage.toLowerCase();
-
-      const isGreetingOrSmallTalk =
-        /^(?:hi+|hello+|hey+|hai+|good morning|good afternoon|good evening)\b/.test(
-          lowerMessage
-        ) || /\b(?:how are you|how's it going|what's up|thanks|thank you|thx)\b/.test(
-          lowerMessage
+      const history = conversationHistory.current.slice(-6);
+      const requestConfig = { timeout: 35000, signal: controller.signal };
+      let response;
+      try {
+        response = await API.post(
+          "/ai/chat",
+          { message: userMessage, history },
+          requestConfig
         );
-
-      if (isGreetingOrSmallTalk) {
-        setMessages((previous) => [
-          ...previous,
-          {
-            sender: "ai",
-            text: getFriendlyReply(userMessage),
-          },
-        ]);
-
-        return;
-      }
-
-      const isContactRequest =
-        /\b(?:contact|support|customer care|customer service)\b/i.test(
-          lowerMessage
-        ) ||
-        /\b(?:turf|booking|app)\s+help\b/i.test(lowerMessage);
-
-      if (isContactRequest) {
-        setMessages((previous) => [
-          ...previous,
-          {
-            sender: "ai",
-            text: "For TurfKart support, call 9988334440 or email support@turfsupport.in.",
-          },
-        ]);
-
-        return;
-      }
-
-      // Detect turf-related requests
-      const isTurfRequest =
-        lowerMessage.includes("turf") ||
-        lowerMessage.includes("football") ||
-        lowerMessage.includes("cricket") ||
-        lowerMessage.includes("badminton") ||
-        lowerMessage.includes("volleyball") ||
-        lowerMessage.includes("basketball") ||
-        lowerMessage.includes("tennis") ||
-        lowerMessage.includes("sport") ||
-        lowerMessage.includes("court") ||
-        lowerMessage.includes("ground");
-
-      if (isTurfRequest) {
-        const isAvailabilityRequest =
-          /\b(?:available|availability|free|open|vacant)\b/i.test(
-            lowerMessage
-          ) ||
-          /\b(?:at|by|from)\s+\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)\b/i.test(
-            lowerMessage
-          ) ||
-          /\b\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)\b/i.test(lowerMessage);
-        const searchResult = await searchTurfs(
-          userMessage,
-          isAvailabilityRequest
-        );
-
-        if (searchResult === null) {
-          setMessages((previous) => [
-            ...previous,
-            {
-              sender: "ai",
-              text: "I couldn't connect to the turf search service. Please make sure the backend server is running.",
-            },
-          ]);
-
-          return;
+      } catch (requestError) {
+        // The AI route supports guests. If a saved token expired, the shared
+        // API client clears it on 401; retry anonymously so public turf help
+        // still works. Private booking requests will receive requiresAuth.
+        if (requestError.response?.status !== 401 || controller.signal.aborted) {
+          throw requestError;
         }
-
-        setMessages((previous) => [
-          ...previous,
-          {
-            sender: "ai",
-            text:
-              searchResult.message ||
-              (searchResult.turfs.length
-                ? `I found ${searchResult.turfs.length} matching turf(s).`
-                : "I couldn't find any matching turfs."),
-            turfs: searchResult.turfs,
-            availabilitySearch: searchResult.availabilitySearch,
-          },
-        ]);
-
-        return;
+        response = await API.post(
+          "/ai/chat",
+          { message: userMessage, history },
+          requestConfig
+        );
       }
-
-      // ------------------------------------------------
-      // NORMAL AI CHAT
-      // ------------------------------------------------
-
-      const response = await API.post("/ai/chat", {
-        message: userMessage,
-      });
-
-      console.log("AI chat response:", response.data);
-
-      setMessages((previous) => [
-        ...previous,
-        {
-          sender: "ai",
-          text:
-            response.data?.message ||
-            "I can help you find turfs and start a booking.",
-        },
-      ]);
+      const data = response.data || {};
+      const assistantMessage = {
+        sender: "ai",
+        text: data.message || "Sorry, I couldn't generate a response.",
+        ...(Array.isArray(data.turfs) ? { turfs: data.turfs } : {}),
+        ...(Array.isArray(data.bookings) ? { bookings: data.bookings, bookingHistory: true } : {}),
+        ...(Array.isArray(data.reviews) ? { reviews: data.reviews } : {}),
+        ...(data.turf ? { turf: data.turf } : {}),
+        ...(data.contact ? { contact: data.contact } : {}),
+        ...(Array.isArray(data.quickReplies) ? { quickReplies: data.quickReplies } : {}),
+        ...(data.availabilitySearch ? { availabilitySearch: true } : {}),
+        ...(data.requiresAuth ? { requiresAuth: true } : {}),
+      };
+      conversationHistory.current = [
+        ...history,
+        { role: "user", text: userMessage },
+        { role: "assistant", text: assistantMessage.text },
+      ].slice(-6);
+      setMessages((previous) => [...previous, assistantMessage]);
     } catch (error) {
-      console.error(
-        "AI assistant error:",
-        error.response?.data || error.message
-      );
+      if (controller.signal.aborted || error.code === "ERR_CANCELED") return;
 
+      console.error("AI assistant error:", error.response?.data || error.message);
+      const errorMessage = error.response?.data?.message ||
+        (error.code === "ECONNABORTED"
+          ? "TurfKart AI is taking too long to respond. Please try again."
+          : "I couldn't reach TurfKart AI. Please check your connection and try again.");
       setMessages((previous) => [
         ...previous,
-        {
-          sender: "ai",
-          text: getFriendlyReply(userMessage),
-        },
+        { sender: "ai", text: errorMessage, retryPrompt: userMessage },
       ]);
     } finally {
-      setLoading(false);
+      if (requestController.current === controller) {
+        requestController.current = null;
+        setLoading(false);
+      }
     }
+  };
+
+  const cancelMessage = () => {
+    requestController.current?.abort();
+    requestController.current = null;
+    setLoading(false);
+    setMessages((previous) => [
+      ...previous,
+      {
+        sender: "ai",
+        text: "Message cancelled.",
+      },
+    ]);
+  };
+
+  const clearChat = () => {
+    conversationHistory.current = [];
+    setMessages([createWelcomeMessage()]);
   };
 
   // --------------------------------------------------
@@ -301,7 +223,9 @@ function AIAssistant() {
         type="button"
         className="ai-floating-button"
         onClick={() => setIsOpen((previous) => !previous)}
-        aria-label="Open AI Assistant"
+        aria-label={isOpen ? "Close AI Assistant" : "Open AI Assistant"}
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? "ai-assistant-panel" : undefined}
       >
         🤖
       </button>
@@ -309,7 +233,12 @@ function AIAssistant() {
       {/* AI Window */}
 
       {isOpen && (
-        <div className="ai-assistant">
+        <div
+          id="ai-assistant-panel"
+          className="ai-assistant"
+          role="region"
+          aria-label="TurfKart AI assistant"
+        >
 
           {/* Header */}
 
@@ -321,8 +250,19 @@ function AIAssistant() {
 
             <button
               type="button"
+              className="ai-clear-results"
+              onClick={clearChat}
+              disabled={loading}
+              aria-label="Clear conversation"
+            >
+              Clear
+            </button>
+
+            <button
+              type="button"
               className="ai-close-button"
               onClick={() => setIsOpen(false)}
+              aria-label="Close AI Assistant"
             >
               ×
             </button>
@@ -330,7 +270,14 @@ function AIAssistant() {
 
           {/* Chat Body */}
 
-          <div className="ai-chat-body">
+          <div
+            className="ai-chat-body"
+            ref={chatBodyRef}
+            role="log"
+            aria-label="Conversation"
+            aria-live="polite"
+            aria-relevant="additions"
+          >
 
             {messages.map((message, index) => (
               <React.Fragment key={index}>
@@ -353,13 +300,15 @@ function AIAssistant() {
                     {message.turfs.map((turf) => (
                       <div className="ai-turf-card" key={turf._id}>
                         {turf.image ? (
-                          <img
-                            src={getTurfImageUrl(turf.image)}
+                          <LoadingImage
+                            src={getAssetUrl(turf.image)}
                             alt={turf.name || "Turf"}
                             className="ai-turf-image"
+                            wrapperClassName="ai-turf-image-frame"
+                            fallback="Turf image unavailable"
                           />
                         ) : (
-                          <div className="ai-turf-image ai-no-image">
+                          <div className="ai-turf-image-frame ai-no-image">
                             No Image
                           </div>
                         )}
@@ -388,6 +337,16 @@ function AIAssistant() {
                             </div>
                           )}
 
+                          {Number(turf.totalReviews) > 0 &&
+                          Number.isFinite(Number(turf.rating)) &&
+                          Number(turf.rating) > 0 ? (
+                            <div className="ai-detail">
+                              ⭐ {Number(turf.rating).toFixed(1)} ({turf.totalReviews || 0} reviews)
+                            </div>
+                          ) : (
+                            <div className="ai-detail">New</div>
+                          )}
+
                           {message.availabilitySearch && (
                             <div className="ai-detail">
                               🕒{" "}
@@ -402,23 +361,157 @@ function AIAssistant() {
                             className="ai-book-turf-btn"
                             onClick={() => bookTurf(turf)}
                           >
-                            Book This Turf
+                            Continue to booking
                           </button>
                         </div>
                       </div>
                     ))}
                   </div>
                 )}
+
+                {message.bookingHistory && (
+                  <div className="ai-booking-results">
+                    {message.bookings?.length > 0 ? (
+                      message.bookings.map((booking) => (
+                        <article className="ai-booking-card" key={booking._id}>
+                          <div className="ai-booking-card-heading">
+                            <strong>{booking.turf?.name || "Turf booking"}</strong>
+                            <span className={`ai-booking-status ${String(booking.status || "pending").toLowerCase()}`}>
+                              {booking.status || "Pending"}
+                            </span>
+                          </div>
+                          <div className="ai-booking-details">
+                            <span>
+                              {booking.bookingDate
+                                ? new Date(`${booking.bookingDate}T00:00:00`).toLocaleDateString()
+                                : "Date not available"}
+                            </span>
+                            {booking.timeSlots?.length > 0 && (
+                              <span>{booking.timeSlots.join(", ")}</span>
+                            )}
+                            {booking.totalAmount !== undefined && (
+                              <span>₹{Number(booking.totalAmount).toLocaleString("en-IN")}</span>
+                            )}
+                          </div>
+                        </article>
+                      ))
+                    ) : (
+                      <p className="ai-booking-empty">
+                        {message.text.includes("upcoming")
+                          ? "Your next booking will appear here."
+                          : "Start by finding a turf that fits your game."}
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      className="ai-booking-history-btn"
+                      onClick={() => {
+                        setIsOpen(false);
+                        navigate("/my-bookings");
+                      }}
+                    >
+                      View booking history
+                    </button>
+                  </div>
+                )}
+
+                {message.reviews?.length > 0 && (
+                  <div className="ai-booking-results">
+                    {message.reviews.map((review, reviewIndex) => (
+                      <article className="ai-booking-card" key={`${review.createdAt || "review"}-${reviewIndex}`}>
+                        <div className="ai-booking-card-heading">
+                          <strong>{review.userName || "TurfKart user"}</strong>
+                          <span className="ai-booking-status confirmed">
+                            {Number(review.rating) || 0}/5 ★
+                          </span>
+                        </div>
+                        <p>{review.comment}</p>
+                      </article>
+                    ))}
+                  </div>
+                )}
+
+                {message.contact && (
+                  <div className="ai-booking-card ai-contact-card">
+                    {message.contact.email && (
+                      <a href={`mailto:${message.contact.email}`}>Email support</a>
+                    )}
+                    {message.contact.phone && (
+                      <a href={`tel:${message.contact.phone}`}>Call {message.contact.phone}</a>
+                    )}
+                    {message.contact.whatsapp && (
+                      <a
+                        href={`https://wa.me/${message.contact.whatsapp.replace(/\D/g, "")}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        WhatsApp support
+                      </a>
+                    )}
+                    {message.contact.hours && <span>{message.contact.hours}</span>}
+                  </div>
+                )}
+
+                {message.requiresAuth && (
+                  <button
+                    type="button"
+                    className="ai-booking-history-btn"
+                    onClick={() => {
+                      setIsOpen(false);
+                      navigate("/login");
+                    }}
+                  >
+                    Sign in
+                  </button>
+                )}
+
+                {message.retryPrompt && (
+                  <button
+                    type="button"
+                    className="ai-booking-history-btn"
+                    onClick={() => sendMessage(message.retryPrompt)}
+                    disabled={loading}
+                  >
+                    Retry
+                  </button>
+                )}
+
+                {message.quickReplies?.length > 0 && (
+                  <div className="ai-message-quick-replies" aria-label="Suggested questions">
+                    {message.quickReplies.map((reply) => (
+                      <button
+                        type="button"
+                        key={reply}
+                        onClick={() => sendMessage(reply)}
+                        disabled={loading}
+                      >
+                        {reply}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </React.Fragment>
             ))}
 
-            {/* Loading */}
+            {messages.length === 1 && messages[0].sender === "ai" && (
+              <div className="ai-starter-prompts" aria-label="Try asking">
+                <span>TRY ASKING</span>
+                {starterPrompts.map((prompt) => (
+                  <button
+                    type="button"
+                    key={prompt}
+                    onClick={() => sendMessage(prompt)}
+                    disabled={loading}
+                  >
+                    {prompt}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {loading && (
               <div className="ai-message ai-message">
-                <div className="ai-message-bubble ai-loading">
-                  Searching...
-                </div>
+                <ChatSkeleton />
               </div>
             )}
 
@@ -426,24 +519,45 @@ function AIAssistant() {
 
           {/* Input */}
 
+          <p className="ai-input-help" id="ai-input-help">Typos are okay · English, Tamil, or Tanglish · 500 characters max</p>
+
           <div className="ai-input-area">
 
             <input
+              ref={inputRef}
               type="text"
+              maxLength={500}
+              spellCheck="true"
+              autoCapitalize="sentences"
+              autoCorrect="on"
               value={input}
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Ask me about turfs..."
+              placeholder="Ask about turfs, slots, or bookings…"
+              aria-label="Ask TurfKart AI a question"
+              aria-describedby="ai-input-help"
               disabled={loading}
             />
 
-            <button
-              type="button"
-              onClick={sendMessage}
-              disabled={loading || !input.trim()}
-            >
-              ➤
-            </button>
+            {loading ? (
+              <button
+                type="button"
+                className="ai-cancel-button"
+                onClick={cancelMessage}
+                aria-label="Cancel message"
+              >
+                Cancel
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => sendMessage()}
+                disabled={!input.trim()}
+                aria-label="Send message"
+              >
+                ➤
+              </button>
+            )}
 
           </div>
 

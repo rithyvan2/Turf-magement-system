@@ -9,6 +9,25 @@
       name="description"
       content="Web site created using create-react-app"
     />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem("turfkart-theme");
+          var systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+          var theme =
+            savedTheme === "dark" || savedTheme === "light"
+              ? savedTheme
+              : systemTheme;
+          document.documentElement.dataset.theme = theme;
+          window.__TURFKART_THEME__ = theme;
+        } catch {
+          document.documentElement.dataset.theme = "dark";
+          window.__TURFKART_THEME__ = "dark";
+        }
+      })();
+    </script>
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <!--
       manifest.json provides metadata used when your web app is installed on a

@@ -2,8 +2,13 @@ const express = require("express");
 const router = express.Router();
 
 const {
+  createCaptcha,
   registerUser,
+  verifyRegistration,
   loginUser,
+  requestPasswordReset,
+  verifyPasswordResetOtp,
+  resetPassword,
 } = require("../controllers/authController");
 
 const { protect } = require("../middleware/authMiddleware");
@@ -14,9 +19,14 @@ const { protect } = require("../middleware/authMiddleware");
 
 // Register User
 router.post("/register", registerUser);
+router.post("/register/verify", verifyRegistration);
 
 // Login User
+router.get("/captcha", createCaptcha);
 router.post("/login", loginUser);
+router.post("/password/forgot", requestPasswordReset);
+router.post("/password/verify", verifyPasswordResetOtp);
+router.post("/password/reset", resetPassword);
 
 // ============================
 // Protected Routes

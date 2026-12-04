@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import axios from "axios";
+import API from "../api";
+import { getAssetUrl } from "../config";
+import LoadingImage from "../components/LoadingImage";
+import { TurfDetailsSkeleton } from "../components/skeletons/Skeleton";
 import "../components/TurfDetails.css";
 
 function TurfDetails() {
@@ -14,7 +17,7 @@ function TurfDetails() {
   useEffect(() => {
     const fetchTurf = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/turfs/${id}`);
+        const res = await API.get(`/turfs/${id}`);
         setTurf(res.data.turf);
       } catch (err) {
         console.log(err);
@@ -28,7 +31,7 @@ function TurfDetails() {
   }, [id]);
 
   if (loading) {
-    return <h2 className="loading">Loading Turf Details...</h2>;
+    return <TurfDetailsSkeleton />;
   }
 
   if (!turf) {
@@ -39,11 +42,15 @@ function TurfDetails() {
     <div className="details-page">
       <div className="details-container">
         <div className="left-card">
-          <img
+          <LoadingImage
             src={
-              turf.image || "https://via.placeholder.com/600x500?text=No+Image"
+              turf.image
+                ? getAssetUrl(turf.image)
+                : "https://via.placeholder.com/600x500?text=No+Image"
             }
             alt={turf.name}
+            containerStyle={{ height: "100%" }}
+            fallback="Turf image unavailable"
           />
         </div>
 

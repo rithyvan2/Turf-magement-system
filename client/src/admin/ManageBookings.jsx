@@ -5,6 +5,9 @@ import {
 } from "react";
 
 import API from "../services/api";
+import { getAssetUrl } from "../config";
+import LoadingImage from "../components/LoadingImage";
+import { TableSkeleton } from "../components/skeletons/Skeleton";
 
 import "./AdminBookings.css";
 
@@ -22,13 +25,6 @@ function AdminBookings() {
   const completedBookings = bookings.filter(
     (booking) => booking.status === "Completed"
   ).length;
-
-
-  // =====================================================
-  // SERVER URL
-  // =====================================================
-
-  const SERVER_URL = "http://localhost:5000";
 
 
   // =====================================================
@@ -52,34 +48,7 @@ function AdminBookings() {
       return "https://placehold.co/800x500?text=No+Turf+Image";
     }
 
-    const imagePath = String(image).trim();
-
-    if (!imagePath) {
-      return "https://placehold.co/800x500?text=No+Turf+Image";
-    }
-
-
-    // Already complete URL
-    if (
-      imagePath.startsWith("http://") ||
-      imagePath.startsWith("https://")
-    ) {
-      return imagePath;
-    }
-
-
-    // Clean path
-    let cleanImage = imagePath.replace(/^\/+/, "");
-
-
-    // Remove uploads/
-    cleanImage = cleanImage.replace(
-      /^uploads[\\/]/i,
-      ""
-    );
-
-
-    return `${SERVER_URL}/uploads/${cleanImage}`;
+    return getAssetUrl(image);
 
   }, []);
 
@@ -397,28 +366,7 @@ function AdminBookings() {
   // =====================================================
 
   if (loading) {
-
-    return (
-
-      <div className="admin-bookings-page">
-
-        <div className="loading-box">
-
-          <div className="loading-spinner"></div>
-
-          <h2>
-            Loading Bookings...
-          </h2>
-
-          <p>
-            Please wait while we fetch all bookings.
-          </p>
-
-        </div>
-
-      </div>
-
-    );
+    return <TableSkeleton rows={7} columns={5} />;
 
   }
 
@@ -628,7 +576,7 @@ function AdminBookings() {
 
                   <div className="booking-image-container">
 
-                    <img
+                    <LoadingImage
                       src={imageUrl}
                       alt={
                         turf?.name ||
@@ -637,20 +585,7 @@ function AdminBookings() {
                       className="booking-turf-image"
                       loading="lazy"
 
-                      onError={(e) => {
-
-                        console.warn(
-                          "⚠️ Turf image failed:",
-                          imageUrl
-                        );
-
-                        e.currentTarget.onerror =
-                          null;
-
-                        e.currentTarget.src =
-                          "https://placehold.co/800x500?text=No+Turf+Image";
-
-                      }}
+                      fallback="Turf image unavailable"
                     />
 
 
@@ -986,9 +921,7 @@ function AdminBookings() {
                             }
                           >
 
-                            {isCancelling
-                              ? "⏳ Cancelling..."
-                              : "🚫 Cancel Booking"}
+                            🚫 Cancel Booking
 
                           </button>
 

@@ -1,0 +1,22 @@
+.admin-theme {
+  --bg-primary: var(--color-bg);
+  --bg-secondary: var(--color-bg-elevated);
+  --bg-card: var(--color-panel);
+  --bg-elevated: var(--color-panel-strong);
+  --surface: var(--color-panel);
+  --surface-strong: var(--color-panel-strong);
+  --surface-hover: var(--color-border);
+  --surface-border: var(--color-border);
+  --text-primary: var(--color-text);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --primary: var(--color-primary);
+  --primary-strong: var(--color-primary-hover);
+  --secondary: var(--color-gold-text);
+  --accent: var(--color-gold);
+  --accent-2: var(--color-gold);
+  --success: var(--color-success);
+  --warning: var(--color-warning);
+  --danger: var(--color-danger);
+  --border: var(--color-border);
+}

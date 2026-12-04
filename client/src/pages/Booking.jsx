@@ -6,7 +6,45 @@ import {
 } from "react-router-dom";
 import API from "../services/api";
 import socket from "../socket";
+import { getAssetUrl } from "../config";
+import LoadingImage from "../components/LoadingImage";
+import {
+  BookingPageSkeleton,
+  SlotChipsSkeleton,
+} from "../components/skeletons/Skeleton";
 import "./Booking.css";
+import "./BookingLayout.css";
+
+const MAX_PLAYERS = 15;
+
+const getLocalDateString = (date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
+const getSlotStartMinutes = (slot) => {
+  const [time, period] = slot.split(" - ")[0].split(" ");
+  const [hour, minute] = time.split(":").map(Number);
+  const hour24 = (hour % 12) + (period === "PM" ? 12 : 0);
+
+  return hour24 * 60 + minute;
+};
+
+const isSlotBookableAt = (slot, date, now) => {
+  const today = getLocalDateString(now);
+
+  if (date > today) {
+    return true;
+  }
+
+  return (
+    date === today &&
+    getSlotStartMinutes(slot) > now.getHours() * 60 + now.getMinutes()
+  );
+};
 
 function Booking() {
   const { id } = useParams();
@@ -14,12 +52,18 @@ function Booking() {
   const [searchParams] = useSearchParams();
 
   const [turf, setTurf] = useState(null);
+  const [turfLoading, setTurfLoading] = useState(true);
+  const [turfError, setTurfError] = useState("");
   const [bookingDate, setBookingDate] = useState("");
   const [timeSlots, setTimeSlots] = useState([]);
   const [bookedSlots, setBookedSlots] = useState([]);
+  const [currentTime, setCurrentTime] = useState(() => new Date());
+  const [slotsLoading, setSlotsLoading] = useState(false);
+  const [slotsError, setSlotsError] = useState("");
   const [players, setPlayers] = useState(10);
 
   const bookingCharge = 100;
+  const today = getLocalDateString(currentTime);
 
   // =====================================================
   // AI BOOKING PARAMETERS
@@ -59,28 +103,57 @@ function Booking() {
     "11:00 PM - 12:00 AM",
   ];
 
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 30000);
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!bookingDate || bookingDate > today) {
+      return;
+    }
+
+    setTimeSlots((selectedSlots) =>
+      selectedSlots.filter((slot) =>
+        isSlotBookableAt(slot, bookingDate, currentTime)
+      )
+    );
+  }, [bookingDate, currentTime, today]);
+
   // =====================================================
   // FETCH TURF
   // =====================================================
 
-  useEffect(() => {
-    const fetchTurf = async () => {
-      try {
-        const res = await API.get(`/turfs/${id}`);
+  const fetchTurf = useCallback(async () => {
+    if (!id) {
+      setTurf(null);
+      setTurfError("No turf was selected for this booking.");
+      setTurfLoading(false);
+      return;
+    }
 
-        console.log("Turf Details:", res.data.turf);
-
-        setTurf(res.data.turf);
-      } catch (err) {
-        console.error("Fetch Turf Error:", err);
-        setTurf(null);
-      }
-    };
-
-    if (id) {
-      fetchTurf();
+    try {
+      setTurfLoading(true);
+      setTurfError("");
+      const res = await API.get(`/turfs/${id}`, { timeout: 15000 });
+      console.log("Turf Details:", res.data.turf);
+      setTurf(res.data.turf);
+    } catch (err) {
+      console.error("Fetch Turf Error:", err);
+      setTurf(null);
+      setTurfError(
+        err.code === "ECONNABORTED"
+          ? "Loading turf details took too long. Please try again."
+          : err.response?.data?.message || "Unable to load turf details."
+      );
+    } finally {
+      setTurfLoading(false);
     }
   }, [id]);
+
+  useEffect(() => {
+    fetchTurf();
+  }, [fetchTurf]);
 
   // =====================================================
   // APPLY AI SELECTED DATE + SLOT
@@ -107,6 +180,8 @@ function Booking() {
       if (!date || !id) return;
 
       try {
+        setSlotsLoading(true);
+        setSlotsError("");
         const res = await API.get(
           `/bookings/available-slots?turfId=${id}&bookingDate=${date}`
         );
@@ -136,6 +211,9 @@ function Booking() {
         );
 
         setBookedSlots([]);
+        setSlotsError(err.response?.data?.message || "Unable to load available slots.");
+      } finally {
+        setSlotsLoading(false);
       }
     },
     [id, aiSlot]
@@ -256,7 +334,10 @@ function Booking() {
   // =====================================================
 
   const toggleSlot = (slot) => {
-    if (bookedSlots.includes(slot)) {
+    if (
+      bookedSlots.includes(slot) ||
+      !isSlotBookableAt(slot, bookingDate, new Date())
+    ) {
       return;
     }
 
@@ -295,6 +376,18 @@ function Booking() {
       alert(
         "Please select at least one slot."
       );
+      return;
+    }
+
+    const elapsedSlots = timeSlots.filter(
+      (slot) => !isSlotBookableAt(slot, bookingDate, new Date())
+    );
+
+    if (elapsedSlots.length > 0) {
+      setTimeSlots((selectedSlots) =>
+        selectedSlots.filter((slot) => !elapsedSlots.includes(slot))
+      );
+      alert("The selected time has already started. Please choose another slot.");
       return;
     }
 
@@ -363,18 +456,18 @@ function Booking() {
   // LOADING
   // =====================================================
 
+  if (turfLoading) {
+    return <BookingPageSkeleton />;
+  }
+
   if (!turf) {
     return (
       <div className="booking-page">
-        <p
-          style={{
-            marginTop: "80px",
-            color: "#64748b",
-            textAlign: "center",
-          }}
-        >
-          Loading Turf Details...
-        </p>
+        <div className="unavailable-page-card" role="alert">
+          <h1>Unable to load turf</h1>
+          <p>{turfError || "Turf details are unavailable."}</p>
+          <button className="back-to-turfs-btn" onClick={fetchTurf}>Retry</button>
+        </div>
       </div>
     );
   }
@@ -453,18 +546,15 @@ function Booking() {
 
         <div className="hero-section">
 
-          <img
+          <LoadingImage
             src={
               turf.image
-                ? turf.image.startsWith(
-                    "http"
-                  )
-                  ? turf.image
-                  : `http://localhost:5000/uploads/${turf.image}`
+                ? getAssetUrl(turf.image)
                 : "https://placehold.co/800x500?text=No+Image"
             }
             alt={turf.name}
             className="hero-image"
+            fallback="Turf image unavailable"
           />
 
           <div className="hero-overlay">
@@ -607,9 +697,7 @@ function Booking() {
                 type="date"
                 className="clean-input"
                 min={
-                  new Date()
-                    .toISOString()
-                    .split("T")[0]
+                  today
                 }
                 value={bookingDate}
                 onChange={(e) => {
@@ -631,9 +719,21 @@ function Booking() {
                 2. Choose Time Slots
               </label>
 
+              {slotsLoading ? (
+                <SlotChipsSkeleton count={18} />
+              ) : slotsError ? (
+                <div className="booking-load-error" role="alert">
+                  <p>{slotsError}</p>
+                  <button type="button" onClick={() => fetchBookedSlots(bookingDate)}>Retry</button>
+                </div>
+              ) : (
               <div className="slot-scroll-container">
 
-                {slots.map(
+                {slots
+                  .filter((slot) =>
+                    isSlotBookableAt(slot, bookingDate, currentTime)
+                  )
+                  .map(
                   (slot) => {
 
                     const isBooked =
@@ -673,6 +773,7 @@ function Booking() {
                 )}
 
               </div>
+              )}
 
             </div>
 
@@ -688,10 +789,7 @@ function Booking() {
                 type="number"
                 className="clean-input"
                 min="1"
-                max={
-                  turf.maxPlayers ||
-                  30
-                }
+                max={MAX_PLAYERS}
                 value={players}
                 onChange={(e) => {
                   const value =
@@ -701,9 +799,7 @@ function Booking() {
 
                   if (
                     value >= 1 &&
-                    value <=
-                      (turf.maxPlayers ||
-                        30)
+                    value <= MAX_PLAYERS
                   ) {
                     setPlayers(value);
                   }
@@ -712,8 +808,7 @@ function Booking() {
 
               <small>
                 Maximum players:{" "}
-                {turf.maxPlayers ||
-                  30}
+                {MAX_PLAYERS}
               </small>
 
             </div>

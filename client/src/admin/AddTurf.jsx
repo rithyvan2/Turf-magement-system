@@ -1,5 +1,6 @@
 import { useState } from "react";
 import API from "../services/api";
+import LoadingImage from "../components/LoadingImage";
 import "./AddTurf.css";
 
 function AddTurf() {
@@ -372,17 +373,16 @@ function AddTurf() {
           </div>
 
           {preview && (
-            <img
+            <LoadingImage
               src={preview}
               alt="Preview"
               className="add-turf-preview"
+              containerStyle={{ width: "100%", height: "250px", marginTop: "20px" }}
               style={{
-                width: "100%",
-                height: "250px",
                 objectFit: "cover",
                 borderRadius: "10px",
-                marginTop: "20px",
               }}
+              fallback="Preview unavailable"
             />
           )}
 

@@ -1,5 +1,7 @@
 import "./TurfCard.css";
 import { useNavigate } from "react-router-dom";
+import { getAssetUrl } from "../config";
+import LoadingImage from "./LoadingImage";
 
 function TurfCard({ turf }) {
   const navigate = useNavigate();
@@ -15,25 +17,22 @@ function TurfCard({ turf }) {
   };
 
   return (
-    <div className="turf-card">
+    <article className="turf-card" aria-label={turf.name || "Turf listing"}>
 
       {/* IMAGE */}
       <div className="image-box">
 
-        <img
-          src={
-            turf.image
-              ? turf.image.startsWith("http")
-                ? turf.image
-                : `http://localhost:5000/uploads/${turf.image}`
-              : "https://placehold.co/600x400?text=Turf"
-          }
-          alt={turf.name}
+        <LoadingImage
+          src={turf.image ? getAssetUrl(turf.image) : null}
+          alt={turf.name || "Turf"}
+          fallback="Turf image unavailable"
         />
 
         {/* RATING */}
         <div className="rating">
-          ⭐ {turf.rating ? Number(turf.rating).toFixed(1) : "0.0"}
+          {Number(turf.rating) > 0
+            ? `⭐ ${Number(turf.rating).toFixed(1)}`
+            : "New"}
         </div>
 
         {/* AVAILABILITY */}
@@ -67,7 +66,8 @@ function TurfCard({ turf }) {
         </div>
 
         {/* BUTTON */}
-        <button
+        <button  
+          type="button"
           className={
             isAvailable
               ? "book-btn"
@@ -77,13 +77,13 @@ function TurfCard({ turf }) {
           disabled={!isAvailable}
         >
           {isAvailable
-            ? "View Details →"
+            ? "Book now →"
             : "Turf Unavailable"}
         </button>
 
       </div>
 
-    </div>
+    </article>
   );
 }
 

@@ -853,54 +853,6 @@
 
 
 /* =========================================================
-   LOADING
-========================================================= */
-
-.booking-loading {
-  min-height: 60vh;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 15px;
-
-  color: #64748b;
-
-  font-size: 14px;
-
-  font-weight: 600;
-}
-
-
-.booking-spinner {
-  width: 38px;
-  height: 38px;
-
-  border: 4px solid #e2e8f0;
-
-  border-top-color: #2563eb;
-
-  border-radius: 50%;
-
-  animation: bookingSpin 0.8s linear infinite;
-}
-
-
-@keyframes bookingSpin {
-
-  to {
-    transform: rotate(360deg);
-  }
-
-}
-
-
-/* =========================================================
    ERROR
 ========================================================= */
 

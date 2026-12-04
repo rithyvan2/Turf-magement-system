@@ -1,204 +1,193 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import API from "../services/api";
 import "./Auth.css";
 
 function Register() {
   const navigate = useNavigate();
-
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     password: "",
-    role: "user",
   });
-
+  const [otp, setOtp] = useState("");
+  const [verificationOpen, setVerificationOpen] = useState(false);
   const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("error");
   const [submitting, setSubmitting] = useState(false);
 
-  // Handle Input Change
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const handleChange = (event) => {
+    setFormData((current) => ({
+      ...current,
+      [event.target.name]: event.target.value,
+    }));
   };
 
-  // Handle Register
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleRegister = async (event) => {
+    event.preventDefault();
     if (submitting) return;
-    if (!/^[A-Za-z]+(?:[\s'-][A-Za-z]+)*$/.test(formData.name.trim())) {
-      setMessage("Name can contain letters, spaces, apostrophes, and hyphens only.");
-      return;
-    }
-    if (!/^\d{10}$/.test(formData.phone)) {
-      setMessage("Phone number must contain exactly 10 digits.");
-      return;
-    }
-    if (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(formData.password)) {
-      setMessage("Password must be at least 8 characters and include a number.");
-      return;
-    }
     setMessage("");
     setSubmitting(true);
-
     try {
-      const res = await API.post("/auth/register", formData);
-
-      setMessage(res.data.message);
-
-      alert("Registration Successful!");
-
-      navigate("/login");
+      await API.post("/auth/register", formData);
+      setMessage("");
+      setVerificationOpen(true);
     } catch (error) {
-      setMessage(
-        error.response?.data?.message || "Registration Failed"
-      );
+      setMessage(error.response?.data?.message || "Registration could not be started.");
+      setMessageType("error");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleVerify = async (event) => {
+    event.preventDefault();
+    if (submitting) return;
+    setMessage("");
+    setSubmitting(true);
+    try {
+      const response = await API.post("/auth/register/verify", {
+        email: formData.email,
+        otp,
+      });
+      setMessageType("success");
+      setMessage(response.data.message);
+      navigate("/login", { state: { message: response.data.message } });
+    } catch (error) {
+      setMessage(error.response?.data?.message || "Could not verify the code.");
+      setMessageType("error");
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div
-      className="auth-page"
-    >
-      <div
-      className="auth-card"
-      style={{
-        width: "400px",
-        margin: "40px auto",
-        padding: "30px",
-        border: "1px solid #ddd",
-        borderRadius: "10px",
-        boxShadow: "0px 0px 10px rgba(0,0,0,0.1)",
-      }}
-    >
-      <h2 style={{ textAlign: "center" }}>
-        User Registration
-      </h2>
+    <main className="auth-page">
+      <section className="auth-card">
+        <p className="auth-eyebrow">TURFKART ACCOUNT</p>
+        <h1>Create your account</h1>
+        <p className="auth-intro">Join to discover and book your next game.</p>
 
-      {message && (
-        <p
-          style={{
-            color: "red",
-            textAlign: "center",
-          }}
-        >
-          {message}
+        {message && !verificationOpen && (
+          <p className={`auth-message ${messageType}`} role="status">{message}</p>
+        )}
+
+        <form className="auth-form" onSubmit={handleRegister}>
+          <label htmlFor="register-name">Name</label>
+          <input
+            id="register-name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            placeholder="Enter your name"
+            value={formData.name}
+            onChange={handleChange}
+            pattern="[A-Za-z]+(?:[\s'-][A-Za-z]+)*"
+            title="Use letters, spaces, apostrophes, and hyphens only."
+            required
+          />
+
+          <label htmlFor="register-email">Email</label>
+          <input
+            id="register-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            placeholder="you@example.com"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+
+          <label htmlFor="register-phone">Phone number</label>
+          <input
+            id="register-phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            inputMode="numeric"
+            maxLength={10}
+            pattern="[789][0-9]{9}"
+            title="Enter the valid phone number."
+            onInvalid={(event) => event.currentTarget.setCustomValidity("Enter the valid phone number.")}
+            onInput={(event) => event.currentTarget.setCustomValidity("")}
+            placeholder="10-digit phone number"
+            value={formData.phone}
+            onChange={handleChange}
+            required
+          />
+
+          <label htmlFor="register-password">Password</label>
+          <input
+            id="register-password"
+            name="password"
+            type="password"
+            autoComplete="new-password"
+            minLength={8}
+            pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}"
+            title="Use at least 8 characters, including a letter and a number."
+            placeholder="At least 8 characters"
+            value={formData.password}
+            onChange={handleChange}
+            required
+          />
+          <p className="auth-hint">Use at least 8 characters with a letter and a number.</p>
+
+          <button className="auth-primary" type="submit" disabled={submitting}>
+            Create account
+          </button>
+        </form>
+
+        <p className="auth-switch">
+          Already have an account? <Link to="/login">Sign in</Link>
         </p>
+      </section>
+
+      {verificationOpen && (
+        <div className="auth-modal-backdrop">
+          <section
+            className="auth-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="registration-verification-title"
+          >
+            <button
+              className="auth-modal-close"
+              type="button"
+              aria-label="Close verification"
+              onClick={() => setVerificationOpen(false)}
+            >
+              ×
+            </button>
+            <p className="auth-eyebrow">EMAIL VERIFICATION</p>
+            <h2 id="registration-verification-title">Verify your email</h2>
+            <p className="auth-intro">Enter the 6-digit verification code.</p>
+            {message && <p className={`auth-message ${messageType}`} role="status">{message}</p>}
+            <form className="auth-form" onSubmit={handleVerify}>
+              <label htmlFor="registration-otp">Verification code</label>
+              <input
+                id="registration-otp"
+                name="otp"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                pattern="[0-9]{6}"
+                placeholder="6-digit code"
+                value={otp}
+                onChange={(event) => setOtp(event.target.value)}
+                required
+              />
+              <button className="auth-primary" type="submit" disabled={submitting}>
+                Verify email
+              </button>
+            </form>
+          </section>
+        </div>
       )}
-
-      <form onSubmit={handleSubmit}>
-        <label>Name</label>
-
-        <input
-          type="text"
-          name="name"
-          placeholder="Enter Name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-          pattern="[A-Za-z]+(?:[\s'-][A-Za-z]+)*"
-          title="Use letters, spaces, apostrophes, and hyphens only."
-          style={{
-            width: "100%",
-            padding: "10px",
-            marginBottom: "15px",
-          }}
-        />
-
-        <label>Email</label>
-
-        <input
-          type="email"
-          name="email"
-          placeholder="Enter Email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-          style={{
-            width: "100%",
-            padding: "10px",
-            marginBottom: "15px",
-          }}
-        />
-
-        <label>Phone Number</label>
-
-        <input
-          type="text"
-          name="phone"
-          placeholder="Enter Phone Number"
-          value={formData.phone}
-          onChange={handleChange}
-          required
-          inputMode="numeric"
-          maxLength={10}
-          pattern="[0-9]{10}"
-          title="Enter exactly 10 digits."
-          style={{
-            width: "100%",
-            padding: "10px",
-            marginBottom: "15px",
-          }}
-        />
-
-        <label>Password</label>
-
-        <input
-          type="password"
-          name="password"
-          placeholder="Enter Password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-          minLength={8}
-          pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}"
-          title="Use at least 8 characters and include a number."
-          style={{
-            width: "100%",
-            padding: "10px",
-            marginBottom: "15px",
-          }}
-        />
-
-        <label>Role</label>
-
-        <select
-          name="role"
-          value={formData.role}
-          onChange={handleChange}
-          style={{
-            width: "100%",
-            padding: "10px",
-            marginBottom: "20px",
-          }}
-        >
-          <option value="user">User</option>
-          <option value="admin">Admin</option>
-        </select>
-
-        <button
-          type="submit"
-          style={{
-            width: "100%",
-            padding: "12px",
-            background: "#2563eb",
-            color: "#fff",
-            border: "none",
-            cursor: "pointer",
-            borderRadius: "5px",
-            fontSize: "16px",
-          }}
-        >
-          {submitting ? "Creating account..." : "Register"}
-        </button>
-      </form>
-      </div>
-    </div>
+    </main>
   );
 }
 
