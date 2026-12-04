@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+/DB URL.txt
+/DB user and password.png
 
 # Installed dependencies
 node_modules/
