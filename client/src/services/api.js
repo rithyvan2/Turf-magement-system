@@ -9,11 +9,15 @@ const API = axios.create({
 
 API.interceptors.request.use(
   (config) => {
+    const isPublicAuthRequest =
+      /^\/auth\/(?:captcha|login|register(?:\/verify)?|password\/(?:forgot|verify|reset))(?:\?|$)/.test(
+        config.url || ""
+      );
     const token =
       localStorage.getItem("token") ||
       localStorage.getItem("authToken");
 
-    if (token) {
+    if (token && !isPublicAuthRequest) {
       config.headers.Authorization = `Bearer ${token}`;
     }
 
@@ -27,7 +31,18 @@ API.interceptors.request.use(
 API.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const requestUrl = error.config?.url || "";
+    const isLoginRequest = /\/auth\/login(?:\?|$)/.test(requestUrl);
+    const sentAuthorization = Boolean(
+      error.config?.headers?.Authorization ||
+      error.config?.headers?.authorization
+    );
+
+    if (
+      error.response?.status === 401 &&
+      sentAuthorization &&
+      !isLoginRequest
+    ) {
       const message =
         error.response?.data?.message ||
         "Session expired. Please login again";

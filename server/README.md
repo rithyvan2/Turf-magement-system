@@ -13,7 +13,7 @@ SMTP_FROM="TurfKart <no-reply@example.com>"
 
 Use `SMTP_SECURE=true` for an SMTP service that requires implicit TLS, commonly on port 465. Password-reset requests return a configuration error until all required SMTP values are set.
 
-Registration verification codes are printed by the server process and expire after 10 minutes. CAPTCHA answers are generated and verified by the server.
+Registration creates the account immediately after the submitted details pass validation; no email verification is required. CAPTCHA answers are generated and verified by the server.
 
 After a user solves the login CAPTCHA, the server issues a signed verification token that lets the same browser skip the CAPTCHA for 24 hours. The login password is still required on every login.
 

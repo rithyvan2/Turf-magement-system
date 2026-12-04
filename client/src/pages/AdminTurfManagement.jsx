@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { API_BASE_URL, getAssetUrl } from "../config";
+import API from "../services/api";
+import { getAssetUrl } from "../config";
 import LoadingImage from "../components/LoadingImage";
 import { AdminTurfPageSkeleton } from "../components/skeletons/Skeleton";
 import "./AdminTurfManagement.css";
@@ -52,17 +53,6 @@ const AdminTurfManagement = () => {
   const [formData, setFormData] = useState(initialFormData);
 
   // =====================================================
-  // GET TOKEN
-  // =====================================================
-
-  const getToken = () => {
-    return (
-      localStorage.getItem("token") ||
-      localStorage.getItem("authToken")
-    );
-  };
-
-  // =====================================================
   // IMAGE URL HELPER
   // =====================================================
 
@@ -80,26 +70,15 @@ const AdminTurfManagement = () => {
       setError("");
       setFetchError("");
 
-      const response = await fetch(`${API_BASE_URL}/turfs`, {
-        credentials: "include",
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          data.message || "Unable to fetch turfs"
-        );
-      }
-
-      setTurfs(data.turfs || []);
+      const response = await API.get("/turfs");
+      setTurfs(response.data.turfs || []);
     } catch (err) {
       console.error("Fetch Turfs Error:", err);
 
       setError(
-        err.message || "Unable to load turfs"
+        err.response?.data?.message || err.message || "Unable to load turfs"
       );
-      setFetchError(err.message || "Unable to load turfs");
+      setFetchError(err.response?.data?.message || err.message || "Unable to load turfs");
     } finally {
       setLoading(false);
     }
@@ -270,9 +249,7 @@ const AdminTurfManagement = () => {
 
     setError("");
 
-    const token = getToken();
-
-    if (!token) {
+    if (!localStorage.getItem("token") && !localStorage.getItem("authToken")) {
       setError(
         "Admin login token not found. Please login again."
       );
@@ -427,41 +404,10 @@ const AdminTurfManagement = () => {
       // URL + METHOD
       // =================================================
 
-      const url = editingTurf
-        ? `${API_BASE_URL}/turfs/${editingTurf._id}`
-        : `${API_BASE_URL}/turfs`;
-
-      const method = editingTurf
-        ? "PUT"
-        : "POST";
-
-      // =================================================
-      // REQUEST
-      // =================================================
-
-      const response = await fetch(url, {
-        method,
-        credentials: "include",
-
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-
-        body: data,
-      });
-
-      const result =
-        await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message ||
-            `Failed to ${
-              editingTurf
-                ? "update"
-                : "create"
-            } turf`
-        );
+      if (editingTurf) {
+        await API.put(`/turfs/${editingTurf._id}`, data);
+      } else {
+        await API.post("/turfs", data);
       }
 
       // =================================================
@@ -487,7 +433,7 @@ const AdminTurfManagement = () => {
       );
 
       setError(
-        err.message ||
+        err.response?.data?.message || err.message ||
           "Unable to save turf"
       );
     } finally {
@@ -509,9 +455,7 @@ const AdminTurfManagement = () => {
 
     if (!confirmDelete) return;
 
-    const token = getToken();
-
-    if (!token) {
+    if (!localStorage.getItem("token") && !localStorage.getItem("authToken")) {
       setError(
         "Admin login token not found. Please login again."
       );
@@ -522,28 +466,7 @@ const AdminTurfManagement = () => {
       setDeletingId(id);
       setError("");
 
-      const response = await fetch(
-        `${API_BASE_URL}/turfs/${id}`,
-        {
-          method: "DELETE",
-          credentials: "include",
-
-          headers: {
-            Authorization:
-              `Bearer ${token}`,
-          },
-        }
-      );
-
-      const result =
-        await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message ||
-            "Failed to delete turf"
-        );
-      }
+      await API.delete(`/turfs/${id}`);
 
       alert(
         "🗑️ Turf deleted successfully!"
@@ -563,7 +486,7 @@ const AdminTurfManagement = () => {
       );
 
       setError(
-        err.message ||
+        err.response?.data?.message || err.message ||
           "Unable to delete turf"
       );
     } finally {
@@ -1199,7 +1122,7 @@ const AdminTurfManagement = () => {
                   <div className="form-group">
 
                     <label>
-                      Owner Name
+                      Owner Name *
                     </label>
 
                     <input
@@ -1212,6 +1135,7 @@ const AdminTurfManagement = () => {
                         handleChange
                       }
                       placeholder="Owner name"
+                      required
                     />
 
                   </div>
@@ -1219,7 +1143,7 @@ const AdminTurfManagement = () => {
                   <div className="form-group">
 
                     <label>
-                      Owner Phone
+                      Owner Phone *
                     </label>
 
                     <input
@@ -1232,6 +1156,7 @@ const AdminTurfManagement = () => {
                         handleChange
                       }
                       placeholder="9876543210"
+                      required
                     />
 
                   </div>
@@ -1239,7 +1164,7 @@ const AdminTurfManagement = () => {
                   <div className="form-group">
 
                     <label>
-                      Owner Email
+                      Owner Email *
                     </label>
 
                     <input
@@ -1252,6 +1177,7 @@ const AdminTurfManagement = () => {
                         handleChange
                       }
                       placeholder="owner@gmail.com"
+                      required
                     />
 
                   </div>

@@ -4,7 +4,6 @@ const router = express.Router();
 const {
   createCaptcha,
   registerUser,
-  verifyRegistration,
   loginUser,
   requestPasswordReset,
   verifyPasswordResetOtp,
@@ -19,7 +18,6 @@ const { protect } = require("../middleware/authMiddleware");
 
 // Register User
 router.post("/register", registerUser);
-router.post("/register/verify", verifyRegistration);
 
 // Login User
 router.get("/captcha", createCaptcha);

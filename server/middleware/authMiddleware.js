@@ -5,6 +5,16 @@ const jwt = require("jsonwebtoken");
 // =====================================
 const protect = (req, res, next) => {
   try {
+    const jwtSecret = process.env.JWT_SECRET;
+
+    if (!jwtSecret) {
+      console.error("JWT_SECRET is not configured");
+      return res.status(500).json({
+        success: false,
+        message: "Authentication is not configured",
+      });
+    }
+
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -25,7 +35,7 @@ const protect = (req, res, next) => {
     }
 
     // Verify Token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || "secret");
+    const decoded = jwt.verify(token, jwtSecret);
     req.user = decoded;
 
     next();

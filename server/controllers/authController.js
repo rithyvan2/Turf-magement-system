@@ -7,7 +7,6 @@ const User = require("../models/User");
 const OTP_TTL_MS = 10 * 60 * 1000;
 const MAX_OTP_ATTEMPTS = 5;
 const CAPTCHA_VERIFICATION_TTL = "24h";
-const pendingRegistrations = new Map();
 const passwordResetOtps = new Map();
 const passwordResetTokens = new Map();
 const captchaChallenges = new Map();
@@ -141,52 +140,17 @@ const registerUser = async (req, res) => {
       return res.status(409).json({ success: false, message: "Email already exists." });
     }
 
-    const otp = generateOtp();
-    pendingRegistrations.set(email, {
-      otp,
-      attempts: 0,
-      expiresAt: Date.now() + OTP_TTL_MS,
-      user: {
-        name: name.trim(),
-        email,
-        phone,
-        password: await bcrypt.hash(password, 10),
-        role: "user",
-      },
+    const user = await User.create({
+      name: name.trim(),
+      email,
+      phone,
+      password: await bcrypt.hash(password, 10),
+      role: "user",
     });
-    console.info(`[Registration verification] ${email}: ${otp}`);
 
-    return res.status(200).json({
-      success: true,
-      message: "Enter the 6-digit verification code.",
-    });
-  } catch (error) {
-    console.error("Registration verification failed:", error);
-    return res.status(500).json({ success: false, message: "Could not start registration." });
-  }
-};
-
-const verifyRegistration = async (req, res) => {
-  try {
-    const { email, otp } = req.body;
-    if (!isValidEmail(email) || typeof otp !== "string") {
-      return res.status(400).json({ success: false, message: "Enter a valid email and verification code." });
-    }
-
-    const result = validateOtp(pendingRegistrations, email, otp);
-    if (!result.valid) {
-      return res.status(400).json({ success: false, message: result.message });
-    }
-
-    const existingUser = await User.findOne({ email });
-    if (existingUser) {
-      return res.status(409).json({ success: false, message: "Email already exists." });
-    }
-
-    const user = await User.create(result.entry.user);
     return res.status(201).json({
       success: true,
-      message: "Email verified and registration completed.",
+      message: "Account created successfully. You can now sign in.",
       user: {
         _id: user._id,
         name: user.name,
@@ -197,8 +161,8 @@ const verifyRegistration = async (req, res) => {
       },
     });
   } catch (error) {
-    console.error("Registration code verification failed:", error);
-    return res.status(500).json({ success: false, message: "Could not verify registration." });
+    console.error("Registration failed:", error);
+    return res.status(500).json({ success: false, message: "Could not create account." });
   }
 };
 
@@ -386,7 +350,6 @@ const resetPassword = async (req, res) => {
 module.exports = {
   createCaptcha,
   registerUser,
-  verifyRegistration,
   loginUser,
   requestPasswordReset,
   verifyPasswordResetOtp,

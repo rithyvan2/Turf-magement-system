@@ -11,8 +11,6 @@ function Register() {
     phone: "",
     password: "",
   });
-  const [otp, setOtp] = useState("");
-  const [verificationOpen, setVerificationOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("error");
   const [submitting, setSubmitting] = useState(false);
@@ -30,32 +28,12 @@ function Register() {
     setMessage("");
     setSubmitting(true);
     try {
-      await API.post("/auth/register", formData);
-      setMessage("");
-      setVerificationOpen(true);
-    } catch (error) {
-      setMessage(error.response?.data?.message || "Registration could not be started.");
-      setMessageType("error");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handleVerify = async (event) => {
-    event.preventDefault();
-    if (submitting) return;
-    setMessage("");
-    setSubmitting(true);
-    try {
-      const response = await API.post("/auth/register/verify", {
-        email: formData.email,
-        otp,
+      const response = await API.post("/auth/register", formData);
+      navigate("/login", {
+        state: { message: response.data?.message || "Account created successfully. You can now sign in." },
       });
-      setMessageType("success");
-      setMessage(response.data.message);
-      navigate("/login", { state: { message: response.data.message } });
     } catch (error) {
-      setMessage(error.response?.data?.message || "Could not verify the code.");
+      setMessage(error.response?.data?.message || "Registration failed.");
       setMessageType("error");
     } finally {
       setSubmitting(false);
@@ -69,7 +47,7 @@ function Register() {
         <h1>Create your account</h1>
         <p className="auth-intro">Join to discover and book your next game.</p>
 
-        {message && !verificationOpen && (
+        {message && (
           <p className={`auth-message ${messageType}`} role="status">{message}</p>
         )}
 
@@ -145,48 +123,6 @@ function Register() {
         </p>
       </section>
 
-      {verificationOpen && (
-        <div className="auth-modal-backdrop">
-          <section
-            className="auth-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="registration-verification-title"
-          >
-            <button
-              className="auth-modal-close"
-              type="button"
-              aria-label="Close verification"
-              onClick={() => setVerificationOpen(false)}
-            >
-              ×
-            </button>
-            <p className="auth-eyebrow">EMAIL VERIFICATION</p>
-            <h2 id="registration-verification-title">Verify your email</h2>
-            <p className="auth-intro">Enter the 6-digit verification code.</p>
-            {message && <p className={`auth-message ${messageType}`} role="status">{message}</p>}
-            <form className="auth-form" onSubmit={handleVerify}>
-              <label htmlFor="registration-otp">Verification code</label>
-              <input
-                id="registration-otp"
-                name="otp"
-                type="text"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={6}
-                pattern="[0-9]{6}"
-                placeholder="6-digit code"
-                value={otp}
-                onChange={(event) => setOtp(event.target.value)}
-                required
-              />
-              <button className="auth-primary" type="submit" disabled={submitting}>
-                Verify email
-              </button>
-            </form>
-          </section>
-        </div>
-      )}
     </main>
   );
 }

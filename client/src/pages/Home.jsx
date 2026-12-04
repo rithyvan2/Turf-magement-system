@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FiArrowUpRight, FiHeadphones, FiMail, FiPhone } from "react-icons/fi";
 import API from "../services/api";
 import TurfCard from "../components/TurfCard";
 import { TurfGridSkeleton } from "../components/skeletons/Skeleton";
@@ -108,6 +109,39 @@ function Home() {
         <div className="feature-card">📅<h3>Live Availability</h3><p>See open time slots clearly before you make a booking.</p></div>
         <div className="feature-card">🛡<h3>Trusted Details</h3><p>Compare turf location, sport, price, and facilities in one place.</p></div>
         <div className="feature-card">⭐<h3>Play With Confidence</h3><p>Read player reviews and choose grounds that fit your game.</p></div>
+      </section>
+
+      <section className="home-support" aria-labelledby="home-support-title">
+        <div className="home-support-intro">
+          <span className="home-support-icon" aria-hidden="true">
+            <FiHeadphones />
+          </span>
+          <div>
+            <span className="home-support-eyebrow">TURFKART SUPPORT</span>
+            <h2 id="home-support-title">Need a hand?</h2>
+            <p>We’re just a call or message away.</p>
+          </div>
+        </div>
+
+        <div className="home-support-links">
+          <a className="home-support-link" href="mailto:rithy@gmail.com">
+            <span className="home-support-link-icon" aria-hidden="true"><FiMail /></span>
+            <span className="home-support-link-copy">
+              <small>Email us</small>
+              <strong>rithy@gmail.com</strong>
+            </span>
+            <FiArrowUpRight className="home-support-arrow" aria-hidden="true" />
+          </a>
+
+          <a className="home-support-link" href="tel:9025090250">
+            <span className="home-support-link-icon" aria-hidden="true"><FiPhone /></span>
+            <span className="home-support-link-copy">
+              <small>Call us</small>
+              <strong>9025090250</strong>
+            </span>
+            <FiArrowUpRight className="home-support-arrow" aria-hidden="true" />
+          </a>
+        </div>
       </section>
     </div>
   );
